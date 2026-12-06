@@ -1,8 +1,6 @@
 (() => {
-  const SUPABASE_URL = 'https://cqtibojaqlpxifqnwldt.supabase.co';
-  const SUPABASE_ANON_KEY = 'sb_publishable_JelimF8TIQDSghclDWT7VQ_zbxkBdx4';
   const BUNDLED_VERSION = '2.0.0';
-  const DIRECT_APK_URL = '/downloads/astralith-v2.0.0.apk';
+  const DIRECT_APK_URL = '/downloads/astralith-latest.apk';
 
   const copy = {
     id: {
@@ -152,21 +150,17 @@
   }
 
   async function loadLatestRelease() {
-    // Only override the local Vercel direct APK if Supabase publishes a strictly newer version (> 2.0.0)
     try {
-      const r = await fetch(
-        `${SUPABASE_URL}/rest/v1/app_releases?select=version,download_url&order=build_number.desc&limit=1`,
-        { headers: { apikey: SUPABASE_ANON_KEY } }
-      );
+      const r = await fetch(`/version.json?t=${Date.now()}`, { cache: 'no-store' });
       if (r.ok) {
-        const rows = await r.json();
-        if (Array.isArray(rows) && rows.length > 0 && rows[0].download_url) {
-          const cleanVer = String(rows[0].version || '').trim().replace(/^v/i, '');
-          const cleanUrl = String(rows[0].download_url || '').replace(/\s+/g, '');
-          if (cleanUrl && isNewerSemver(BUNDLED_VERSION, cleanVer)) {
-            release = { version: cleanVer, downloadUrl: cleanUrl };
-            renderRelease();
-          }
+        const d = await r.json();
+        const cleanVer = String(d.version || '').trim().replace(/^v/i, '');
+        if (cleanVer) {
+          release = {
+            version: cleanVer,
+            downloadUrl: `${DIRECT_APK_URL}?v=${encodeURIComponent(cleanVer)}`,
+          };
+          renderRelease();
         }
       }
     } catch (_) {}
