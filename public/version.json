@@ -1,9 +1,9 @@
 {
-  "version": "2.1.4",
-  "buildNumber": 28,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.1.4",
-  "changelogId": "• Pembaruan Astralith v2.1.4\n• feat(v2.1.4): redesign Recurring Bills screen and Insights entry card with dark titanium theme, monthly progress, starter templates, and responsive layouts",
-  "changelogEn": "• Astralith v2.1.4 release\n• feat(v2.1.4): redesign Recurring Bills screen and Insights entry card with dark titanium theme, monthly progress, starter templates, and responsive layouts",
+  "version": "2.1.5",
+  "buildNumber": 29,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.1.5",
+  "changelogId": "• Pembaruan Astralith v2.1.5\n• fix(v2.1.5): make Profile & Settings sheet fully responsive with pinned header, SafeArea height cap, grouped sections, and FittedBox controls",
+  "changelogEn": "• Astralith v2.1.5 release\n• fix(v2.1.5): make Profile & Settings sheet fully responsive with pinned header, SafeArea height cap, grouped sections, and FittedBox controls",
   "isMandatory": false,
-  "publishedAt": "2026-12-06T09:17:39Z"
+  "publishedAt": "2026-12-06T09:47:22Z"
 }
