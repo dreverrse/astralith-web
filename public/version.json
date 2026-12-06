@@ -1,9 +1,9 @@
 {
-  "version": "2.0.0",
-  "buildNumber": 23,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk",
-  "changelogId": "• Scan Struk Otomatis (100% offline OCR)\n• Target Tabungan & Utang/Piutang\n• Pengingat Harian native Android\n• Kebijakan Privasi, Hapus Akun Permanen & Welcome Page Celestial",
-  "changelogEn": "• Offline On-Device OCR Receipt Scanner\n• Savings Goals & Debt/Receivable Tracker\n• Native Android Daily Smart Reminders\n• Privacy Policy, Permanent Account Deletion & Celestial Welcome Page",
+  "version": "2.1.0",
+  "buildNumber": 24,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.1.0",
+  "changelogId": "• Pembaruan Astralith v2.1.0\n• fix(ci): check secrets via env inside shell instead of step if expression",
+  "changelogEn": "• Astralith v2.1.0 release\n• fix(ci): check secrets via env inside shell instead of step if expression",
   "isMandatory": false,
-  "publishedAt": "2026-12-06T06:30:00Z"
+  "publishedAt": "2026-12-06T07:00:30Z"
 }
