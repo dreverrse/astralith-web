@@ -1,9 +1,9 @@
 {
-  "version": "2.1.6",
-  "buildNumber": 30,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.1.6",
-  "changelogId": "• Pembaruan Astralith v2.1.6\n• fix(v2.1.6): rebuild 2D thermal rows & fix multi-item receipt OCR merchant/total detection + candidate total chips",
-  "changelogEn": "• Astralith v2.1.6 release\n• fix(v2.1.6): rebuild 2D thermal rows & fix multi-item receipt OCR merchant/total detection + candidate total chips",
+  "version": "2.1.7",
+  "buildNumber": 31,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.1.7",
+  "changelogId": "• Pembaruan Astralith v2.1.7\n• feat(v2.1.7): replace Guest login with isolated interactive Demo Mode showcase and 1-tap exit banner",
+  "changelogEn": "• Astralith v2.1.7 release\n• feat(v2.1.7): replace Guest login with isolated interactive Demo Mode showcase and 1-tap exit banner",
   "isMandatory": false,
-  "publishedAt": "2026-12-06T10:31:28Z"
+  "publishedAt": "2026-12-06T10:57:39Z"
 }
