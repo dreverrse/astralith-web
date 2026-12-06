@@ -338,31 +338,6 @@
     update();
   }
 
-  function initMobileNav() {
-    const header = document.getElementById('siteHeader');
-    const toggle = document.getElementById('menuToggle');
-    const drawer = document.getElementById('mobileDrawer');
-    if (!header || !toggle || !drawer) return;
-
-    function setOpen(open) {
-      header.classList.toggle('drawer-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-      drawer.setAttribute('aria-hidden', String(!open));
-    }
-
-    toggle.addEventListener('click', () => {
-      setOpen(!header.classList.contains('drawer-open'));
-    });
-
-    document.querySelectorAll('[data-close-drawer]').forEach((el) => {
-      el.addEventListener('click', () => setOpen(false));
-    });
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 860) setOpen(false);
-    }, { passive: true });
-  }
-
   function initCardSpotlights() {
     if (!window.matchMedia('(pointer: fine)').matches) return;
     document.querySelectorAll('.b-card, .showcase-tile').forEach((card) => {
@@ -384,7 +359,6 @@
       });
     }
     renderLang();
-    initMobileNav();
     initScreenShowcase();
     initModals();
     initReveal();
