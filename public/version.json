@@ -1,9 +1,9 @@
 {
-  "version": "2.1.2",
-  "buildNumber": 26,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.1.2",
-  "changelogId": "• Pembaruan Astralith v2.1.2\n• feat(v2.1.2): remove duplicate Scan button in Insights and redesign Savings Goals & Debts screens with rich visual hierarchy and responsive layouts",
-  "changelogEn": "• Astralith v2.1.2 release\n• feat(v2.1.2): remove duplicate Scan button in Insights and redesign Savings Goals & Debts screens with rich visual hierarchy and responsive layouts",
+  "version": "2.1.3",
+  "buildNumber": 27,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.1.3",
+  "changelogId": "• Pembaruan Astralith v2.1.3\n• feat(v2.1.3): remove Welcome page and launch directly into redesigned luxury monochrome Login/Register screen",
+  "changelogEn": "• Astralith v2.1.3 release\n• feat(v2.1.3): remove Welcome page and launch directly into redesigned luxury monochrome Login/Register screen",
   "isMandatory": false,
-  "publishedAt": "2026-12-06T07:56:36Z"
+  "publishedAt": "2026-12-06T08:35:48Z"
 }
