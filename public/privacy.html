@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kebijakan Privasi &amp; Ketentuan — Astralith</title>
+  <meta name="description" content="Kebijakan Privasi dan Ketentuan Penggunaan resmi aplikasi Astralith." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/jpeg" href="/astralith-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="/" class="brand">
+          <img src="/astralith-logo.jpg" alt="Astralith Logo" />
+          <span>ASTRALITH</span>
+        </a>
+        <div class="nav-actions">
+          <a href="/" class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px;">← Kembali / Home</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="privacy-wrap">
+      <span class="eyebrow">PRIVACY POLICY &amp; TERMS</span>
+      <h1 style="font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px;">Kebijakan Privasi &amp; Ketentuan Astralith</h1>
+      <p style="color: var(--muted); font-size: 14px; margin-bottom: 28px;">Diperbarui: Desember 2026 · Berlaku untuk aplikasi Android Astralith dan situs resminya.</p>
+
+      <div class="privacy-card">
+        <h2>1. Penyimpanan Lokal Terenkripsi (Offline-First)</h2>
+        <p>Seluruh catatan keuanganmu — dompet, kartu, transaksi, target tabungan, utang/piutang, kontak, dan tagihan rutin — disimpan langsung di perangkat menggunakan database terenkripsi SQLCipher (AES-256) dengan kunci yang dilindungi Android Keystore.</p>
+      </div>
+
+      <div class="privacy-card">
+        <h2>2. Sinkronisasi Cloud Opsional (Supabase RLS)</h2>
+        <p>Jika kamu memilih masuk menggunakan Email atau Google OAuth, datamu disinkronkan melalui koneksi terenkripsi HTTPS/TLS ke proyek Supabase yang dilindungi Row-Level Security (RLS). Hanya akun terautentikasi milikmu yang dapat mengakses atau mengubah datamu.</p>
+      </div>
+
+      <div class="privacy-card">
+        <h2>3. Scan Struk 100% Di Perangkat (On-Device OCR)</h2>
+        <p>Fitur Scan Struk Otomatis memproses foto struk belanja langsung di perangkat menggunakan model pengenalan teks lokal (ML Kit). Gambar struk tidak pernah diunggah ke server pihak ketiga atau dibagikan kepada pengiklan.</p>
+      </div>
+
+      <div class="privacy-card">
+        <h2>4. Tanpa Iklan &amp; Tanpa Penjualan Data</h2>
+        <p>Astralith tidak menyertakan SDK iklan pihak ketiga, tidak menjual data keuanganmu, dan tidak melacak lokasi geografismu.</p>
+      </div>
+
+      <div class="privacy-card">
+        <h2>5. Hak Penuh Pengguna: Ekspor, Reset &amp; Hapus Akun Permanen</h2>
+        <p>Kamu memiliki kendali 100% atas datamu kapan saja: ekspor seluruh data ke file JSON portabel, pulihkan langsung dari penyimpanan ponsel, bersihkan seluruh data cloud &amp; lokal, atau hapus akun secara permanen langsung dari menu <strong>Profil → Hapus Akun Permanen</strong> di dalam aplikasi.</p>
+      </div>
+
+      <div class="privacy-card">
+        <h2>6. English Summary</h2>
+        <p>Astralith is offline-first and encrypts all financial records locally with SQLCipher + Android Keystore. Cloud sync via Supabase is optional and protected by Row-Level Security. Receipt OCR runs 100% on-device. Zero third-party ads or data selling. Users can export portable JSON backups or permanently delete their account and all associated cloud &amp; local data directly inside the app.</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>© 2026 Astralith.</div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="https://github.com/dreverrse/astralith-web/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
