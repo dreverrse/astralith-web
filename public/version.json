@@ -1,9 +1,9 @@
 {
-  "version": "2.2.2",
-  "buildNumber": 34,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.2.2",
-  "changelogId": "• Pembaruan Astralith v2.2.2\n• fix(v2.2.2): fix Scan Struk tutorial spotlight alignment + add smooth pull-to-refresh on Home screen",
-  "changelogEn": "• Astralith v2.2.2 release\n• fix(v2.2.2): fix Scan Struk tutorial spotlight alignment + add smooth pull-to-refresh on Home screen",
+  "version": "2.2.3",
+  "buildNumber": 35,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.2.3",
+  "changelogId": "• Pembaruan Astralith v2.2.3\n• feat(v2.2.3): localize all transaction, scanner, analytics, notifications & export categories (ID/EN)",
+  "changelogEn": "• Astralith v2.2.3 release\n• feat(v2.2.3): localize all transaction, scanner, analytics, notifications & export categories (ID/EN)",
   "isMandatory": false,
-  "publishedAt": "2026-12-06T14:19:37Z"
+  "publishedAt": "2026-12-06T14:42:37Z"
 }
