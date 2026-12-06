@@ -1,9 +1,9 @@
 {
-  "version": "2.1.3",
-  "buildNumber": 27,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.1.3",
-  "changelogId": "• Pembaruan Astralith v2.1.3\n• feat(v2.1.3): remove Welcome page and launch directly into redesigned luxury monochrome Login/Register screen",
-  "changelogEn": "• Astralith v2.1.3 release\n• feat(v2.1.3): remove Welcome page and launch directly into redesigned luxury monochrome Login/Register screen",
+  "version": "2.1.4",
+  "buildNumber": 28,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.1.4",
+  "changelogId": "• Pembaruan Astralith v2.1.4\n• feat(v2.1.4): redesign Recurring Bills screen and Insights entry card with dark titanium theme, monthly progress, starter templates, and responsive layouts",
+  "changelogEn": "• Astralith v2.1.4 release\n• feat(v2.1.4): redesign Recurring Bills screen and Insights entry card with dark titanium theme, monthly progress, starter templates, and responsive layouts",
   "isMandatory": false,
-  "publishedAt": "2026-12-06T08:35:48Z"
+  "publishedAt": "2026-12-06T09:17:39Z"
 }
