@@ -4,351 +4,269 @@
   const GITHUB_RELEASES_API = 'https://api.github.com/repos/dreverrse/astralith-web/releases/latest';
   const FALLBACK_APK_URL = 'https://github.com/dreverrse/astralith-web/releases/download/v2.0.0/astralith-v2.0.0.apk';
 
-  const i18n = {
+  const copy = {
     id: {
-      navFeatures: 'Fitur',
-      navSecurity: 'Keamanan',
-      navInstall: 'Cara Install',
+      navInstall: 'Cara pasang',
       navPrivacy: 'Privasi',
-      navDownload: 'Unduh APK',
-      heroTitle: 'Kendalikan seluruh uangmu dalam satu orbit.',
-      heroLead: 'Aplikasi manajemen keuangan pribadi untuk Android dengan Astralith Glass Wallet 120 FPS, scan struk OCR 100% offline, target tabungan, catatan utang/piutang, dan sinkronisasi cloud terenkripsi — tanpa iklan.',
-      downloadBtn: 'Unduh Astralith APK',
-      installGuideBtn: 'Cara Install di Android',
-      metaNoAds: '✓ 100% Bebas Iklan & Auto-Update',
-      walletHint: 'Ketuk kartu di atas saku kaca untuk mencoba animasi interaktif',
-      logosCaption: 'Mendukung 44+ Logo & Warna Otomatis E-Wallet, Bank Indonesia & Crypto',
-      featEyebrow: 'FITUR LENGKAP',
-      featTitle: 'Dirancang cepat, tenang, dan benar-benar berguna setiap hari.',
-      featSub: 'Semua kebutuhan manajemen keuangan pribadi hadir dalam satu aplikasi ringan tanpa iklan dan tanpa langganan paksa.',
-      f1Title: 'Astralith Glass Wallet',
-      f1Desc: 'Tumpukan kartu dompet digital 3D dengan saku kaca frosted glass real-time, deteksi warna & logo resmi otomatis, batas bulanan, dan fitur Freeze.',
-      f2Title: 'Scan Struk Otomatis (Offline OCR)',
-      f2Desc: 'Foto struk belanja Indomaret, kafe, atau SPBU — nama toko, total nominal, dan kategori langsung terisi otomatis 100% di perangkat tanpa internet.',
-      f3Title: 'Target Tabungan (Kantong Impian)',
-      f3Desc: 'Atur target dana darurat, gadget, atau liburan lengkap dengan progress bar, tanggal target, dan top-up langsung dari saldo dompetmu.',
-      f4Title: 'Catat Utang & Piutang',
-      f4Desc: 'Pisahkan utang saya dan piutang teman, pantau tanggal jatuh tempo, catat pembayaran cicilan parsial, dan perbarui saldo dompet otomatis.',
-      f5Title: 'Kalkulator Inline & Insight Grafik',
-      f5Desc: 'Hitung pengeluaran langsung di papan angka transaksi (mis. 45.000+12.500), plus laporan harian, bulanan, tahunan, serta ekspor PDF & CSV.',
-      f6Title: 'Pengingat Harian & Auto-Update',
-      f6Desc: 'Notifikasi pengingat catat pengeluaran native Android di jam pilihanmu, ditambah pembaruan versi terbaru langsung dari dalam aplikasi.',
-      secEyebrow: 'PRIVASI & KEAMANAN',
-      secTitle: 'Datamu milikmu sepenuhnya. Terenkripsi sejak detik pertama.',
-      secDesc: 'Astralith bekerja offline-first. Kamu bebas memakai aplikasi sepenuhnya di HP dengan backup file JSON lokal, atau mengaktifkan sinkronisasi Supabase Cloud opsional.',
-      readPrivacyBtn: 'Baca Kebijakan Privasi →',
-      s1Title: 'Enkripsi SQLCipher + Android Keystore',
-      s1Desc: 'Database lokal terenkripsi AES-256 dengan kunci aman di hardware perangkat + kunci PIN & Biometrik.',
-      s2Title: 'Sinkronisasi Cloud & Restore File JSON',
-      s2Desc: 'Sinkron otomatis lewat Supabase RLS (Email/Google) atau ekspor & pilih file .json langsung dari penyimpanan ponsel.',
-      s3Title: 'Kontrol Penuh & Hapus Akun Permanen',
-      s3Desc: 'Reset data atau hapus akun secara permanen kapan saja langsung dari Pengaturan Profil.',
-      instEyebrow: 'INSTALASI LANGSUNG',
-      instTitle: 'Pasang dalam 30 detik di HP Android kamu.',
-      instSub: 'Tidak perlu Play Store. Setelah terpasang, pembaruan versi terbaru bisa diunduh otomatis dari dalam aplikasi.',
-      step1Title: 'Unduh File APK',
-      step1Desc: 'Ketuk tombol Unduh Astralith APK di halaman ini untuk mendapatkan versi resmi terbaru.',
-      step2Title: 'Izinkan Instalasi',
-      step2Desc: 'Buka file APK dari notifikasi/Downloads, lalu aktifkan "Pasang aplikasi tidak dikenal" jika diminta Android.',
-      step3Title: 'Buka & Update Otomatis',
-      step3Desc: 'Mulai catat keuanganmu! Saat rilis baru tersedia, Astralith akan memberi tahu dan memasang update dalam 1 ketukan.',
-      changelogEyebrow: 'CATATAN RILIS TERBARU',
-      downloadThisVersion: 'Unduh Versi Ini',
-      ctaTitle: 'Siap merapikan keuanganmu hari ini?',
-      ctaSub: 'Unduh Astralith gratis untuk Android — cepat, terenkripsi, bebas iklan, dan selalu terbarui otomatis.',
-      footerTag: 'Manajemen keuangan pribadi offline-first.',
+      heroTitle: 'Catat uang tanpa ribet, tanpa iklan, tanpa drama.',
+      ctaDownload: 'Unduh untuk Android',
+      heroSubMeta: 'APK resmi · Gratis · Update langsung dari dalam aplikasi',
+      stageHint: 'Coba ketuk kartunya.',
+      s2Head: 'Foto struknya. Ketik hitungannya. Beres.',
+      s2Sub: 'Kebanyakan aplikasi catatan keuangan bikin malas di hari ketiga. Astralith dibuat biar kamu selesai nyatet dalam lima detik.',
+      p1Title: 'Scan struk jalan 100% di HP sendiri',
+      p1Desc: 'Foto struk belanja atau makan siang. Nama tempat, total, dan kategori langsung kebaca otomatis — tanpa internet, tanpa kirim foto ke server orang.',
+      p2Title: 'Kalkulator langsung di papan angka',
+      p2Desc: 'Lagi bagi tagihan makan atau tambah ongkir? Hitung langsung pas mau nyatet. Nggak perlu bolak-balik ganti aplikasi.',
+      s3Head: 'Cuma fitur yang beneran kepake tiap hari',
+      s3Sub: 'bukan aplikasi bank yang penuh banner promo, bukan spreadsheet yang bikin pusing. Semua dompet, target, dan utang kumpul rapi di satu tempat.',
+      b1Title: '44+ logo e-wallet, bank & crypto',
+      b1Desc: 'Ketik GoPay, DANA, BCA, atau PayPal — warna kartu sama logo resminya langsung menyesuaikan sendiri.',
+      goalSample: 'Dana Darurat',
+      b2Title: 'Target tabungan',
+      b2Desc: 'Sisihin langsung dari saldo dompet mana pun. Kelihatan jelas sudah terkumpul berapa persen.',
+      debtSample1: 'Piutang · Patungan makan',
+      debtSample2: 'Utang · Cicilan bulan ini',
+      b3Title: 'Catat utang & piutang',
+      b3Desc: 'Biar nggak lupa siapa yang belum bayar patungan. Bisa dicicil sebagian atau langsung tandai lunas.',
+      offlineSub: 'Kunci di HP kamu sendiri.',
+      b4Title: 'Jalan penuh tanpa internet',
+      b4Desc: 'Data tersimpan lokal terenkripsi. Mau sinkron ke Supabase Cloud lewat Email/Google, atau backup pakai file .json di HP — bebas pilih.',
+      notifSampleTitle: '20:00 · Pengingat Harian Astralith',
+      notifSampleBody: 'Sudah catat pengeluaran hari ini? Ketuk untuk memperbarui dompetmu.',
+      b5Title: 'Pengingat harian & update otomatis di dalam aplikasi',
+      b5Desc: 'Atur jam pengingat harian sendiri. Kalau ada versi Astralith terbaru, kamu langsung dapat notifikasi di dalam aplikasi dan tinggal pasang dalam satu ketukan.',
+      mInstallTitle: 'Cara pasang di Android',
+      mStep1T: '1. Unduh file APK',
+      mStep1D: 'Ketuk tombol Unduh untuk Android di halaman ini untuk mengambil file rilis terbaru.',
+      mStep2T: '2. Izinkan pemasangan',
+      mStep2D: 'Buka file APK yang baru diunduh. Jika Android meminta izin "Pasang aplikasi tidak dikenal", aktifkan untuk browser kamu lalu tekan Pasang.',
+      mStep3T: '3. Update selanjutnya otomatis',
+      mStep3D: 'Setelah terpasang, kamu tidak perlu buka website ini lagi. Saat ada versi baru, Astralith akan memberi tahu langsung dari dalam aplikasi.',
+      mPrivTitle: 'Privasi & Data Kamu',
+      mP1T: 'Tersimpan lokal & terenkripsi',
+      mP1D: 'Semua catatan dompet, transaksi, target tabungan, dan utang/piutang dikunci di HP kamu menggunakan SQLCipher AES-256 dan Android Keystore.',
+      mP2T: 'Scan struk tanpa unggah foto',
+      mP2D: 'Pembacaan teks struk diproses langsung di perangkat memakai ML Kit lokal. Foto struk tidak dikirim ke server luar.',
+      mP3T: 'Cloud opsional & hapus akun permanen',
+      mP3D: 'Kalau kamu login pakai Email atau Google, sinkronisasi dilindungi Row-Level Security di Supabase. Kapan pun mau berhenti, kamu bisa ekspor JSON atau hapus akun permanen langsung dari Pengaturan Profil.',
     },
     en: {
-      navFeatures: 'Features',
-      navSecurity: 'Security',
-      navInstall: 'Install Guide',
+      navInstall: 'How to install',
       navPrivacy: 'Privacy',
-      navDownload: 'Download APK',
-      heroTitle: 'Master your entire financial orbit.',
-      heroLead: 'Offline-first Android money management featuring the 120 FPS Astralith Glass Wallet, 100% on-device OCR receipt scanner, savings goals, debt tracker, and encrypted cloud sync — zero ads.',
-      downloadBtn: 'Download Astralith APK',
-      installGuideBtn: 'How to Install on Android',
-      metaNoAds: '✓ 100% Ad-Free & In-App Auto-Update',
-      walletHint: 'Tap any peeking card above the frosted pocket to test the interactive wallet',
-      logosCaption: 'Supports 44+ Official E-Wallet, Digital Bank & Crypto Brand Logos',
-      featEyebrow: 'EVERYTHING YOU NEED',
-      featTitle: 'Fast, calm, and built for everyday money clarity.',
-      featSub: 'Every personal finance essential crafted into one lightweight Android app without ads or dark patterns.',
-      f1Title: 'Astralith Glass Wallet',
-      f1Desc: '3D fanned digital cards behind a real-time frosted glass pocket, automatic official brand logos & colors, monthly limits, and instant Freeze.',
-      f2Title: 'Offline OCR Receipt Scanner',
-      f2Desc: 'Snap a receipt photo from camera or gallery — merchant name, total amount, and category auto-fill 100% on-device with zero cloud uploads.',
-      f3Title: 'Savings Goals',
-      f3Desc: 'Track emergency funds, gear, or travel targets with animated progress bars, target dates, and 1-tap wallet top-ups.',
-      f4Title: 'Debts & Receivables Tracker',
-      f4Desc: 'Separate what you owe and what friends owe you, monitor due dates, record partial payments, and sync balances automatically.',
-      f5Title: 'Inline Calculator & Visual Insights',
-      f5Desc: 'Calculate amounts right on the transfer keypad (e.g. 45.000+12.500), plus daily/monthly/yearly charts and PDF/CSV reports.',
-      f6Title: 'Smart Reminders & Auto-Update',
-      f6Desc: 'Native Android daily logging reminders at your chosen time, plus seamless 1-tap APK updates directly inside the app.',
-      secEyebrow: 'PRIVACY & SECURITY',
-      secTitle: 'Your money data stays yours. Encrypted from day one.',
-      secDesc: 'Astralith works completely offline-first with portable JSON backups on your phone, plus optional Supabase Row-Level Security cloud sync.',
-      readPrivacyBtn: 'Read Privacy Policy →',
-      s1Title: 'SQLCipher AES-256 + Android Keystore',
-      s1Desc: 'Encrypted local vault backed by hardware keystore protection, plus optional PIN & Biometric lock.',
-      s2Title: 'Cloud Sync & Native JSON File Restore',
-      s2Desc: 'Sync seamlessly with Email/Google via Supabase RLS or pick a .json backup file directly from phone storage.',
-      s3Title: 'Full Control & Permanent Deletion',
-      s3Desc: 'Wipe data or permanently delete your account anytime directly inside Profile Settings.',
-      instEyebrow: 'DIRECT ANDROID INSTALL',
-      instTitle: 'Installed on your Android phone in 30 seconds.',
-      instSub: 'No Play Store required. Once installed, future releases download and update smoothly right inside Astralith.',
-      step1Title: 'Download Official APK',
-      step1Desc: 'Tap Download Astralith APK on this page to grab the latest verified release.',
-      step2Title: 'Allow Install Permission',
-      step2Desc: 'Open the downloaded APK and allow "Install unknown apps" if prompted by Android.',
-      step3Title: 'Launch & Auto-Update',
-      step3Desc: 'Start tracking immediately — Astralith notifies you automatically whenever a newer version drops.',
-      changelogEyebrow: 'LATEST RELEASE NOTES',
-      downloadThisVersion: 'Download This Release',
-      ctaTitle: 'Ready to bring clarity to your money?',
-      ctaSub: 'Download Astralith free for Android — fast, encrypted, ad-free, and automatically updated.',
-      footerTag: 'Offline-first personal money management.',
+      heroTitle: 'Track your money. No ads, no clutter, no drama.',
+      ctaDownload: 'Download for Android',
+      heroSubMeta: 'Direct APK · Free · Auto-updates inside the app',
+      stageHint: 'Tap any card.',
+      s2Head: 'Snap the receipt. Do the math. Done.',
+      s2Sub: 'Most finance apps lose you by day three. Astralith gets out of your way so logging takes five seconds.',
+      p1Title: 'Receipt OCR runs locally on your phone',
+      p1Desc: 'Point at a grocery or cafe receipt. Merchant, total, and category fill themselves in — no internet required, no photos sent anywhere.',
+      p2Title: 'Built-in keypad calculator',
+      p2Desc: 'Splitting dinner or adding delivery fees? Do the math right inside the amount pad without switching apps.',
+      s3Head: 'Built only around what you actually use',
+      s3Sub: 'no promo banners, no heavy spreadsheets. Just your wallets, goals, and IOUs kept clean in one place.',
+      b1Title: '44+ e-wallet, bank & crypto logos',
+      b1Desc: 'Type GoPay, DANA, BCA, or PayPal and the card color and official badge match automatically.',
+      goalSample: 'Emergency Fund',
+      b2Title: 'Savings goals',
+      b2Desc: 'Move money straight from any wallet card and watch the progress bar close the gap.',
+      debtSample1: 'Owed to you · Dinner split',
+      debtSample2: 'You owe · Monthly split',
+      b3Title: 'Debts & IOUs',
+      b3Desc: 'Never forget who still owes for lunch. Log partial payments or mark settled in one tap.',
+      offlineSub: 'Keys stay on your phone.',
+      b4Title: 'Works completely offline',
+      b4Desc: 'Encrypted locally with SQLCipher. Turn on optional Supabase Cloud sync with Email/Google or back up straight to a .json file on your phone.',
+      notifSampleTitle: '20:00 · Astralith Daily Reminder',
+      notifSampleBody: "Logged today's spending yet? Tap to update your wallets.",
+      b5Title: 'Daily reminders & in-app updates',
+      b5Desc: 'Pick your own reminder time. Whenever a new release ships, Astralith notifies you inside the app and installs it in one tap.',
+      mInstallTitle: 'Installing on Android',
+      mStep1T: '1. Download the APK',
+      mStep1D: 'Tap Download for Android on this page to grab the latest release.',
+      mStep2T: '2. Allow installation',
+      mStep2D: 'Open the APK file. If Android asks to allow "Install unknown apps" for your browser, switch it on and tap Install.',
+      mStep3T: '3. Future updates happen inside the app',
+      mStep3D: 'Once installed, Astralith checks for new versions on its own and lets you update in one tap.',
+      mPrivTitle: 'Privacy & Your Data',
+      mP1T: 'Encrypted locally on device',
+      mP1D: 'All wallets, transactions, savings goals, and debts are encrypted locally using SQLCipher AES-256 and Android Keystore.',
+      mP2T: 'On-device receipt scanning',
+      mP2D: 'Receipt text recognition runs 100% locally via ML Kit. Your receipt photos never leave your phone.',
+      mP3T: 'Optional cloud & permanent account deletion',
+      mP3D: 'If you sign in with Email or Google, Supabase Row-Level Security isolates your rows. You can export JSON backups or permanently delete your account anytime inside Profile Settings.',
     },
   };
 
-  let currentLang = localStorage.getItem('astralith_lang') || 'id';
-  let latestRelease = {
-    version: '2.0.0',
-    downloadUrl: FALLBACK_APK_URL,
-    changelogId:
-      '• Scan Struk Otomatis (100% offline on-device OCR)\n• Target Tabungan / Kantong Impian (Savings Goals)\n• Catat Utang & Piutang lengkap dengan cicilan & status lunas\n• Pengingat Harian native Android (Smart Reminders)\n• Halaman Kebijakan Privasi & Hapus Akun Permanen\n• Welcome Page baru bertema Monochrome Celestial Orbit',
-    changelogEn:
-      '• 100% Offline On-Device OCR Receipt Scanner\n• Savings Goals with animated progress & wallet top-ups\n• Debts & Receivables tracker with partial payments & due alerts\n• Native Android Daily Smart Reminders\n• In-app Privacy Policy & Permanent Account Deletion\n• Redesigned Monochrome Celestial Orbit Welcome Page',
-  };
+  let lang = localStorage.getItem('astralith_lang') || 'id';
+  let release = { version: '2.0.0', downloadUrl: FALLBACK_APK_URL };
 
-  function applyTranslations() {
-    const dict = i18n[currentLang] || i18n.id;
-    document.documentElement.lang = currentLang;
+  function renderLang() {
+    const dict = copy[lang] || copy.id;
+    document.documentElement.lang = lang;
     document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const key = el.getAttribute('data-i18n');
-      if (dict[key]) el.textContent = dict[key];
+      const k = el.getAttribute('data-i18n');
+      if (dict[k]) el.textContent = dict[k];
     });
-    const toggleBtn = document.getElementById('langToggle');
-    if (toggleBtn) toggleBtn.textContent = currentLang.toUpperCase();
-    renderReleaseInfo();
+    const sw = document.getElementById('langSwitch');
+    if (sw) sw.textContent = lang.toUpperCase();
+    renderRelease();
   }
 
-  function renderReleaseInfo() {
-    const v = latestRelease.version.replace(/^v/i, '');
-    const badge = document.getElementById('versionBadge');
-    const btnTag = document.getElementById('btnVersionTag');
-    const clVer = document.getElementById('changelogVersion');
-    const clBody = document.getElementById('changelogBody');
-
-    if (badge) {
-      badge.textContent = currentLang === 'id'
-        ? `v${v} Terbaru · Android APK`
-        : `v${v} Latest · Android APK`;
+  function renderRelease() {
+    const v = release.version.replace(/^v/i, '');
+    const heroTag = document.getElementById('heroTag');
+    const footerNote = document.getElementById('footerReleaseNote');
+    if (heroTag) heroTag.textContent = `ANDROID · v${v}`;
+    if (footerNote) {
+      footerNote.textContent = lang === 'id'
+        ? `v${v} · Android 8.0+ · Bebas iklan`
+        : `v${v} · Android 8.0+ · Ad-free`;
     }
-    if (btnTag) btnTag.textContent = `v${v}`;
-    if (clVer) clVer.textContent = `Astralith v${v}`;
-    if (clBody) {
-      clBody.textContent = currentLang === 'id'
-        ? (latestRelease.changelogId || latestRelease.changelogEn)
-        : (latestRelease.changelogEn || latestRelease.changelogId);
-    }
-    document.querySelectorAll('.js-download-link').forEach((a) => {
-      a.setAttribute('href', latestRelease.downloadUrl || FALLBACK_APK_URL);
+    document.querySelectorAll('.js-apk-link').forEach((a) => {
+      a.setAttribute('href', release.downloadUrl || FALLBACK_APK_URL);
     });
   }
 
-  async function fetchLiveRelease() {
-    // 1. Try Supabase public.app_releases first
+  async function loadLatestRelease() {
     try {
-      const res = await fetch(
-        `${SUPABASE_URL}/rest/v1/app_releases?select=*&order=build_number.desc&limit=1`,
+      const r = await fetch(
+        `${SUPABASE_URL}/rest/v1/app_releases?select=version,download_url&order=build_number.desc&limit=1`,
         { headers: { apikey: SUPABASE_ANON_KEY } }
       );
-      if (res.ok) {
-        const rows = await res.json();
+      if (r.ok) {
+        const rows = await r.json();
         if (Array.isArray(rows) && rows.length > 0 && rows[0].download_url) {
-          latestRelease = {
+          release = {
             version: rows[0].version || '2.0.0',
             downloadUrl: rows[0].download_url,
-            changelogId: rows[0].changelog_id || latestRelease.changelogId,
-            changelogEn: rows[0].changelog_en || latestRelease.changelogEn,
           };
-          renderReleaseInfo();
+          renderRelease();
           return;
         }
       }
     } catch (_) {}
 
-    // 2. Fallback to public GitHub Releases API (dreverrse/astralith-web)
     try {
-      const res = await fetch(GITHUB_RELEASES_API, {
+      const r = await fetch(GITHUB_RELEASES_API, {
         headers: { Accept: 'application/vnd.github+json' },
       });
-      if (res.ok) {
-        const data = await res.json();
-        const apkAsset = (data.assets || []).find((a) =>
+      if (r.ok) {
+        const d = await r.json();
+        const apk = (d.assets || []).find((a) =>
           (a.name || '').toLowerCase().endsWith('.apk')
         );
-        if (data.tag_name) {
-          latestRelease = {
-            version: data.tag_name.replace(/^v/i, ''),
-            downloadUrl: apkAsset?.browser_download_url || data.html_url || FALLBACK_APK_URL,
-            changelogId: data.body || latestRelease.changelogId,
-            changelogEn: data.body || latestRelease.changelogEn,
+        if (d.tag_name) {
+          release = {
+            version: d.tag_name.replace(/^v/i, ''),
+            downloadUrl: apk?.browser_download_url || d.html_url || FALLBACK_APK_URL,
           };
-          const sizeMeta = document.getElementById('apkSizeMeta');
-          if (sizeMeta && apkAsset?.size) {
-            const mb = (apkAsset.size / (1024 * 1024)).toFixed(0);
-            sizeMeta.textContent = `✓ ${mb} MB · Offline OCR`;
-          }
-          renderReleaseInfo();
+          renderRelease();
         }
       }
     } catch (_) {}
   }
 
-  // Interactive Astralith Glass Wallet
-  function initGlassWallet() {
-    const cards = Array.from(document.querySelectorAll('.wallet-card'));
+  function initWallet() {
+    const cards = Array.from(document.querySelectorAll('.w-card'));
     const pocket = document.getElementById('glassPocket');
-    const labelEl = document.getElementById('pocketLabel');
-    const balanceEl = document.getElementById('pocketBalance');
-    const actionsEl = document.getElementById('pocketActions');
+    const lbl = document.getElementById('pocketLbl');
+    const val = document.getElementById('pocketVal');
+    const pills = document.getElementById('pocketPills');
     if (!cards.length || !pocket) return;
 
-    let activeCard = null;
-
-    function resetWallet() {
-      activeCard = null;
+    let active = null;
+    function reset() {
+      active = null;
       cards.forEach((c) => c.classList.remove('selected', 'dimmed'));
-      labelEl.textContent = 'Total Balance';
-      balanceEl.textContent = 'Rp 24.850.000';
-      actionsEl.classList.remove('visible');
+      lbl.textContent = 'Total Balance';
+      val.textContent = 'Rp 24.850.000';
+      pills.classList.remove('show');
     }
 
     cards.forEach((card) => {
       card.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (activeCard === card) {
-          resetWallet();
+        if (active === card) {
+          reset();
           return;
         }
-        activeCard = card;
+        active = card;
         cards.forEach((c) => {
           c.classList.toggle('selected', c === card);
           c.classList.toggle('dimmed', c !== card);
         });
-        labelEl.textContent = card.dataset.label || 'Wallet Card';
-        balanceEl.textContent = card.dataset.balance || 'Rp 0';
-        actionsEl.classList.add('visible');
+        lbl.textContent = card.dataset.label || 'Wallet';
+        val.textContent = card.dataset.balance || 'Rp 0';
+        pills.classList.add('show');
       });
     });
 
-    pocket.addEventListener('click', resetWallet);
+    pocket.addEventListener('click', reset);
   }
 
-  // Celestial Monochrome Starlight Orbit Canvas Backdrop
-  function initStarfield() {
-    const canvas = document.getElementById('starfield');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+  function initModals() {
+    document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-open-modal');
+        const modal = document.getElementById(id);
+        if (modal) modal.classList.add('open');
+      });
+    });
 
-    let w = 0;
-    let h = 0;
-    let t = 0;
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) backdrop.classList.remove('open');
+      });
+    });
 
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
+    document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.closest('.modal-backdrop')?.classList.remove('open');
+      });
+    });
 
-    function drawStar(x, y, r, alpha) {
-      const inner = r * 0.26;
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(x, y - r);
-      ctx.quadraticCurveTo(x + inner, y - inner, x + r, y);
-      ctx.quadraticCurveTo(x + inner, y + inner, x, y + r);
-      ctx.quadraticCurveTo(x - inner, y + inner, x - r, y);
-      ctx.quadraticCurveTo(x - inner, y - inner, x, y - r);
-      ctx.closePath();
-      ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(3)})`;
-      ctx.fill();
-      ctx.restore();
-    }
-
-    const stars = [
-      [0.84, 0.14, 7.5, 0.0],
-      [0.89, 0.10, 4.5, 1.4],
-      [0.87, 0.20, 3.8, 2.6],
-      [0.12, 0.22, 4.6, 0.9],
-      [0.18, 0.56, 3.4, 3.2],
-      [0.76, 0.52, 4.0, 4.1],
-      [0.08, 0.78, 3.2, 1.7],
-      [0.92, 0.74, 3.6, 5.2],
-    ];
-
-    function frame() {
-      t += 0.012;
-      ctx.clearRect(0, 0, w, h);
-
-      // Subtle monochrome starlight glow
-      const cx = w * 0.52;
-      const cy = h * 0.28;
-      const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w, h) * 0.55);
-      grad.addColorStop(0, 'rgba(255,255,255,0.06)');
-      grad.addColorStop(0.5, 'rgba(255,255,255,0.015)');
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-
-      // Tilted hairline orbits echoing Astralith icon
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(-0.38);
-      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, Math.max(w * 0.42, 260), Math.max(w * 0.16, 110), 0, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.strokeStyle = 'rgba(255,255,255,0.035)';
-      ctx.beginPath();
-      ctx.ellipse(0, 0, Math.max(w * 0.58, 360), Math.max(w * 0.24, 160), 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-
-      for (const [nx, ny, r, off] of stars) {
-        const alpha = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(t * 2 + off));
-        drawStar(w * nx, h * ny, r, alpha);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
       }
-      requestAnimationFrame(frame);
-    }
+    });
+  }
 
-    resize();
-    window.addEventListener('resize', resize);
-    requestAnimationFrame(frame);
+  function initReveal() {
+    const els = document.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('in'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    els.forEach((el) => io.observe(el));
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    const toggleBtn = document.getElementById('langToggle');
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', () => {
-        currentLang = currentLang === 'id' ? 'en' : 'id';
-        localStorage.setItem('astralith_lang', currentLang);
-        applyTranslations();
+    const sw = document.getElementById('langSwitch');
+    if (sw) {
+      sw.addEventListener('click', () => {
+        lang = lang === 'id' ? 'en' : 'id';
+        localStorage.setItem('astralith_lang', lang);
+        renderLang();
       });
     }
-    applyTranslations();
-    initGlassWallet();
-    initStarfield();
-    fetchLiveRelease();
+    renderLang();
+    initWallet();
+    initModals();
+    initReveal();
+    loadLatestRelease();
   });
 })();

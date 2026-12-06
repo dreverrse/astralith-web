@@ -3,299 +3,316 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Astralith — Manajemen Keuangan Pribadi Offline-First untuk Android</title>
-  <meta name="description" content="Atur dompet digital, e-wallet, bank, crypto, scan struk OCR offline, target tabungan, dan utang/piutang dalam satu aplikasi Android terenkripsi tanpa iklan." />
-  <meta property="og:title" content="Astralith — Personal Money Orbit" />
-  <meta property="og:description" content="Astralith Glass Wallet, Scan Struk Offline OCR, Target Tabungan, Utang & Piutang, dan Cloud Sync terenkripsi. Gratis untuk Android." />
+  <title>Astralith</title>
+  <meta name="description" content="Aplikasi catatan keuangan Android yang cepat, offline, tanpa iklan. Scan struk otomatis, kartu dompet kaca, target tabungan, dan utang piutang." />
+  <meta property="og:title" content="Astralith" />
+  <meta property="og:description" content="Catat uang tanpa ribet, tanpa iklan, tanpa drama. Tersedia langsung sebagai APK untuk Android." />
   <meta property="og:image" content="/astralith-logo.jpg" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/jpeg" href="/astralith-logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <canvas id="starfield" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <nav class="wrap header-inner">
+      <a href="/" class="brand-mark">
+        <span class="brand-icon"><img src="/astralith-logo.jpg" alt="Astralith" /></span>
+        <span class="brand-name">Astralith</span>
+      </a>
 
-  <div class="page-shell">
-    <!-- Sticky Navbar -->
-    <header class="navbar">
-      <div class="container nav-inner">
-        <a href="/" class="brand">
-          <img src="/astralith-logo.jpg" alt="Astralith Logo" />
-          <span>ASTRALITH</span>
+      <div class="header-links">
+        <button type="button" class="text-link" data-open-modal="installModal" data-i18n="navInstall">Cara pasang</button>
+        <button type="button" class="text-link" data-open-modal="privacyModal" data-i18n="navPrivacy">Privasi</button>
+        <button type="button" id="langSwitch" class="lang-switch">ID</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. Centered Editorial Hero -->
+    <section class="hero">
+      <div class="hero-tag" id="heroTag">ANDROID · v2.0.0</div>
+      <h1 class="hero-title" data-i18n="heroTitle">Catat uang tanpa ribet, tanpa iklan, tanpa drama.</h1>
+
+      <div class="hero-cta-wrap">
+        <a class="cta-pill js-apk-link" href="https://github.com/dreverrse/astralith-web/releases/download/v2.0.0/astralith-v2.0.0.apk">
+          <span data-i18n="ctaDownload">Unduh untuk Android</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
         </a>
-
-        <nav class="nav-links">
-          <a href="#features" data-i18n="navFeatures">Fitur</a>
-          <a href="#security" data-i18n="navSecurity">Keamanan</a>
-          <a href="#install" data-i18n="navInstall">Cara Install</a>
-          <a href="/privacy" data-i18n="navPrivacy">Privasi</a>
-        </nav>
-
-        <div class="nav-actions">
-          <button id="langToggle" class="lang-btn" type="button">ID</button>
-          <a href="#download" class="btn btn-primary-sm js-download-link" data-i18n="navDownload">Unduh APK</a>
-        </div>
+        <div class="cta-sub" id="heroSubMeta" data-i18n="heroSubMeta">APK resmi · Gratis · Update langsung dari dalam aplikasi</div>
       </div>
-    </header>
 
-    <!-- Hero -->
-    <section class="hero" id="download">
-      <div class="container hero-grid">
-        <div>
-          <div class="release-pill">
-            <span class="live-dot"></span>
-            <span id="versionBadge">v2.0.0 Terbaru · Android APK</span>
-          </div>
+      <!-- Interactive Astralith Glass Wallet inside minimal phone stage -->
+      <div class="hero-stage" data-reveal>
+        <div class="phone-shell">
+          <div class="phone-screen">
+            <div class="phone-topbar">
+              <div class="phone-user">
+                <span class="phone-avatar"><img src="/astralith-logo.jpg" alt="" /></span>
+                <span>Astralith</span>
+              </div>
+              <span class="phone-currency">IDR</span>
+            </div>
 
-          <h1 data-i18n="heroTitle">Kendalikan seluruh uangmu dalam satu orbit.</h1>
-          <p class="hero-lead" data-i18n="heroLead">
-            Aplikasi manajemen keuangan pribadi untuk Android dengan Astralith Glass Wallet 120 FPS, scan struk OCR 100% offline, target tabungan, catatan utang/piutang, dan sinkronisasi cloud terenkripsi — tanpa iklan.
-          </p>
+            <div class="glass-wallet" id="glassWallet">
+              <div class="wallet-caption">Wallet</div>
 
-          <div class="hero-ctas">
-            <a class="btn btn-primary js-download-link" href="https://github.com/dreverrse/astralith-web/releases/download/v2.0.0/astralith-v2.0.0.apk">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span data-i18n="downloadBtn">Unduh Astralith APK</span>
-              <span id="btnVersionTag">v2.0.0</span>
-            </a>
-            <a href="#install" class="btn btn-secondary" data-i18n="installGuideBtn">Cara Install di Android</a>
-          </div>
+              <div class="w-card w-card-back" data-label="BCA" data-balance="Rp 12.450.000">
+                <div class="w-card-head">
+                  <div class="logo-plate"><img src="/logos/bca.svg" alt="BCA" /></div>
+                  <span class="card-num">•••• 7642</span>
+                </div>
+              </div>
 
-          <div class="hero-meta">
-            <span>✓ Android 8.0+ (ARM64)</span>
-            <span id="apkSizeMeta">✓ 53 MB · Offline OCR</span>
-            <span data-i18n="metaNoAds">✓ 100% Bebas Iklan &amp; Auto-Update</span>
+              <div class="w-card w-card-mid" data-label="ShopeePay" data-balance="Rp 4.150.000">
+                <div class="w-card-head">
+                  <div class="logo-plate"><img src="/logos/shopeepay.svg" alt="ShopeePay" /></div>
+                  <span class="card-num">•••• 4819</span>
+                </div>
+              </div>
+
+              <div class="w-card w-card-front" data-label="GoPay" data-balance="Rp 8.250.000">
+                <div class="w-card-head">
+                  <div class="logo-plate"><img src="/logos/gopay.svg" alt="GoPay" /></div>
+                  <span class="card-num">•••• 9031</span>
+                </div>
+              </div>
+
+              <div class="glass-pocket" id="glassPocket">
+                <div class="pocket-lbl" id="pocketLbl">Total Balance</div>
+                <div class="pocket-val" id="pocketVal">Rp 24.850.000</div>
+                <div class="pocket-pills" id="pocketPills">
+                  <span>Freeze</span>
+                  <span>Details</span>
+                  <span>Limit</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-
-        <!-- Interactive Astralith Glass Wallet Demo -->
-        <div class="wallet-stage">
-          <div class="glass-wallet" id="glassWallet">
-            <div class="wallet-title">Wallet</div>
-
-            <div class="wallet-card wallet-card-back" data-card="bca" data-label="BCA Digital" data-balance="Rp 12.450.000">
-              <div class="card-top-row">
-                <div class="card-logo-plate"><img src="/logos/bca.svg" alt="BCA" /></div>
-                <span class="card-digits">•••• 7642</span>
-              </div>
-            </div>
-
-            <div class="wallet-card wallet-card-mid" data-card="shopeepay" data-label="ShopeePay" data-balance="Rp 4.150.000">
-              <div class="card-top-row">
-                <div class="card-logo-plate"><img src="/logos/shopeepay.svg" alt="ShopeePay" /></div>
-                <span class="card-digits">•••• 4819</span>
-              </div>
-            </div>
-
-            <div class="wallet-card wallet-card-front" data-card="gopay" data-label="GoPay" data-balance="Rp 8.250.000">
-              <div class="card-top-row">
-                <div class="card-logo-plate"><img src="/logos/gopay.svg" alt="GoPay" /></div>
-                <span class="card-digits">•••• 9031</span>
-              </div>
-            </div>
-
-            <div class="glass-pocket" id="glassPocket">
-              <div class="pocket-label" id="pocketLabel">Total Balance</div>
-              <div class="pocket-balance" id="pocketBalance">Rp 24.850.000</div>
-              <div class="pocket-actions" id="pocketActions">
-                <span class="pocket-chip">Freeze</span>
-                <span class="pocket-chip">Details</span>
-                <span class="pocket-chip">Limit</span>
-              </div>
-            </div>
-          </div>
-          <div class="wallet-hint" data-i18n="walletHint">Ketuk kartu di atas saku kaca untuk mencoba animasi interaktif</div>
-        </div>
+        <p class="stage-hint" data-i18n="stageHint">Coba ketuk kartunya.</p>
       </div>
     </section>
 
-    <!-- Supported Official Wallet & Bank Logos -->
-    <section class="logos-section">
-      <div class="container">
-        <div class="logos-caption" data-i18n="logosCaption">Mendukung 44+ Logo &amp; Warna Otomatis E-Wallet, Bank Indonesia &amp; Crypto</div>
-        <div class="logos-grid">
-          <div class="logo-pill"><img src="/logos/gopay.svg" alt="GoPay" /></div>
-          <div class="logo-pill"><img src="/logos/ovo.svg" alt="OVO" /></div>
-          <div class="logo-pill"><img src="/logos/dana.svg" alt="DANA" /></div>
-          <div class="logo-pill"><img src="/logos/shopeepay.svg" alt="ShopeePay" /></div>
-          <div class="logo-pill"><img src="/logos/qris.svg" alt="QRIS" /></div>
-          <div class="logo-pill"><img src="/logos/bca.svg" alt="BCA" /></div>
-          <div class="logo-pill"><img src="/logos/mandiri.svg" alt="Mandiri" /></div>
-          <div class="logo-pill"><img src="/logos/bri.svg" alt="BRI" /></div>
-          <div class="logo-pill"><img src="/logos/bni.svg" alt="BNI" /></div>
-          <div class="logo-pill"><img src="/logos/jago.svg" alt="Bank Jago" /></div>
-          <div class="logo-pill"><img src="/logos/seabank.svg" alt="SeaBank" /></div>
-          <div class="logo-pill"><img src="/logos/paypal.svg" alt="PayPal" /></div>
-          <div class="logo-pill"><img src="/logos/wise.svg" alt="Wise" /></div>
-          <div class="logo-pill"><img src="/logos/visa.svg" alt="Visa" /></div>
-          <div class="logo-pill"><img src="/logos/mastercard.svg" alt="Mastercard" /></div>
-          <div class="logo-pill"><img src="/logos/crypto_generic.svg" alt="Crypto Wallets" /></div>
-        </div>
+    <!-- 2. Editorial Pair Showcase -->
+    <section class="editorial-section">
+      <h2 class="sec-heading" data-reveal data-i18n="s2Head">Foto struknya. Ketik hitungannya. Beres.</h2>
+      <p class="sec-sub" data-reveal data-i18n="s2Sub">Kebanyakan aplikasi catatan keuangan bikin malas di hari ketiga. Astralith dibuat biar kamu selesai nyatet dalam lima detik.</p>
+
+      <div class="pair-grid">
+        <article class="showcase-tile" data-reveal>
+          <div class="receipt-demo">
+            <div class="receipt-paper">
+              <div style="font-weight:700;">INDOMARET SUDIRMAN 42</div>
+              <div class="receipt-row"><span>AIR MINERAL 600ML</span><span>4.500</span></div>
+              <div class="receipt-row"><span>ROTI COKLAT</span><span>12.000</span></div>
+              <div class="receipt-row"><span>KOPI BOTOL</span><span>9.500</span></div>
+              <div class="receipt-row receipt-total"><span>TOTAL BAYAR</span><span>Rp 26.000</span></div>
+            </div>
+            <div class="ocr-chip">
+              <strong>Indomaret Sudirman · Food</strong>
+              <span>-Rp 26.000</span>
+            </div>
+          </div>
+          <div class="tile-copy">
+            <h3 data-i18n="p1Title">Scan struk jalan 100% di HP sendiri</h3>
+            <p data-i18n="p1Desc">Foto struk belanja atau makan siang. Nama tempat, total, dan kategori langsung kebaca otomatis — tanpa internet, tanpa kirim foto ke server orang.</p>
+          </div>
+        </article>
+
+        <article class="showcase-tile" data-reveal>
+          <div class="calc-demo">
+            <span class="calc-pill">GoPay · IDR</span>
+            <div class="calc-expr">45.000 + 12.500</div>
+            <div class="calc-res">= 57.500</div>
+            <div class="calc-keys" aria-hidden="true">
+              <span>7</span><span>8</span><span>9</span><span class="op">+</span>
+              <span>4</span><span>5</span><span>6</span><span class="op">−</span>
+              <span>1</span><span>2</span><span>3</span><span class="op">×</span>
+            </div>
+          </div>
+          <div class="tile-copy">
+            <h3 data-i18n="p2Title">Kalkulator langsung di papan angka</h3>
+            <p data-i18n="p2Desc">Lagi bagi tagihan makan atau tambah ongkir? Hitung langsung pas mau nyatet. Nggak perlu bolak-balik ganti aplikasi.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="cta-center" data-reveal>
+        <a class="cta-pill js-apk-link" href="https://github.com/dreverrse/astralith-web/releases/download/v2.0.0/astralith-v2.0.0.apk">
+          <span data-i18n="ctaDownload">Unduh untuk Android</span>
+        </a>
       </div>
     </section>
 
-    <!-- Bento Features -->
-    <section class="section" id="features">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="featEyebrow">FITUR LENGKAP</span>
-          <h2 data-i18n="featTitle">Dirancang cepat, tenang, dan benar-benar berguna setiap hari.</h2>
-          <p data-i18n="featSub">Semua kebutuhan manajemen keuangan pribadi hadir dalam satu aplikasi ringan tanpa iklan dan tanpa langganan paksa.</p>
-        </div>
+    <!-- 3. Asymmetric Product Bento -->
+    <section class="editorial-section">
+      <h2 class="sec-heading" data-reveal data-i18n="s3Head">Cuma fitur yang beneran kepake tiap hari</h2>
+      <p class="sec-sub" data-reveal data-i18n="s3Sub">bukan aplikasi bank yang penuh banner promo, bukan spreadsheet yang bikin pusing. Semua dompet, target, dan utang kumpul rapi di satu tempat.</p>
 
-        <div class="bento-grid">
-          <article class="bento-card">
-            <div class="bento-icon">💳</div>
-            <h3 data-i18n="f1Title">Astralith Glass Wallet</h3>
-            <p data-i18n="f1Desc">Tumpukan kartu dompet digital 3D dengan saku kaca frosted glass real-time, deteksi warna &amp; logo resmi otomatis, batas bulanan, dan fitur Freeze.</p>
-          </article>
-
-          <article class="bento-card">
-            <div class="bento-icon">🧾</div>
-            <h3 data-i18n="f2Title">Scan Struk Otomatis (Offline OCR)</h3>
-            <p data-i18n="f2Desc">Foto struk belanja Indomaret, kafe, atau SPBU — nama toko, total nominal, dan kategori langsung terisi otomatis 100% di perangkat tanpa internet.</p>
-          </article>
-
-          <article class="bento-card">
-            <div class="bento-icon">✦</div>
-            <h3 data-i18n="f3Title">Target Tabungan (Kantong Impian)</h3>
-            <p data-i18n="f3Desc">Atur target dana darurat, gadget, atau liburan lengkap dengan progress bar, tanggal target, dan top-up langsung dari saldo dompetmu.</p>
-          </article>
-
-          <article class="bento-card">
-            <div class="bento-icon">🤝</div>
-            <h3 data-i18n="f4Title">Catat Utang &amp; Piutang</h3>
-            <p data-i18n="f4Desc">Pisahkan utang saya dan piutang teman, pantau tanggal jatuh tempo, catat pembayaran cicilan parsial, dan perbarui saldo dompet otomatis.</p>
-          </article>
-
-          <article class="bento-card">
-            <div class="bento-icon">🧮</div>
-            <h3 data-i18n="f5Title">Kalkulator Inline &amp; Insight Grafik</h3>
-            <p data-i18n="f5Desc">Hitung pengeluaran langsung di papan angka transaksi (mis. 45.000+12.500), plus laporan harian, bulanan, tahunan, serta ekspor PDF &amp; CSV.</p>
-          </article>
-
-          <article class="bento-card">
-            <div class="bento-icon">🔔</div>
-            <h3 data-i18n="f6Title">Pengingat Harian &amp; Auto-Update</h3>
-            <p data-i18n="f6Desc">Notifikasi pengingat catat pengeluaran native Android di jam pilihanmu, ditambah pembaruan versi terbaru langsung dari dalam aplikasi.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Security & Privacy -->
-    <section class="section" id="security">
-      <div class="container">
-        <div class="security-box">
+      <div class="bento-asym">
+        <article class="b-card span-7" data-reveal>
+          <div class="logo-wall">
+            <span class="mini-logo"><img src="/logos/gopay.svg" alt="GoPay" /></span>
+            <span class="mini-logo"><img src="/logos/ovo.svg" alt="OVO" /></span>
+            <span class="mini-logo"><img src="/logos/dana.svg" alt="DANA" /></span>
+            <span class="mini-logo"><img src="/logos/shopeepay.svg" alt="ShopeePay" /></span>
+            <span class="mini-logo"><img src="/logos/qris.svg" alt="QRIS" /></span>
+            <span class="mini-logo"><img src="/logos/bca.svg" alt="BCA" /></span>
+            <span class="mini-logo"><img src="/logos/mandiri.svg" alt="Mandiri" /></span>
+            <span class="mini-logo"><img src="/logos/bri.svg" alt="BRI" /></span>
+            <span class="mini-logo"><img src="/logos/bni.svg" alt="BNI" /></span>
+            <span class="mini-logo"><img src="/logos/jago.svg" alt="Jago" /></span>
+            <span class="mini-logo"><img src="/logos/seabank.svg" alt="SeaBank" /></span>
+            <span class="mini-logo"><img src="/logos/paypal.svg" alt="PayPal" /></span>
+            <span class="mini-logo"><img src="/logos/wise.svg" alt="Wise" /></span>
+            <span class="mini-logo"><img src="/logos/crypto_generic.svg" alt="Crypto" /></span>
+          </div>
           <div>
-            <span class="eyebrow" data-i18n="secEyebrow">PRIVASI &amp; KEAMANAN</span>
-            <h2 style="font-size: clamp(26px, 3.2vw, 36px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 14px;" data-i18n="secTitle">Datamu milikmu sepenuhnya. Terenkripsi sejak detik pertama.</h2>
-            <p style="color: var(--muted); font-size: 15px; margin-bottom: 24px;" data-i18n="secDesc">
-              Astralith bekerja offline-first. Kamu bebas memakai aplikasi sepenuhnya di HP dengan backup file JSON lokal, atau mengaktifkan sinkronisasi Supabase Cloud opsional.
-            </p>
-            <a href="/privacy" class="btn btn-secondary" data-i18n="readPrivacyBtn">Baca Kebijakan Privasi →</a>
+            <h3 data-i18n="b1Title">44+ logo e-wallet, bank &amp; crypto</h3>
+            <p data-i18n="b1Desc">Ketik GoPay, DANA, BCA, atau PayPal — warna kartu sama logo resminya langsung menyesuaikan sendiri.</p>
           </div>
+        </article>
 
-          <ul class="security-list">
-            <li>
-              <span class="check-dot">✓</span>
-              <div>
-                <strong data-i18n="s1Title">Enkripsi SQLCipher + Android Keystore</strong>
-                <span data-i18n="s1Desc">Database lokal terenkripsi AES-256 dengan kunci aman di hardware perangkat + kunci PIN &amp; Biometrik.</span>
-              </div>
-            </li>
-            <li>
-              <span class="check-dot">✓</span>
-              <div>
-                <strong data-i18n="s2Title">Sinkronisasi Cloud &amp; Restore File JSON</strong>
-                <span data-i18n="s2Desc">Sinkron otomatis lewat Supabase RLS (Email/Google) atau ekspor &amp; pilih file .json langsung dari penyimpanan ponsel.</span>
-              </div>
-            </li>
-            <li>
-              <span class="check-dot">✓</span>
-              <div>
-                <strong data-i18n="s3Title">Kontrol Penuh &amp; Hapus Akun Permanen</strong>
-                <span data-i18n="s3Desc">Reset data atau hapus akun secara permanen kapan saja langsung dari Pengaturan Profil.</span>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Install Guide & Live Changelog -->
-    <section class="section" id="install">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="instEyebrow">INSTALASI LANGSUNG</span>
-          <h2 data-i18n="instTitle">Pasang dalam 30 detik di HP Android kamu.</h2>
-          <p data-i18n="instSub">Tidak perlu Play Store. Setelah terpasang, pembaruan versi terbaru bisa diunduh otomatis dari dalam aplikasi.</p>
-        </div>
-
-        <div class="install-grid">
-          <div class="step-card">
-            <div class="step-num">1</div>
-            <h3 data-i18n="step1Title">Unduh File APK</h3>
-            <p data-i18n="step1Desc">Ketuk tombol Unduh Astralith APK di halaman ini untuk mendapatkan versi resmi terbaru.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">2</div>
-            <h3 data-i18n="step2Title">Izinkan Instalasi</h3>
-            <p data-i18n="step2Desc">Buka file APK dari notifikasi/Downloads, lalu aktifkan "Pasang aplikasi tidak dikenal" jika diminta Android.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">3</div>
-            <h3 data-i18n="step3Title">Buka &amp; Update Otomatis</h3>
-            <p data-i18n="step3Desc">Mulai catat keuanganmu! Saat rilis baru tersedia, Astralith akan memberi tahu dan memasang update dalam 1 ketukan.</p>
-          </div>
-        </div>
-
-        <div class="changelog-box">
-          <div class="changelog-header">
-            <div>
-              <span class="eyebrow" style="margin-bottom: 4px;" data-i18n="changelogEyebrow">CATATAN RILIS TERBARU</span>
-              <h3 id="changelogVersion" style="font-size: 20px; font-weight: 800;">Astralith v2.0.0</h3>
+        <article class="b-card span-5" data-reveal>
+          <div class="goal-preview">
+            <div class="goal-top">
+              <strong data-i18n="goalSample">Dana Darurat</strong>
+              <span>68%</span>
             </div>
-            <a class="btn btn-primary-sm js-download-link" href="https://github.com/dreverrse/astralith-web/releases/download/v2.0.0/astralith-v2.0.0.apk" data-i18n="downloadThisVersion">Unduh Versi Ini</a>
+            <div class="progress-track"><div class="progress-fill"></div></div>
+            <div class="goal-nums">
+              <span>Rp 10.200.000</span>
+              <span>/ Rp 15.000.000</span>
+            </div>
           </div>
-          <div class="changelog-body" id="changelogBody">• Scan Struk Otomatis (100% offline on-device OCR)
-• Target Tabungan / Kantong Impian (Savings Goals)
-• Catat Utang &amp; Piutang lengkap dengan cicilan &amp; status lunas
-• Pengingat Harian native Android (Smart Reminders)
-• Halaman Kebijakan Privasi &amp; Hapus Akun Permanen
-• Welcome Page baru bertema Monochrome Celestial Orbit</div>
-        </div>
+          <div>
+            <h3 data-i18n="b2Title">Target tabungan</h3>
+            <p data-i18n="b2Desc">Sisihin langsung dari saldo dompet mana pun. Kelihatan jelas sudah terkumpul berapa persen.</p>
+          </div>
+        </article>
+
+        <article class="b-card span-6" data-reveal>
+          <div class="debt-preview">
+            <div class="debt-row">
+              <div><strong>Budi</strong><small data-i18n="debtSample1">Piutang · Patungan makan</small></div>
+              <span class="debt-amt-in">+Rp 185.000</span>
+            </div>
+            <div class="debt-row">
+              <div><strong>Raka</strong><small data-i18n="debtSample2">Utang · Cicilan bulan ini</small></div>
+              <span class="debt-amt-out">-Rp 450.000</span>
+            </div>
+          </div>
+          <div>
+            <h3 data-i18n="b3Title">Catat utang &amp; piutang</h3>
+            <p data-i18n="b3Desc">Biar nggak lupa siapa yang belum bayar patungan. Bisa dicicil sebagian atau langsung tandai lunas.</p>
+          </div>
+        </article>
+
+        <article class="b-card span-6" data-reveal>
+          <div class="offline-stat">
+            SQLCipher AES-256<br />
+            <span data-i18n="offlineSub">Kunci di HP kamu sendiri.</span>
+          </div>
+          <div>
+            <h3 data-i18n="b4Title">Jalan penuh tanpa internet</h3>
+            <p data-i18n="b4Desc">Data tersimpan lokal terenkripsi. Mau sinkron ke Supabase Cloud lewat Email/Google, atau backup pakai file .json di HP — bebas pilih.</p>
+          </div>
+        </article>
+
+        <article class="b-card span-12" data-reveal>
+          <div class="notif-preview">
+            <img src="/astralith-logo.jpg" alt="Astralith" />
+            <div>
+              <strong data-i18n="notifSampleTitle">20:00 · Pengingat Harian Astralith</strong>
+              <span data-i18n="notifSampleBody">Sudah catat pengeluaran hari ini? Ketuk untuk memperbarui dompetmu.</span>
+            </div>
+          </div>
+          <div>
+            <h3 data-i18n="b5Title">Pengingat harian &amp; update otomatis di dalam aplikasi</h3>
+            <p data-i18n="b5Desc">Atur jam pengingat harian sendiri. Kalau ada versi Astralith terbaru, kamu langsung dapat notifikasi di dalam aplikasi dan tinggal pasang dalam satu ketukan.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="cta-center" data-reveal>
+        <a class="cta-pill js-apk-link" href="https://github.com/dreverrse/astralith-web/releases/download/v2.0.0/astralith-v2.0.0.apk">
+          <span data-i18n="ctaDownload">Unduh untuk Android</span>
+        </a>
+        <div class="cta-sub" id="footerReleaseNote">v2.0.0 · Android 8.0+ · Bebas iklan</div>
       </div>
     </section>
+  </main>
 
-    <!-- Bottom CTA -->
-    <section class="section" style="padding-top: 12px;">
-      <div class="container">
-        <div class="cta-banner">
-          <img src="/astralith-logo.jpg" alt="Astralith" />
-          <h2 data-i18n="ctaTitle">Siap merapikan keuanganmu hari ini?</h2>
-          <p data-i18n="ctaSub">Unduh Astralith gratis untuk Android — cepat, terenkripsi, bebas iklan, dan selalu terbarui otomatis.</p>
-          <a class="btn btn-primary js-download-link" href="https://github.com/dreverrse/astralith-web/releases/download/v2.0.0/astralith-v2.0.0.apk">
-            <span data-i18n="downloadBtn">Unduh Astralith APK</span>
-          </a>
+  <!-- Monumental Edge-to-Edge Footer -->
+  <footer class="site-footer">
+    <div class="giant-wordmark-wrap" data-reveal>
+      <div class="giant-wordmark" aria-hidden="true">ASTRALITH</div>
+      <div class="footer-emblem">
+        <img src="/astralith-logo.jpg" alt="Astralith" />
+      </div>
+    </div>
+
+    <div class="wrap footer-bar">
+      <span>© 2026 Astralith</span>
+      <div class="footer-bar-links">
+        <button type="button" data-open-modal="installModal" data-i18n="navInstall">Cara pasang</button>
+        <button type="button" data-open-modal="privacyModal" data-i18n="navPrivacy">Privasi</button>
+        <a href="https://github.com/dreverrse/astralith-web/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Install Guide Modal -->
+  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 data-i18n="mInstallTitle">Cara pasang di Android</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="Tutup">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-item">
+          <strong data-i18n="mStep1T">1. Unduh file APK</strong>
+          <span data-i18n="mStep1D">Ketuk tombol Unduh untuk Android di halaman ini untuk mengambil file rilis terbaru.</span>
+        </div>
+        <div class="modal-item">
+          <strong data-i18n="mStep2T">2. Izinkan pemasangan</strong>
+          <span data-i18n="mStep2D">Buka file APK yang baru diunduh. Jika Android meminta izin "Pasang aplikasi tidak dikenal", aktifkan untuk browser kamu lalu tekan Pasang.</span>
+        </div>
+        <div class="modal-item">
+          <strong data-i18n="mStep3T">3. Update selanjutnya otomatis</strong>
+          <span data-i18n="mStep3D">Setelah terpasang, kamu tidak perlu buka website ini lagi. Saat ada versi baru, Astralith akan memberi tahu langsung dari dalam aplikasi.</span>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <footer class="footer">
-      <div class="container footer-inner">
-        <div>© 2026 Astralith. <span data-i18n="footerTag">Manajemen keuangan pribadi offline-first.</span></div>
-        <div class="footer-links">
-          <a href="/privacy" data-i18n="navPrivacy">Privasi</a>
-          <a href="#install" data-i18n="navInstall">Cara Install</a>
-          <a href="https://github.com/dreverrse/astralith-web/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+  <!-- Privacy Policy Modal -->
+  <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 data-i18n="mPrivTitle">Privasi &amp; Data Kamu</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="Tutup">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-item">
+          <strong data-i18n="mP1T">Tersimpan lokal &amp; terenkripsi</strong>
+          <span data-i18n="mP1D">Semua catatan dompet, transaksi, target tabungan, dan utang/piutang dikunci di HP kamu menggunakan SQLCipher AES-256 dan Android Keystore.</span>
+        </div>
+        <div class="modal-item">
+          <strong data-i18n="mP2T">Scan struk tanpa unggah foto</strong>
+          <span data-i18n="mP2D">Pembacaan teks struk diproses langsung di perangkat memakai ML Kit lokal. Foto struk tidak dikirim ke server luar.</span>
+        </div>
+        <div class="modal-item">
+          <strong data-i18n="mP3T">Cloud opsional &amp; hapus akun permanen</strong>
+          <span data-i18n="mP3D">Kalau kamu login pakai Email atau Google, sinkronisasi dilindungi Row-Level Security di Supabase. Kapan pun mau berhenti, kamu bisa ekspor JSON atau hapus akun permanen langsung dari Pengaturan Profil.</span>
         </div>
       </div>
-    </footer>
+    </div>
   </div>
 
   <script src="/app.js"></script>
