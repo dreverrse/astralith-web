@@ -1,9 +1,9 @@
 {
-  "version": "2.1.7",
-  "buildNumber": 31,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.1.7",
-  "changelogId": "• Pembaruan Astralith v2.1.7\n• feat(v2.1.7): replace Guest login with isolated interactive Demo Mode showcase and 1-tap exit banner",
-  "changelogEn": "• Astralith v2.1.7 release\n• feat(v2.1.7): replace Guest login with isolated interactive Demo Mode showcase and 1-tap exit banner",
+  "version": "2.2.0",
+  "buildNumber": 32,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.2.0",
+  "changelogId": "• Pembaruan Astralith v2.2.0\n• feat(v2.2.0): add interactive 5-step first-time app tutorial synced with live tabs + replay option in Profile Settings",
+  "changelogEn": "• Astralith v2.2.0 release\n• feat(v2.2.0): add interactive 5-step first-time app tutorial synced with live tabs + replay option in Profile Settings",
   "isMandatory": false,
-  "publishedAt": "2026-12-06T10:57:39Z"
+  "publishedAt": "2026-12-06T13:29:52Z"
 }
