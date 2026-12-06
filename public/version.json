@@ -1,9 +1,9 @@
 {
-  "version": "2.1.0",
-  "buildNumber": 24,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.1.0",
-  "changelogId": "• Pembaruan Astralith v2.1.0\n• fix(ci): check secrets via env inside shell instead of step if expression",
-  "changelogEn": "• Astralith v2.1.0 release\n• fix(ci): check secrets via env inside shell instead of step if expression",
+  "version": "2.1.1",
+  "buildNumber": 25,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.1.1",
+  "changelogId": "• Pembaruan Astralith v2.1.1\n• refactor(v2.1.1): move Scan Struk, Target Tabungan & Utang/Piutang out of Profile Settings into Analitik & Anggaran + Home quick scan",
+  "changelogEn": "• Astralith v2.1.1 release\n• refactor(v2.1.1): move Scan Struk, Target Tabungan & Utang/Piutang out of Profile Settings into Analitik & Anggaran + Home quick scan",
   "isMandatory": false,
-  "publishedAt": "2026-12-06T07:00:30Z"
+  "publishedAt": "2026-12-06T07:31:04Z"
 }
