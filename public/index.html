@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=5" />
 </head>
 <body>
   <header class="site-header">
@@ -38,7 +38,7 @@
       </a>
 
       <div class="header-links">
-        <a href="#preview" class="text-link" data-i18n="navPreview">Preview</a>
+        <a href="#preview" class="text-link hide-mobile" data-i18n="navPreview">Preview</a>
         <button type="button" class="text-link" data-open-modal="installModal" data-i18n="navInstall">Cara pasang</button>
         <button type="button" class="text-link" data-open-modal="privacyModal" data-i18n="navPrivacy">Privasi</button>
         <a href="https://buymeacoffee.com/4ndrexyz" target="_blank" rel="noopener noreferrer" class="text-link" data-i18n="navSupport">Dukung</a>
@@ -70,7 +70,7 @@
         </div>
 
         <div class="phones-trio" id="phonesStage">
-          <div class="real-phone is-prev" data-screen="login">
+          <div class="real-phone" data-screen="login">
             <div class="real-phone-frame">
               <img src="/screens/login.jpg?v=5" alt="Tampilan Masuk ke Astralith dan Mode Demo" loading="eager" />
             </div>
@@ -82,7 +82,7 @@
             </div>
           </div>
 
-          <div class="real-phone is-next" data-screen="insights">
+          <div class="real-phone" data-screen="insights">
             <div class="real-phone-frame">
               <img src="/screens/insights.jpg?v=5" alt="Tampilan Analitik dan Alat Keuangan Astralith" loading="eager" />
             </div>
@@ -319,6 +319,6 @@
     </div>
   </div>
 
-  <script src="/app.js"></script>
+  <script src="/app.js?v=5"></script>
 </body>
 </html>

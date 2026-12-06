@@ -196,8 +196,6 @@
   function initScreenShowcase() {
     const phones = Array.from(document.querySelectorAll('.real-phone'));
     const tabs = Array.from(document.querySelectorAll('.screen-tab'));
-    const prevBtn = document.getElementById('prevScreen');
-    const nextBtn = document.getElementById('nextScreen');
     const stage = document.getElementById('phonesStage');
     if (!phones.length) return;
 
@@ -205,14 +203,9 @@
       const n = screenOrder.length;
       activeScreenIdx = ((idx % n) + n) % n;
       const activeKey = screenOrder[activeScreenIdx];
-      const prevKey = screenOrder[(activeScreenIdx - 1 + n) % n];
-      const nextKey = screenOrder[(activeScreenIdx + 1) % n];
 
       phones.forEach((p) => {
-        const k = p.dataset.screen;
-        p.classList.toggle('active', k === activeKey);
-        p.classList.toggle('is-prev', k === prevKey);
-        p.classList.toggle('is-next', k === nextKey);
+        p.classList.toggle('active', p.dataset.screen === activeKey);
       });
       tabs.forEach((t) => {
         t.classList.toggle('active', t.dataset.selectScreen === activeKey);
@@ -232,8 +225,6 @@
         if (idx >= 0) selectByIndex(idx);
       });
     });
-    if (prevBtn) prevBtn.addEventListener('click', () => selectByIndex(activeScreenIdx - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => selectByIndex(activeScreenIdx + 1));
 
     if (stage) {
       let touchStartX = 0;
