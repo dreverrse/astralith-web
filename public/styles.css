@@ -39,33 +39,79 @@ body {
   margin-inline: auto;
 }
 
-/* Minimal Uncle-Rudy-style top header (no sticky SaaS bar) */
+/* Subtle top reading progress hairline */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 80;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.92));
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Fixed Floating Glassmorphic Navigation Pill */
 .site-header {
-  padding-top: clamp(20px, 3.6vw, 44px);
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  pointer-events: none;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .header-inner {
+  pointer-events: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
+  width: min(92%, 1060px);
+  padding: 9px 14px 9px 10px;
+  border-radius: 999px;
+  background: rgba(18, 18, 22, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 12px 34px rgba(0, 0, 0, 0.38);
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    padding 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.site-header.is-scrolled .header-inner {
+  background: rgba(12, 12, 16, 0.80);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 18px 46px rgba(0, 0, 0, 0.65);
 }
 
 .brand-mark {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   text-decoration: none;
   color: var(--ink);
+  flex-shrink: 0;
 }
 
 .brand-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
   overflow: hidden;
   background: #0a0a0c;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   flex-shrink: 0;
 }
 
@@ -77,7 +123,7 @@ body {
 }
 
 .brand-name {
-  font-size: clamp(18px, 1.8vw, 24px);
+  font-size: clamp(16px, 1.5vw, 19px);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1;
@@ -86,26 +132,25 @@ body {
 .header-links {
   display: flex;
   align-items: center;
-  gap: clamp(16px, 2.2vw, 28px);
+  gap: clamp(12px, 2vw, 22px);
 }
 
 .text-link {
   background: none;
   border: none;
-  color: var(--ink);
+  color: rgba(255, 255, 255, 0.84);
   font-family: var(--font-rounded);
-  font-size: clamp(14px, 1.3vw, 17px);
+  font-size: clamp(13px, 1.15vw, 15px);
   font-weight: 500;
-  letter-spacing: 0.01em;
-  text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.42);
-  text-underline-offset: 5px;
+  letter-spacing: -0.01em;
+  text-decoration: none;
   cursor: pointer;
-  transition: opacity 0.2s ease;
+  white-space: nowrap;
+  transition: color 0.2s ease, opacity 0.2s ease;
 }
 
 .text-link:hover {
-  opacity: 0.68;
+  color: #ffffff;
 }
 
 .lang-switch {
@@ -170,13 +215,13 @@ body {
   letter-spacing: -0.01em;
 }
 
-/* Centered Hero */
+/* Centered Hero (accounts for fixed glassmorphic nav height) */
 .hero {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding-top: clamp(56px, 9vw, 118px);
+  padding-top: clamp(114px, 14vw, 162px);
 }
 
 .hero-tag {
@@ -208,6 +253,7 @@ body {
 /* Hero 3-Phone Real App Showcase (Editorial spread on desktop, interactive switcher on mobile) */
 .hero-stage {
   margin-top: clamp(44px, 6vw, 76px);
+  scroll-margin-top: 96px;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -274,17 +320,17 @@ body {
 }
 
 .real-phone[data-screen="insights"] {
-  transform: scale(0.91) rotate(-3.2deg) translateY(14px);
+  transform: scale(0.91) rotate(-3.2deg) translateY(calc(14px + var(--side-shift, 0px)));
 }
 
 .real-phone[data-screen="wallet"] {
-  transform: scale(0.91) rotate(3.2deg) translateY(14px);
+  transform: scale(0.91) rotate(3.2deg) translateY(calc(14px + var(--side-shift, 0px)));
 }
 
 .real-phone.active {
   width: clamp(238px, 27vw, 306px);
   opacity: 1;
-  transform: scale(1) rotate(0deg) translateY(-6px);
+  transform: scale(1) rotate(0deg) translateY(calc(-6px + var(--hero-shift, 0px)));
   border-color: rgba(255, 255, 255, 0.28);
   z-index: 4;
 }
@@ -927,20 +973,65 @@ body {
 }
 
 /* Soft Scroll Reveal (just like Uncle Rudy's data-reveal) */
+/* Choreographed Staggered Scroll Reveal (GPU-accelerated) */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(28px) scale(0.985);
+  filter: blur(4px);
+  transition:
+    opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    filter 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
 }
 
 [data-reveal].in {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.b-card,
+.showcase-tile {
+  transition:
+    opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    border-color 0.3s ease;
+}
+
+.b-card.in:hover,
+.showcase-tile.in:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  transform: translateY(-3px);
+}
+
+.giant-wordmark-wrap[data-reveal] {
+  transform: translateY(36px) scale(0.96);
+}
+
+.giant-wordmark-wrap[data-reveal].in {
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  .giant-wordmark-wrap[data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
 }
 
 @media (max-width: 860px) {
+  .site-header {
+    top: 10px;
+  }
+
   .header-inner {
     gap: 10px;
+    padding: 8px 10px 8px 8px;
   }
 
   .header-links {
@@ -957,8 +1048,8 @@ body {
   }
 
   .brand-icon {
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
   }
 
   .support-card {

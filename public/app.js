@@ -271,7 +271,15 @@
   }
 
   function initReveal() {
-    const els = document.querySelectorAll('[data-reveal]');
+    const els = Array.from(document.querySelectorAll('[data-reveal]'));
+
+    // Auto-stagger sibling cards inside grids for crisp cascade motion
+    document.querySelectorAll('.pair-grid, .bento-asym').forEach((grid) => {
+      grid.querySelectorAll('[data-reveal]').forEach((card, idx) => {
+        card.style.setProperty('--reveal-delay', `${Math.min(idx * 85, 340)}ms`);
+      });
+    });
+
     if (!('IntersectionObserver' in window)) {
       els.forEach((el) => el.classList.add('in'));
       return;
@@ -285,9 +293,49 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
     );
     els.forEach((el) => io.observe(el));
+  }
+
+  function initScrollEffects() {
+    const header = document.getElementById('siteHeader');
+    const progressBar = document.getElementById('scrollProgress');
+    const stage = document.getElementById('phonesStage');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let ticking = false;
+
+    function update() {
+      ticking = false;
+      const y = window.scrollY || window.pageYOffset || 0;
+
+      if (header) {
+        header.classList.toggle('is-scrolled', y > 24);
+      }
+
+      if (progressBar) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+        progressBar.style.transform = `scaleX(${pct.toFixed(4)})`;
+      }
+
+      if (stage && !reducedMotion && window.innerWidth > 860) {
+        const shift = Math.min(26, Math.max(-18, (y - 120) * 0.045));
+        stage.style.setProperty('--hero-shift', `${(-shift * 0.65).toFixed(1)}px`);
+        stage.style.setProperty('--side-shift', `${(shift * 0.85).toFixed(1)}px`);
+      }
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -303,6 +351,7 @@
     initScreenShowcase();
     initModals();
     initReveal();
+    initScrollEffects();
     loadLatestRelease();
   });
 })();
