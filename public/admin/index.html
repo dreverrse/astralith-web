@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#070709" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Astralith Dev" />
+  <title>Astralith · Developer Console</title>
+  <link rel="icon" type="image/jpeg" href="/astralith-logo.jpg" />
+  <link rel="apple-touch-icon" href="/astralith-logo.jpg" />
+  <link rel="manifest" href="/admin/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin/admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <!-- ===================== 1. ADMIN LOGIN GATE ===================== -->
+  <main id="auth-view" class="auth-shell">
+    <section class="auth-card">
+      <div class="auth-brand">
+        <img src="/astralith-logo.jpg" alt="Astralith" class="brand-logo" />
+        <div>
+          <span class="pill-badge">DEVELOPER CONSOLE</span>
+          <h1>Astralith Monitor</h1>
+        </div>
+      </div>
+      <p class="auth-sub">
+        Pantau pengguna aktif, distribusi versi APK, crash log anonim, pengumuman in-app, dan status rilis secara real-time.
+      </p>
+
+      <div id="auth-error" class="alert-box hidden" role="alert"></div>
+
+      <form id="login-form" class="form-stack">
+        <details id="config-details" class="config-accordion" open>
+          <summary>Konfigurasi Supabase Project (disimpan lokal di browser)</summary>
+          <div class="accordion-body">
+            <label class="field">
+              <span>Supabase Project URL</span>
+              <input id="input-url" type="url" required placeholder="https://xxxxx.supabase.co" autocomplete="url" />
+            </label>
+            <label class="field">
+              <span>Supabase Anon Public Key</span>
+              <input id="input-anon" type="password" required placeholder="eyJhbGciOiJIUzI1NiIs..." autocomplete="off" />
+            </label>
+          </div>
+        </details>
+
+        <label class="field">
+          <span>Email Admin</span>
+          <input id="input-email" type="email" required placeholder="admin@email.com" autocomplete="email" />
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <input id="input-password" type="password" required placeholder="••••••••" autocomplete="current-password" />
+        </label>
+
+        <button id="btn-login" type="submit" class="btn-primary">
+          <span>Masuk ke Console</span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <span id="auth-live-version" class="mono-muted">Memuat versi rilis...</span>
+        <a href="/" class="link-muted">← Landing Page</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 2. AUTHENTICATED CONSOLE ===================== -->
+  <div id="dashboard-view" class="console-shell hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <img src="/astralith-logo.jpg" alt="Astralith" class="topbar-logo" />
+          <div class="topbar-titles">
+            <div class="topbar-title-row">
+              <strong>Astralith Console</strong>
+              <span id="live-ver-pill" class="ver-pill">v—</span>
+            </div>
+            <span id="admin-email-label" class="topbar-sub">Memuat sesi...</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-refresh" class="btn-ghost" title="Refresh data">
+            <span class="refresh-dot"></span>
+            <span class="hide-xs">Refresh</span>
+          </button>
+          <button id="btn-logout" class="btn-danger-ghost" title="Keluar">Keluar</button>
+        </div>
+      </div>
+
+      <nav class="tab-bar" role="tablist" aria-label="Developer Console Tabs">
+        <button class="tab-btn active" data-tab="overview" role="tab">Ringkasan</button>
+        <button class="tab-btn" data-tab="errors" role="tab">
+          Error Log <span id="tab-error-badge" class="count-badge hidden">0</span>
+        </button>
+        <button class="tab-btn" data-tab="announcements" role="tab">Pengumuman</button>
+        <button class="tab-btn" data-tab="releases" role="tab">Rilis &amp; CI</button>
+      </nav>
+    </header>
+
+    <main class="console-main">
+      <div id="console-toast" class="toast hidden" role="status"></div>
+      <div id="console-alert" class="alert-box hidden" role="alert"></div>
+
+      <!-- TAB 1: OVERVIEW -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="kpi-grid">
+          <article class="kpi-card accent-yellow">
+            <span class="kpi-label">Total Akun Terdaftar</span>
+            <strong id="kpi-users" class="kpi-value">—</strong>
+            <span id="kpi-users-sub" class="kpi-sub">+0 dalam 7 hari</span>
+          </article>
+          <article class="kpi-card accent-emerald">
+            <span class="kpi-label">Aktif Harian (DAU)</span>
+            <strong id="kpi-dau" class="kpi-value">—</strong>
+            <span id="kpi-wau-mau" class="kpi-sub">WAU: — · MAU: —</span>
+          </article>
+          <article class="kpi-card accent-cyan">
+            <span class="kpi-label">Total Install Aktif</span>
+            <strong id="kpi-installs" class="kpi-value">—</strong>
+            <span id="kpi-sessions" class="kpi-sub">0 sesi tercatat</span>
+          </article>
+          <article class="kpi-card accent-coral">
+            <span class="kpi-label">Error Belum Selesai</span>
+            <strong id="kpi-errors" class="kpi-value">—</strong>
+            <span id="kpi-errors-sub" class="kpi-sub">Total 0 log</span>
+          </article>
+        </div>
+
+        <div class="two-col">
+          <!-- 14-Day Activity Chart -->
+          <section class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>Aktivitas 14 Hari Terakhir</h2>
+                <p class="muted">Perangkat aktif harian vs akun baru terdaftar</p>
+              </div>
+              <div class="chart-legend">
+                <span><i class="dot dot-emerald"></i>Aktif</span>
+                <span><i class="dot dot-yellow"></i>Akun Baru</span>
+              </div>
+            </div>
+            <div id="activity-chart" class="bar-chart" aria-label="14 day activity chart"></div>
+          </section>
+
+          <!-- Version Distribution -->
+          <section class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>Distribusi Versi APK</h2>
+                <p class="muted">Adopsi versi di perangkat pengguna</p>
+              </div>
+            </div>
+            <div id="version-bars" class="dist-list"></div>
+          </section>
+        </div>
+
+        <div class="two-col">
+          <!-- Language & Currency -->
+          <section class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>Bahasa &amp; Mata Uang</h2>
+                <p class="muted">Preferensi perangkat aktif</p>
+              </div>
+            </div>
+            <div class="split-mini">
+              <div>
+                <h3 class="mini-title">Bahasa</h3>
+                <div id="lang-bars" class="dist-list"></div>
+              </div>
+              <div>
+                <h3 class="mini-title">Mata Uang</h3>
+                <div id="curr-bars" class="dist-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Privacy-Safe Aggregate Vault Stats -->
+          <section class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>Agregat Cloud Vault</h2>
+                <p class="muted">Jumlah entitas tersinkron (tanpa melihat nominal/catatan pribadi)</p>
+              </div>
+            </div>
+            <div class="agg-grid">
+              <div class="agg-item">
+                <span>Dompet / Kartu</span>
+                <strong id="agg-cards">—</strong>
+              </div>
+              <div class="agg-item">
+                <span>Transaksi</span>
+                <strong id="agg-txs">—</strong>
+              </div>
+              <div class="agg-item">
+                <span>Target Tabungan</span>
+                <strong id="agg-goals">—</strong>
+              </div>
+              <div class="agg-item">
+                <span>Utang &amp; Piutang</span>
+                <strong id="agg-debts">—</strong>
+              </div>
+              <div class="agg-item">
+                <span>Tagihan Berulang</span>
+                <strong id="agg-bills">—</strong>
+              </div>
+              <div class="agg-item">
+                <span>Profil Tersinkron</span>
+                <strong id="agg-profiles">—</strong>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- TAB 2: ERROR & CRASH LOGS -->
+      <section id="tab-errors" class="tab-panel">
+        <div class="panel-card">
+          <div class="panel-head wrap-head">
+            <div>
+              <h2>Crash &amp; Error Log Anonim</h2>
+              <p class="muted">Dilaporkan otomatis dari Flutter saat terjadi error tak tertangani</p>
+            </div>
+            <div class="toolbar">
+              <div class="segmented">
+                <button class="seg-btn active" data-err-filter="open">Belum Selesai</button>
+                <button class="seg-btn" data-err-filter="all">Semua</button>
+              </div>
+              <button id="btn-clear-resolved" class="btn-danger-ghost">Hapus yg Selesai</button>
+            </div>
+          </div>
+          <div id="error-list" class="stack-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: IN-APP ANNOUNCEMENTS -->
+      <section id="tab-announcements" class="tab-panel">
+        <div class="two-col asym-col">
+          <section class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>Kirim Pengumuman In-App</h2>
+                <p class="muted">Langsung muncul di tab Notifikasi semua pengguna Astralith</p>
+              </div>
+            </div>
+            <form id="ann-form" class="form-stack">
+              <label class="field">
+                <span>Tingkat / Warna</span>
+                <select id="ann-severity">
+                  <option value="info">Info (Biru Cyan)</option>
+                  <option value="update">Pembaruan (Hijau Emerald)</option>
+                  <option value="warning">Peringatan / Maintenance (Kuning Amber)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Judul (Bahasa Indonesia)</span>
+                <input id="ann-title-id" type="text" required placeholder="Contoh: Fitur Baru Tersedia!" />
+              </label>
+              <label class="field">
+                <span>Isi Pesan (Bahasa Indonesia)</span>
+                <textarea id="ann-body-id" rows="3" required placeholder="Tulis pesan singkat untuk pengguna..."></textarea>
+              </label>
+              <label class="field">
+                <span>Title (English · opsional)</span>
+                <input id="ann-title-en" type="text" placeholder="Example: New Feature Available!" />
+              </label>
+              <label class="field">
+                <span>Message (English · opsional)</span>
+                <textarea id="ann-body-en" rows="2" placeholder="Optional English translation..."></textarea>
+              </label>
+              <button type="submit" class="btn-primary">Publikasikan Pengumuman</button>
+            </form>
+          </section>
+
+          <section class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>Daftar Pengumuman</h2>
+                <p class="muted">Aktifkan, nonaktifkan, atau hapus pengumuman kapan saja</p>
+              </div>
+            </div>
+            <div id="ann-list" class="stack-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- TAB 4: RELEASES & CI -->
+      <section id="tab-releases" class="tab-panel">
+        <div class="two-col">
+          <section class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>Feed Live Vercel (<code>/version.json</code>)</h2>
+                <p class="muted">Sumber utama auto-updater aplikasi Android</p>
+              </div>
+              <a href="/version.json" target="_blank" rel="noopener" class="link-muted">Buka JSON ↗</a>
+            </div>
+            <div id="vercel-feed-card" class="feed-box">Memuat version.json...</div>
+
+            <div class="divider"></div>
+
+            <div class="panel-head">
+              <div>
+                <h3>Riwayat Publish Terbaru (GitHub)</h3>
+                <p class="muted">Commit otomatis ke <code>dreverrse/astralith-web</code></p>
+              </div>
+            </div>
+            <div id="gh-commits-list" class="stack-list"></div>
+          </section>
+
+          <section class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>Kontrol Rilis Supabase (<code>app_releases</code>)</h2>
+                <p class="muted">Atur Force/Mandatory Update atau catatan rilis khusus</p>
+              </div>
+            </div>
+            <form id="release-form" class="form-stack">
+              <div class="row-2">
+                <label class="field">
+                  <span>Versi</span>
+                  <input id="rel-version" type="text" required placeholder="2.3.0" />
+                </label>
+                <label class="field">
+                  <span>Build Number</span>
+                  <input id="rel-build" type="number" required placeholder="36" min="1" />
+                </label>
+              </div>
+              <label class="field">
+                <span>Download URL APK</span>
+                <input id="rel-url" type="url" required placeholder="https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk" />
+              </label>
+              <label class="field">
+                <span>Changelog (ID)</span>
+                <textarea id="rel-notes-id" rows="2" placeholder="• Pembaruan penting..."></textarea>
+              </label>
+              <label class="field">
+                <span>Changelog (EN)</span>
+                <textarea id="rel-notes-en" rows="2" placeholder="• Important update..."></textarea>
+              </label>
+              <label class="check-row">
+                <input id="rel-mandatory" type="checkbox" />
+                <span>Wajib Update (Mandatory / Force Update)</span>
+              </label>
+              <button type="submit" class="btn-primary">Simpan ke Supabase Releases</button>
+            </form>
+
+            <div class="divider"></div>
+            <div id="supabase-releases-list" class="stack-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

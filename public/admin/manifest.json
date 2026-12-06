@@ -1,0 +1,19 @@
+{
+  "name": "Astralith Developer Console",
+  "short_name": "Astralith Dev",
+  "description": "Private developer monitoring console for Astralith app telemetry, crash logs, releases, and announcements.",
+  "start_url": "/admin",
+  "scope": "/admin",
+  "display": "standalone",
+  "background_color": "#070709",
+  "theme_color": "#070709",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/astralith-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
