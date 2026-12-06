@@ -1,9 +1,9 @@
 {
-  "version": "2.2.1",
-  "buildNumber": 33,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.2.1",
-  "changelogId": "• Pembaruan Astralith v2.2.1\n• feat(v2.2.1): upgrade onboarding to live interactive 9-step spotlight coach-mark walkthrough pointing directly at real UI buttons",
-  "changelogEn": "• Astralith v2.2.1 release\n• feat(v2.2.1): upgrade onboarding to live interactive 9-step spotlight coach-mark walkthrough pointing directly at real UI buttons",
+  "version": "2.2.2",
+  "buildNumber": 34,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.2.2",
+  "changelogId": "• Pembaruan Astralith v2.2.2\n• fix(v2.2.2): fix Scan Struk tutorial spotlight alignment + add smooth pull-to-refresh on Home screen",
+  "changelogEn": "• Astralith v2.2.2 release\n• fix(v2.2.2): fix Scan Struk tutorial spotlight alignment + add smooth pull-to-refresh on Home screen",
   "isMandatory": false,
-  "publishedAt": "2026-12-06T13:59:24Z"
+  "publishedAt": "2026-12-06T14:19:37Z"
 }
