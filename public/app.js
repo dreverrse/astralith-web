@@ -11,7 +11,10 @@
       heroTitle: 'Catat uang tanpa ribet, tanpa iklan, tanpa drama.',
       ctaDownload: 'Unduh untuk Android',
       heroSubMeta: 'APK resmi · Gratis · Update langsung dari dalam aplikasi',
-      stageHint: 'Coba ketuk kartunya.',
+      tabHome: 'Beranda',
+      tabWallet: 'Dompet Kaca',
+      tabInsights: 'Analitik',
+      stageHint: 'Tampilan asli dari aplikasi Astralith di Android. Ketuk layar lain untuk melihat detailnya.',
       s2Head: 'Foto struknya. Ketik hitungannya. Beres.',
       s2Sub: 'Kebanyakan aplikasi catatan keuangan bikin malas di hari ketiga. Astralith dibuat biar kamu selesai nyatet dalam lima detik.',
       p1Title: 'Scan struk jalan 100% di HP sendiri',
@@ -57,7 +60,10 @@
       heroTitle: 'Track your money. No ads, no clutter, no drama.',
       ctaDownload: 'Download for Android',
       heroSubMeta: 'Direct APK · Free · Auto-updates inside the app',
-      stageHint: 'Tap any card.',
+      tabHome: 'Home',
+      tabWallet: 'Glass Wallet',
+      tabInsights: 'Insights',
+      stageHint: 'Real screenshots from Astralith on Android. Tap any phone to focus it.',
       s2Head: 'Snap the receipt. Do the math. Done.',
       s2Sub: 'Most finance apps lose you by day three. Astralith gets out of your way so logging takes five seconds.',
       p1Title: 'Receipt OCR runs locally on your phone',
@@ -168,42 +174,22 @@
     } catch (_) {}
   }
 
-  function initWallet() {
-    const cards = Array.from(document.querySelectorAll('.w-card'));
-    const pocket = document.getElementById('glassPocket');
-    const lbl = document.getElementById('pocketLbl');
-    const val = document.getElementById('pocketVal');
-    const pills = document.getElementById('pocketPills');
-    if (!cards.length || !pocket) return;
+  function initScreenShowcase() {
+    const phones = Array.from(document.querySelectorAll('.real-phone'));
+    const tabs = Array.from(document.querySelectorAll('.screen-tab'));
+    if (!phones.length) return;
 
-    let active = null;
-    function reset() {
-      active = null;
-      cards.forEach((c) => c.classList.remove('selected', 'dimmed'));
-      lbl.textContent = 'Total Balance';
-      val.textContent = 'Rp 24.850.000';
-      pills.classList.remove('show');
+    function select(name) {
+      phones.forEach((p) => p.classList.toggle('active', p.dataset.screen === name));
+      tabs.forEach((t) => t.classList.toggle('active', t.dataset.selectScreen === name));
     }
 
-    cards.forEach((card) => {
-      card.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (active === card) {
-          reset();
-          return;
-        }
-        active = card;
-        cards.forEach((c) => {
-          c.classList.toggle('selected', c === card);
-          c.classList.toggle('dimmed', c !== card);
-        });
-        lbl.textContent = card.dataset.label || 'Wallet';
-        val.textContent = card.dataset.balance || 'Rp 0';
-        pills.classList.add('show');
-      });
+    phones.forEach((p) => {
+      p.addEventListener('click', () => select(p.dataset.screen));
     });
-
-    pocket.addEventListener('click', reset);
+    tabs.forEach((t) => {
+      t.addEventListener('click', () => select(t.dataset.selectScreen));
+    });
   }
 
   function initModals() {
@@ -264,7 +250,7 @@
       });
     }
     renderLang();
-    initWallet();
+    initScreenShowcase();
     initModals();
     initReveal();
     loadLatestRelease();

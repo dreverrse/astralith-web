@@ -46,55 +46,34 @@
         <div class="cta-sub" id="heroSubMeta" data-i18n="heroSubMeta">APK resmi · Gratis · Update langsung dari dalam aplikasi</div>
       </div>
 
-      <!-- Interactive Astralith Glass Wallet inside minimal phone stage -->
+      <!-- Real Astralith App 3-Phone Showcase (profile & name censored cleanly) -->
       <div class="hero-stage" data-reveal>
-        <div class="phone-shell">
-          <div class="phone-screen">
-            <div class="phone-topbar">
-              <div class="phone-user">
-                <span class="phone-avatar"><img src="/astralith-logo.jpg" alt="" /></span>
-                <span>Astralith</span>
-              </div>
-              <span class="phone-currency">IDR</span>
+        <div class="screen-tabs" role="tablist">
+          <button type="button" class="screen-tab" data-select-screen="home" data-i18n="tabHome">Beranda</button>
+          <button type="button" class="screen-tab active" data-select-screen="wallet" data-i18n="tabWallet">Dompet Kaca</button>
+          <button type="button" class="screen-tab" data-select-screen="insights" data-i18n="tabInsights">Analitik</button>
+        </div>
+
+        <div class="phones-trio">
+          <div class="real-phone" data-screen="home">
+            <div class="real-phone-frame">
+              <img src="/screens/home.jpg" alt="Tampilan Beranda dan Transaksi Astralith" loading="eager" />
             </div>
+          </div>
 
-            <div class="glass-wallet" id="glassWallet">
-              <div class="wallet-caption">Wallet</div>
+          <div class="real-phone active" data-screen="wallet">
+            <div class="real-phone-frame">
+              <img src="/screens/wallet.jpg" alt="Tampilan Astralith Glass Wallet" loading="eager" />
+            </div>
+          </div>
 
-              <div class="w-card w-card-back" data-label="BCA" data-balance="Rp 12.450.000">
-                <div class="w-card-head">
-                  <div class="logo-plate"><img src="/logos/bca.svg" alt="BCA" /></div>
-                  <span class="card-num">•••• 7642</span>
-                </div>
-              </div>
-
-              <div class="w-card w-card-mid" data-label="ShopeePay" data-balance="Rp 4.150.000">
-                <div class="w-card-head">
-                  <div class="logo-plate"><img src="/logos/shopeepay.svg" alt="ShopeePay" /></div>
-                  <span class="card-num">•••• 4819</span>
-                </div>
-              </div>
-
-              <div class="w-card w-card-front" data-label="GoPay" data-balance="Rp 8.250.000">
-                <div class="w-card-head">
-                  <div class="logo-plate"><img src="/logos/gopay.svg" alt="GoPay" /></div>
-                  <span class="card-num">•••• 9031</span>
-                </div>
-              </div>
-
-              <div class="glass-pocket" id="glassPocket">
-                <div class="pocket-lbl" id="pocketLbl">Total Balance</div>
-                <div class="pocket-val" id="pocketVal">Rp 24.850.000</div>
-                <div class="pocket-pills" id="pocketPills">
-                  <span>Freeze</span>
-                  <span>Details</span>
-                  <span>Limit</span>
-                </div>
-              </div>
+          <div class="real-phone" data-screen="insights">
+            <div class="real-phone-frame">
+              <img src="/screens/insights.jpg" alt="Tampilan Analitik dan Anggaran Astralith" loading="eager" />
             </div>
           </div>
         </div>
-        <p class="stage-hint" data-i18n="stageHint">Coba ketuk kartunya.</p>
+        <p class="stage-hint" data-i18n="stageHint">Tampilan asli dari aplikasi Astralith di Android. Ketuk layar lain untuk melihat detailnya.</p>
       </div>
     </section>
 

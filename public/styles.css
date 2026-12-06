@@ -204,7 +204,7 @@ body {
   align-items: center;
 }
 
-/* Hero Phone Stage with real interactive Astralith Glass Wallet */
+/* Hero 3-Phone Real App Showcase (Editorial spread on desktop, interactive switcher on mobile) */
 .hero-stage {
   margin-top: clamp(44px, 6vw, 76px);
   width: 100%;
@@ -213,227 +213,95 @@ body {
   align-items: center;
 }
 
-.phone-shell {
-  width: min(100%, 368px);
-  border-radius: 46px;
-  padding: 14px;
-  background: linear-gradient(180deg, #1b1b1f 0%, #0d0d10 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow:
-    0 40px 100px rgba(0, 0, 0, 0.9),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
-}
-
-.phone-screen {
-  background: #0b0b0d;
-  border-radius: 34px;
-  padding: 18px 16px 20px;
-  overflow: hidden;
-}
-
-.phone-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
-  padding: 0 4px;
-}
-
-.phone-user {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.phone-avatar {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.phone-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.phone-currency {
-  font-size: 11px;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.55);
-  background: rgba(255, 255, 255, 0.07);
-  padding: 4px 9px;
+.screen-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px;
   border-radius: 999px;
+  background: #141416;
+  border: 1px solid var(--hairline);
+  margin-bottom: 28px;
 }
 
-/* Interactive Astralith Glass Wallet inside phone */
-.glass-wallet {
-  position: relative;
-  width: 100%;
-  height: 318px;
-  border-radius: 30px;
-  background: #1a1a1d;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  overflow: hidden;
-  user-select: none;
-}
-
-.wallet-caption {
-  position: absolute;
-  top: 16px;
-  inset-inline: 0;
-  text-align: center;
-  font-size: 13px;
+.screen-tab {
+  background: transparent;
+  border: none;
+  color: var(--ink-muted);
+  font-family: var(--font-rounded);
+  font-size: 13.5px;
   font-weight: 600;
-  color: #8e8e93;
-  z-index: 2;
-}
-
-.w-card {
-  position: absolute;
-  left: 20px;
-  right: 20px;
-  height: 158px;
-  border-radius: 18px;
-  border: 1.5px solid rgba(255, 255, 255, 0.85);
-  padding: 13px 15px;
+  padding: 8px 16px;
+  border-radius: 999px;
   cursor: pointer;
-  transition: transform 0.52s cubic-bezier(0.22, 1.24, 0.36, 1), opacity 0.28s ease;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
-.w-card-back {
-  top: 52px;
-  background: linear-gradient(135deg, #1b58ff 0%, #37d2ff 100%);
-  transform: rotate(14deg) translate(14px, -4px);
-  z-index: 3;
+.screen-tab.active {
+  background: #ffffff;
+  color: #000000;
 }
 
-.w-card-mid {
-  top: 70px;
-  background: linear-gradient(135deg, #fff5ef 0%, #ff8a73 100%);
-  transform: rotate(-3deg) translate(-5px, 0);
+.phones-trio {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.2vw, 28px);
+  padding: 8px 0 12px;
+}
+
+.real-phone {
+  position: relative;
+  width: 276px;
+  border-radius: 42px;
+  padding: 10px;
+  background: linear-gradient(180deg, #242429 0%, #0e0e11 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.88),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, border-color 0.3s ease;
+  opacity: 0.66;
+  transform: scale(0.92);
+}
+
+.real-phone[data-screen="home"] {
+  transform: scale(0.91) rotate(-3.5deg) translateY(14px);
+}
+
+.real-phone[data-screen="insights"] {
+  transform: scale(0.91) rotate(3.5deg) translateY(14px);
+}
+
+.real-phone.active {
+  width: 312px;
+  opacity: 1;
+  transform: scale(1) rotate(0deg) translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.28);
   z-index: 4;
 }
 
-.w-card-front {
-  top: 88px;
-  background: linear-gradient(135deg, #24df96 0%, #0f9f6d 100%);
-  transform: rotate(0deg);
-  z-index: 5;
+.real-phone:not(.active):hover {
+  opacity: 0.9;
 }
 
-.w-card.selected {
-  transform: rotate(0deg) translateY(-42px) scale(1.03) !important;
-  z-index: 8 !important;
-  opacity: 1 !important;
+.real-phone-frame {
+  border-radius: 32px;
+  overflow: hidden;
+  background: #09090b;
+  aspect-ratio: 900 / 1908;
 }
 
-.w-card.dimmed {
-  opacity: 0.4;
-}
-
-.w-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.logo-plate {
-  width: 42px;
-  height: 26px;
-  border-radius: 7px;
-  background: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 6px;
-}
-
-.logo-plate img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-
-.card-num {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.9);
-  font-variant-numeric: tabular-nums;
-}
-
-.w-card-mid .card-num {
-  color: rgba(20, 20, 24, 0.8);
-}
-
-.glass-pocket {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 59%;
-  border-radius: 24px 24px 30px 30px;
-  background: rgba(35, 35, 40, 0.56);
-  backdrop-filter: blur(26px) saturate(160%);
-  -webkit-backdrop-filter: blur(26px) saturate(160%);
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -16px 28px rgba(0, 0, 0, 0.34);
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 14px 18px;
-  cursor: pointer;
-}
-
-.pocket-lbl {
-  font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.74);
-  margin-bottom: 4px;
-}
-
-.pocket-val {
-  font-size: 27px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-  font-variant-numeric: tabular-nums;
-}
-
-.pocket-pills {
-  display: flex;
-  gap: 6px;
-  margin-top: 10px;
-  opacity: 0;
-  transform: translateY(6px);
-  pointer-events: none;
-  transition: opacity 0.22s ease, transform 0.22s ease;
-}
-
-.pocket-pills.show {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-.pocket-pills span {
-  font-size: 10.5px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.13);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+.real-phone-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .stage-hint {
-  margin-top: 14px;
+  margin-top: 16px;
   font-size: 13px;
   color: var(--ink-muted);
 }
@@ -960,6 +828,20 @@ body {
 }
 
 @media (max-width: 860px) {
+  .phones-trio {
+    position: relative;
+  }
+
+  .real-phone {
+    display: none;
+  }
+
+  .real-phone.active {
+    display: block;
+    width: min(86vw, 316px);
+    transform: none;
+  }
+
   .pair-grid {
     grid-template-columns: 1fr;
   }
