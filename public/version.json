@@ -1,9 +1,9 @@
 {
-  "version": "2.2.3",
-  "buildNumber": 35,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.2.3",
-  "changelogId": "• Pembaruan Astralith v2.2.3\n• feat(v2.2.3): localize all transaction, scanner, analytics, notifications & export categories (ID/EN)",
-  "changelogEn": "• Astralith v2.2.3 release\n• feat(v2.2.3): localize all transaction, scanner, analytics, notifications & export categories (ID/EN)",
+  "version": "2.3.0",
+  "buildNumber": 36,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.3.0",
+  "changelogId": "• Pembaruan Astralith v2.3.0\n• feat(v2.3.0): add privacy-first telemetry, anonymous crash reporting, developer announcements & Supabase monitoring schema",
+  "changelogEn": "• Astralith v2.3.0 release\n• feat(v2.3.0): add privacy-first telemetry, anonymous crash reporting, developer announcements & Supabase monitoring schema",
   "isMandatory": false,
-  "publishedAt": "2026-12-06T14:42:37Z"
+  "publishedAt": "2026-12-06T16:35:26Z"
 }
