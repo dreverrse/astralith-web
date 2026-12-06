@@ -338,6 +338,42 @@
     update();
   }
 
+  function initMobileNav() {
+    const header = document.getElementById('siteHeader');
+    const toggle = document.getElementById('menuToggle');
+    const drawer = document.getElementById('mobileDrawer');
+    if (!header || !toggle || !drawer) return;
+
+    function setOpen(open) {
+      header.classList.toggle('drawer-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      drawer.setAttribute('aria-hidden', String(!open));
+    }
+
+    toggle.addEventListener('click', () => {
+      setOpen(!header.classList.contains('drawer-open'));
+    });
+
+    document.querySelectorAll('[data-close-drawer]').forEach((el) => {
+      el.addEventListener('click', () => setOpen(false));
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 860) setOpen(false);
+    }, { passive: true });
+  }
+
+  function initCardSpotlights() {
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+    document.querySelectorAll('.b-card, .showcase-tile').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
+        card.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
+      }, { passive: true });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const sw = document.getElementById('langSwitch');
     if (sw) {
@@ -348,10 +384,12 @@
       });
     }
     renderLang();
+    initMobileNav();
     initScreenShowcase();
     initModals();
     initReveal();
     initScrollEffects();
+    initCardSpotlights();
     loadLatestRelease();
   });
 })();

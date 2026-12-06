@@ -27,9 +27,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
 </head>
 <body>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb orb-1"></span>
+    <span class="ambient-orb orb-2"></span>
+  </div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <header class="site-header" id="siteHeader">
     <nav class="wrap header-inner">
@@ -39,13 +43,27 @@
       </a>
 
       <div class="header-links">
-        <a href="#preview" class="text-link hide-mobile" data-i18n="navPreview">Preview</a>
-        <button type="button" class="text-link" data-open-modal="installModal" data-i18n="navInstall">Cara pasang</button>
-        <button type="button" class="text-link" data-open-modal="privacyModal" data-i18n="navPrivacy">Privasi</button>
-        <a href="https://buymeacoffee.com/4ndrexyz" target="_blank" rel="noopener noreferrer" class="text-link" data-i18n="navSupport">Dukung</a>
+        <a href="#preview" class="text-link nav-desktop" data-i18n="navPreview">Preview</a>
+        <button type="button" class="text-link nav-desktop" data-open-modal="installModal" data-i18n="navInstall">Cara pasang</button>
+        <button type="button" class="text-link nav-desktop" data-open-modal="privacyModal" data-i18n="navPrivacy">Privasi</button>
+        <a href="https://buymeacoffee.com/4ndrexyz" target="_blank" rel="noopener noreferrer" class="nav-bmc-pill" data-i18n="navSupport">Dukung</a>
         <button type="button" id="langSwitch" class="lang-switch">ID</button>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Buka menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
       </div>
     </nav>
+
+    <!-- Full-Width Mobile Glass Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="wrap mobile-drawer-inner">
+        <a href="#preview" class="drawer-link" data-close-drawer data-i18n="navPreview">Preview</a>
+        <button type="button" class="drawer-link" data-open-modal="installModal" data-close-drawer data-i18n="navInstall">Cara pasang</button>
+        <button type="button" class="drawer-link" data-open-modal="privacyModal" data-close-drawer data-i18n="navPrivacy">Privasi</button>
+        <a href="https://buymeacoffee.com/4ndrexyz" target="_blank" rel="noopener noreferrer" class="drawer-link drawer-accent" data-close-drawer data-i18n="supCta">Buy me a coffee</a>
+      </div>
+    </div>
   </header>
 
   <main class="wrap">
@@ -104,6 +122,7 @@
         <article class="showcase-tile" data-reveal>
           <div class="receipt-demo">
             <div class="receipt-paper">
+              <span class="receipt-scan-line" aria-hidden="true"></span>
               <div style="font-weight:700;">INDOMARET SUDIRMAN 42</div>
               <div class="receipt-row"><span>AIR MINERAL 600ML</span><span>4.500</span></div>
               <div class="receipt-row"><span>ROTI COKLAT</span><span>12.000</span></div>
@@ -292,6 +311,6 @@
     </div>
   </div>
 
-  <script src="/app.js?v=7"></script>
+  <script src="/app.js?v=8"></script>
 </body>
 </html>
