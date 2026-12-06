@@ -11,10 +11,10 @@
       heroTitle: 'Catat uang tanpa ribet, tanpa iklan, tanpa drama.',
       ctaDownload: 'Unduh untuk Android',
       heroSubMeta: 'APK resmi · Gratis · Update langsung dari dalam aplikasi',
-      tabLogin: 'Masuk & Demo',
-      tabWallet: 'Dompet Kaca',
-      tabInsights: 'Analitik',
-      stageHint: 'Tampilan asli Astralith di Android. Ketuk layar lain untuk melihat detailnya.',
+      tabInsights: 'Analitik & Anggaran',
+      tabHome: 'Beranda',
+      tabWallet: 'Kartu',
+      stageHint: 'Sesuai 3 navigasi utama Astralith di Android. Ketuk tab atau layar lain untuk melihat detailnya.',
       s2Head: 'Foto struknya. Ketik hitungannya. Beres.',
       s2Sub: 'Kebanyakan aplikasi catatan keuangan bikin malas di hari ketiga. Astralith dibuat biar kamu selesai nyatet dalam lima detik.',
       p1Title: 'Scan struk jalan 100% di HP sendiri',
@@ -62,10 +62,10 @@
       heroTitle: 'Track your money. No ads, no clutter, no drama.',
       ctaDownload: 'Download for Android',
       heroSubMeta: 'Direct APK · Free · Auto-updates inside the app',
-      tabLogin: 'Sign In & Demo',
-      tabWallet: 'Glass Wallet',
-      tabInsights: 'Insights',
-      stageHint: 'Real screenshots from Astralith on Android. Tap any phone to focus it.',
+      tabInsights: 'Insights & Budgets',
+      tabHome: 'Home',
+      tabWallet: 'Cards',
+      stageHint: 'Matches the 3 main tabs in Astralith on Android. Tap any tab or phone to inspect it.',
       s2Head: 'Snap the receipt. Do the math. Done.',
       s2Sub: 'Most finance apps lose you by day three. Astralith gets out of your way so logging takes five seconds.',
       p1Title: 'Receipt OCR runs locally on your phone',
@@ -125,17 +125,17 @@
     return false;
   }
 
-  const screenOrder = ['login', 'wallet', 'insights'];
+  const screenOrder = ['insights', 'home', 'wallet'];
   const screenCaptions = {
     id: {
-      login: 'Masuk & Mode Demo — Desain monokrom terenkripsi lengkap dengan tombol Coba Tampilan Demo.',
-      wallet: 'Dompet Kaca — Total saldo dan semua kartu tersusun rapi dalam satu kantong kaca.',
       insights: 'Analitik & Anggaran — Target tabungan, utang piutang, scan struk OCR, dan grafik pengeluaran.',
+      home: 'Beranda — Total saldo, aksi kirim/minta cepat, ringkasan pengeluaran, dan daftar transaksi harian.',
+      wallet: 'Kartu & Dompet Kaca — Total saldo dan semua kartu bank atau e-wallet tersusun rapi dalam satu kantong.',
     },
     en: {
-      login: 'Sign In & Demo Mode — Encrypted monochrome login with instant one-tap Demo Mode.',
-      wallet: 'Glass Wallet — Total balance and all bank/e-wallet cards tucked into one frosted pocket.',
-      insights: 'Insights & Tools — Savings goals, debts, offline receipt OCR, and spending breakdown.',
+      insights: 'Insights & Budgets — Savings goals, debts, offline receipt OCR, and spending breakdown.',
+      home: 'Home — Total balance, quick send/request actions, spending summary, and daily transactions.',
+      wallet: 'Cards & Glass Wallet — Total balance and all bank or e-wallet cards tucked into one frosted pocket.',
     },
   };
   let activeScreenIdx = 1;
