@@ -4,16 +4,20 @@
 
   const copy = {
     id: {
+      navPreview: 'Preview',
       navInstall: 'Cara pasang',
       navPrivacy: 'Privasi',
       navSupport: 'Dukung',
       heroTitle: 'Catat uang tanpa ribet, tanpa iklan, tanpa drama.',
       ctaDownload: 'Unduh untuk Android',
       heroSubMeta: 'APK resmi · Gratis · Update langsung dari dalam aplikasi',
-      tabHome: 'Beranda',
       tabWallet: 'Dompet Kaca',
       tabInsights: 'Analitik',
-      stageHint: 'Tampilan asli dari aplikasi Astralith di Android. Ketuk layar lain untuk melihat detailnya.',
+      tabCards: 'Semua Kartu',
+      tabBudgets: 'Anggaran',
+      tabBills: 'Tagihan',
+      tabLogin: 'Masuk',
+      stageHint: '6 tampilan asli Astralith di Android. Ketuk tab, panah, atau geser layar untuk menjelajahi.',
       s2Head: 'Foto struknya. Ketik hitungannya. Beres.',
       s2Sub: 'Kebanyakan aplikasi catatan keuangan bikin malas di hari ketiga. Astralith dibuat biar kamu selesai nyatet dalam lima detik.',
       p1Title: 'Scan struk jalan 100% di HP sendiri',
@@ -58,16 +62,20 @@
       mP3D: 'Kalau kamu login pakai Email atau Google, sinkronisasi dilindungi Row-Level Security di Supabase. Kapan pun mau berhenti, kamu bisa ekspor JSON atau hapus akun permanen langsung dari Pengaturan Profil.',
     },
     en: {
+      navPreview: 'Preview',
       navInstall: 'How to install',
       navPrivacy: 'Privacy',
       navSupport: 'Support',
       heroTitle: 'Track your money. No ads, no clutter, no drama.',
       ctaDownload: 'Download for Android',
       heroSubMeta: 'Direct APK · Free · Auto-updates inside the app',
-      tabHome: 'Home',
       tabWallet: 'Glass Wallet',
       tabInsights: 'Insights',
-      stageHint: 'Real screenshots from Astralith on Android. Tap any phone to focus it.',
+      tabCards: 'All Cards',
+      tabBudgets: 'Budgets',
+      tabBills: 'Bills',
+      tabLogin: 'Sign In',
+      stageHint: '6 real screenshots from Astralith on Android. Tap any tab, arrows, or swipe to browse.',
       s2Head: 'Snap the receipt. Do the math. Done.',
       s2Sub: 'Most finance apps lose you by day three. Astralith gets out of your way so logging takes five seconds.',
       p1Title: 'Receipt OCR runs locally on your phone',
@@ -131,6 +139,34 @@
     return false;
   }
 
+  const screenOrder = ['wallet', 'insights', 'cards', 'budgets', 'bills', 'login'];
+  const screenCaptions = {
+    id: {
+      wallet: 'Dompet Kaca — Total saldo dan semua kartu tersusun rapi dalam satu kantong kaca.',
+      insights: 'Analitik & Anggaran — Target tabungan, utang piutang, scan struk OCR, dan grafik pengeluaran.',
+      cards: 'Semua Kartu — Kelola saldo, batas bulanan, dan status beku per bank maupun e-wallet.',
+      budgets: 'Anggaran & Catat Cepat — Pantau batas kartu harian serta catat keluar/masuk dalam satu ketuk.',
+      bills: 'Tagihan Berulang & Ekspor — Jadwal langganan auto-catat plus unduh laporan CSV dan PDF.',
+      login: 'Masuk & Mode Demo — Desain monokrom terenkripsi lengkap dengan tombol Coba Tampilan Demo.',
+    },
+    en: {
+      wallet: 'Glass Wallet — Total balance and all bank/e-wallet cards tucked into one frosted pocket.',
+      insights: 'Insights & Tools — Savings goals, debts, offline receipt OCR, and spending breakdown.',
+      cards: 'All Cards — Manage individual balances, monthly limits, and freeze controls at a glance.',
+      budgets: 'Budgets & Quick Log — Track per-card limits and log cash expenses or income in one tap.',
+      bills: 'Recurring Bills & Export — Track auto-posted subscriptions and export CSV or PDF reports.',
+      login: 'Sign In & Demo Mode — Encrypted monochrome login with instant one-tap Demo Mode.',
+    },
+  };
+  let activeScreenIdx = 0;
+
+  function renderStageCaption() {
+    const cap = document.getElementById('stageCaption');
+    if (!cap) return;
+    const key = screenOrder[activeScreenIdx] || 'wallet';
+    cap.textContent = (screenCaptions[lang] || screenCaptions.id)[key] || '';
+  }
+
   function renderLang() {
     const dict = copy[lang] || copy.id;
     document.documentElement.lang = lang;
@@ -140,6 +176,7 @@
     });
     const sw = document.getElementById('langSwitch');
     if (sw) sw.textContent = lang.toUpperCase();
+    renderStageCaption();
     renderRelease();
   }
 
@@ -179,19 +216,59 @@
   function initScreenShowcase() {
     const phones = Array.from(document.querySelectorAll('.real-phone'));
     const tabs = Array.from(document.querySelectorAll('.screen-tab'));
+    const prevBtn = document.getElementById('prevScreen');
+    const nextBtn = document.getElementById('nextScreen');
+    const stage = document.getElementById('phonesStage');
     if (!phones.length) return;
 
-    function select(name) {
-      phones.forEach((p) => p.classList.toggle('active', p.dataset.screen === name));
-      tabs.forEach((t) => t.classList.toggle('active', t.dataset.selectScreen === name));
+    function selectByIndex(idx) {
+      const n = screenOrder.length;
+      activeScreenIdx = ((idx % n) + n) % n;
+      const activeKey = screenOrder[activeScreenIdx];
+      const prevKey = screenOrder[(activeScreenIdx - 1 + n) % n];
+      const nextKey = screenOrder[(activeScreenIdx + 1) % n];
+
+      phones.forEach((p) => {
+        const k = p.dataset.screen;
+        p.classList.toggle('active', k === activeKey);
+        p.classList.toggle('is-prev', k === prevKey);
+        p.classList.toggle('is-next', k === nextKey);
+      });
+      tabs.forEach((t) => {
+        t.classList.toggle('active', t.dataset.selectScreen === activeKey);
+      });
+      renderStageCaption();
     }
 
     phones.forEach((p) => {
-      p.addEventListener('click', () => select(p.dataset.screen));
+      p.addEventListener('click', () => {
+        const idx = screenOrder.indexOf(p.dataset.screen);
+        if (idx >= 0) selectByIndex(idx);
+      });
     });
     tabs.forEach((t) => {
-      t.addEventListener('click', () => select(t.dataset.selectScreen));
+      t.addEventListener('click', () => {
+        const idx = screenOrder.indexOf(t.dataset.selectScreen);
+        if (idx >= 0) selectByIndex(idx);
+      });
     });
+    if (prevBtn) prevBtn.addEventListener('click', () => selectByIndex(activeScreenIdx - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => selectByIndex(activeScreenIdx + 1));
+
+    if (stage) {
+      let touchStartX = 0;
+      stage.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 42) {
+          selectByIndex(dx < 0 ? activeScreenIdx + 1 : activeScreenIdx - 1);
+        }
+      }, { passive: true });
+    }
+
+    selectByIndex(0);
   }
 
   function initModals() {
