@@ -1,8 +1,8 @@
 (() => {
   const SUPABASE_URL = 'https://cqtibojaqlpxifqnwldt.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_JelimF8TIQDSghclDWT7VQ_zbxkBdx4';
-  const GITHUB_RELEASES_API = 'https://api.github.com/repos/dreverrse/astralith-web/releases/latest';
-  const FALLBACK_APK_URL = 'https://github.com/dreverrse/astralith-web/releases/download/v2.0.0/astralith-v2.0.0.apk';
+  const BUNDLED_VERSION = '2.0.0';
+  const DIRECT_APK_URL = '/downloads/astralith-v2.0.0.apk';
 
   const copy = {
     id: {
@@ -106,7 +106,22 @@
   };
 
   let lang = localStorage.getItem('astralith_lang') || 'id';
-  let release = { version: '2.0.0', downloadUrl: FALLBACK_APK_URL };
+  let release = { version: BUNDLED_VERSION, downloadUrl: DIRECT_APK_URL };
+
+  function isNewerSemver(cur, rem) {
+    const parse = (v) =>
+      String(v || '')
+        .replace(/^v/i, '')
+        .split('.')
+        .map((n) => parseInt(n, 10) || 0);
+    const a = parse(cur);
+    const b = parse(rem);
+    for (let i = 0; i < 3; i++) {
+      if ((b[i] || 0) > (a[i] || 0)) return true;
+      if ((b[i] || 0) < (a[i] || 0)) return false;
+    }
+    return false;
+  }
 
   function renderLang() {
     const dict = copy[lang] || copy.id;
@@ -131,11 +146,13 @@
         : `v${v} · Android 8.0+ · Ad-free`;
     }
     document.querySelectorAll('.js-apk-link').forEach((a) => {
-      a.setAttribute('href', release.downloadUrl || FALLBACK_APK_URL);
+      a.setAttribute('href', release.downloadUrl || DIRECT_APK_URL);
+      a.setAttribute('download', `Astralith-v${v}.apk`);
     });
   }
 
   async function loadLatestRelease() {
+    // Only override the local Vercel direct APK if Supabase publishes a strictly newer version (> 2.0.0)
     try {
       const r = await fetch(
         `${SUPABASE_URL}/rest/v1/app_releases?select=version,download_url&order=build_number.desc&limit=1`,
@@ -144,31 +161,12 @@
       if (r.ok) {
         const rows = await r.json();
         if (Array.isArray(rows) && rows.length > 0 && rows[0].download_url) {
-          release = {
-            version: rows[0].version || '2.0.0',
-            downloadUrl: rows[0].download_url,
-          };
-          renderRelease();
-          return;
-        }
-      }
-    } catch (_) {}
-
-    try {
-      const r = await fetch(GITHUB_RELEASES_API, {
-        headers: { Accept: 'application/vnd.github+json' },
-      });
-      if (r.ok) {
-        const d = await r.json();
-        const apk = (d.assets || []).find((a) =>
-          (a.name || '').toLowerCase().endsWith('.apk')
-        );
-        if (d.tag_name) {
-          release = {
-            version: d.tag_name.replace(/^v/i, ''),
-            downloadUrl: apk?.browser_download_url || d.html_url || FALLBACK_APK_URL,
-          };
-          renderRelease();
+          const cleanVer = String(rows[0].version || '').trim().replace(/^v/i, '');
+          const cleanUrl = String(rows[0].download_url || '').replace(/\s+/g, '');
+          if (cleanUrl && isNewerSemver(BUNDLED_VERSION, cleanVer)) {
+            release = { version: cleanVer, downloadUrl: cleanUrl };
+            renderRelease();
+          }
         }
       }
     } catch (_) {}
