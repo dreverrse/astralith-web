@@ -11,13 +11,10 @@
       heroTitle: 'Catat uang tanpa ribet, tanpa iklan, tanpa drama.',
       ctaDownload: 'Unduh untuk Android',
       heroSubMeta: 'APK resmi · Gratis · Update langsung dari dalam aplikasi',
+      tabLogin: 'Masuk & Demo',
       tabWallet: 'Dompet Kaca',
       tabInsights: 'Analitik',
-      tabCards: 'Semua Kartu',
-      tabBudgets: 'Anggaran',
-      tabBills: 'Tagihan',
-      tabLogin: 'Masuk',
-      stageHint: '6 tampilan asli Astralith di Android. Ketuk tab, panah, atau geser layar untuk menjelajahi.',
+      stageHint: 'Tampilan asli Astralith di Android. Ketuk layar lain untuk melihat detailnya.',
       s2Head: 'Foto struknya. Ketik hitungannya. Beres.',
       s2Sub: 'Kebanyakan aplikasi catatan keuangan bikin malas di hari ketiga. Astralith dibuat biar kamu selesai nyatet dalam lima detik.',
       p1Title: 'Scan struk jalan 100% di HP sendiri',
@@ -28,20 +25,16 @@
       s3Sub: 'bukan aplikasi bank yang penuh banner promo, bukan spreadsheet yang bikin pusing. Semua dompet, target, dan utang kumpul rapi di satu tempat.',
       b1Title: '44+ logo e-wallet, bank & crypto',
       b1Desc: 'Ketik GoPay, DANA, BCA, atau PayPal — warna kartu sama logo resminya langsung menyesuaikan sendiri.',
-      goalSample: 'Dana Darurat',
-      b2Title: 'Target tabungan',
-      b2Desc: 'Sisihin langsung dari saldo dompet mana pun. Kelihatan jelas sudah terkumpul berapa persen.',
-      debtSample1: 'Piutang · Patungan makan',
-      debtSample2: 'Utang · Cicilan bulan ini',
-      b3Title: 'Catat utang & piutang',
-      b3Desc: 'Biar nggak lupa siapa yang belum bayar patungan. Bisa dicicil sebagian atau langsung tandai lunas.',
-      offlineSub: 'Kunci di HP kamu sendiri.',
-      b4Title: 'Jalan penuh tanpa internet',
-      b4Desc: 'Data tersimpan lokal terenkripsi. Mau sinkron ke Supabase Cloud lewat Email/Google, atau backup pakai file .json di HP — bebas pilih.',
-      notifSampleTitle: '20:00 · Pengingat Harian Astralith',
-      notifSampleBody: 'Sudah catat pengeluaran hari ini? Ketuk untuk memperbarui dompetmu.',
-      b5Title: 'Pengingat harian & update otomatis di dalam aplikasi',
-      b5Desc: 'Atur jam pengingat harian sendiri. Kalau ada versi Astralith terbaru, kamu langsung dapat notifikasi di dalam aplikasi dan tinggal pasang dalam satu ketukan.',
+      b2Title: 'Catat cepat & batas anggaran kartu',
+      b2Desc: 'Catat keluar atau masuk dalam satu ketuk dan pantau batas pengeluaran bulanan untuk setiap dompet.',
+      b3Title: 'Target tabungan, utang & scan struk',
+      b3Desc: 'Semua alat keuangan harian kumpul rapi di satu layar — sisihkan tabungan, pantau piutang, atau foto struk langsung offline.',
+      b4Title: 'Tagihan berulang & ekspor CSV/PDF',
+      b4Desc: 'Langganan bulanan tercatat otomatis sesuai tanggal jatuh tempo, dan laporan lengkap siap diunduh kapan saja.',
+      notifSampleTitle: 'SQLCipher AES-256 · Pengingat Harian & Update Otomatis',
+      notifSampleBody: 'Data terenkripsi lokal di HP kamu sendiri. Sinkron Supabase Cloud opsional, plus notifikasi update langsung dari dalam aplikasi.',
+      b5Title: 'Jalan penuh offline, aman, & selalu mutakhir',
+      b5Desc: 'Tanpa iklan dan tanpa pelacakan. Mau dipakai 100% lokal dengan backup JSON, atau sinkron lewat Email/Google — bebas pilih.',
       supEyebrow: 'Dukungan independen',
       supTitle: 'Astralith dibuat sendiri, gratis, dan tanpa iklan.',
       supDesc: 'Kalau aplikasi ini membantu catatan uangmu tetap rapi setiap hari, kamu bisa traktir segelas kopi buat dukung pengembangan fitur selanjutnya.',
@@ -69,13 +62,10 @@
       heroTitle: 'Track your money. No ads, no clutter, no drama.',
       ctaDownload: 'Download for Android',
       heroSubMeta: 'Direct APK · Free · Auto-updates inside the app',
+      tabLogin: 'Sign In & Demo',
       tabWallet: 'Glass Wallet',
       tabInsights: 'Insights',
-      tabCards: 'All Cards',
-      tabBudgets: 'Budgets',
-      tabBills: 'Bills',
-      tabLogin: 'Sign In',
-      stageHint: '6 real screenshots from Astralith on Android. Tap any tab, arrows, or swipe to browse.',
+      stageHint: 'Real screenshots from Astralith on Android. Tap any phone to focus it.',
       s2Head: 'Snap the receipt. Do the math. Done.',
       s2Sub: 'Most finance apps lose you by day three. Astralith gets out of your way so logging takes five seconds.',
       p1Title: 'Receipt OCR runs locally on your phone',
@@ -86,20 +76,16 @@
       s3Sub: 'no promo banners, no heavy spreadsheets. Just your wallets, goals, and IOUs kept clean in one place.',
       b1Title: '44+ e-wallet, bank & crypto logos',
       b1Desc: 'Type GoPay, DANA, BCA, or PayPal and the card color and official badge match automatically.',
-      goalSample: 'Emergency Fund',
-      b2Title: 'Savings goals',
-      b2Desc: 'Move money straight from any wallet card and watch the progress bar close the gap.',
-      debtSample1: 'Owed to you · Dinner split',
-      debtSample2: 'You owe · Monthly split',
-      b3Title: 'Debts & IOUs',
-      b3Desc: 'Never forget who still owes for lunch. Log partial payments or mark settled in one tap.',
-      offlineSub: 'Keys stay on your phone.',
-      b4Title: 'Works completely offline',
-      b4Desc: 'Encrypted locally with SQLCipher. Turn on optional Supabase Cloud sync with Email/Google or back up straight to a .json file on your phone.',
-      notifSampleTitle: '20:00 · Astralith Daily Reminder',
-      notifSampleBody: "Logged today's spending yet? Tap to update your wallets.",
-      b5Title: 'Daily reminders & in-app updates',
-      b5Desc: 'Pick your own reminder time. Whenever a new release ships, Astralith notifies you inside the app and installs it in one tap.',
+      b2Title: 'Quick logging & per-card budgets',
+      b2Desc: 'Log cash expenses or income in one tap and track monthly spending limits for every wallet.',
+      b3Title: 'Savings goals, debts & receipt OCR',
+      b3Desc: 'All everyday money tools live on one screen — grow goals, settle IOUs, or scan receipts 100% offline.',
+      b4Title: 'Recurring bills & CSV/PDF exports',
+      b4Desc: 'Subscriptions auto-post on schedule and full reports are ready to export anytime.',
+      notifSampleTitle: 'SQLCipher AES-256 · Daily Reminders & In-App Updates',
+      notifSampleBody: 'Encrypted locally on your phone with optional Supabase Cloud sync and one-tap updates right inside the app.',
+      b5Title: 'Works fully offline, private, and up to date',
+      b5Desc: 'Zero ads and zero trackers. Stay 100% local with JSON backups or sync via Email/Google — your choice.',
       supEyebrow: 'Indie support',
       supTitle: 'Built solo, free, and without ads.',
       supDesc: 'If Astralith helps keep your daily finances clear and organized, you can buy me a coffee to support future updates.',
@@ -139,26 +125,20 @@
     return false;
   }
 
-  const screenOrder = ['wallet', 'insights', 'cards', 'budgets', 'bills', 'login'];
+  const screenOrder = ['login', 'wallet', 'insights'];
   const screenCaptions = {
     id: {
+      login: 'Masuk & Mode Demo — Desain monokrom terenkripsi lengkap dengan tombol Coba Tampilan Demo.',
       wallet: 'Dompet Kaca — Total saldo dan semua kartu tersusun rapi dalam satu kantong kaca.',
       insights: 'Analitik & Anggaran — Target tabungan, utang piutang, scan struk OCR, dan grafik pengeluaran.',
-      cards: 'Semua Kartu — Kelola saldo, batas bulanan, dan status beku per bank maupun e-wallet.',
-      budgets: 'Anggaran & Catat Cepat — Pantau batas kartu harian serta catat keluar/masuk dalam satu ketuk.',
-      bills: 'Tagihan Berulang & Ekspor — Jadwal langganan auto-catat plus unduh laporan CSV dan PDF.',
-      login: 'Masuk & Mode Demo — Desain monokrom terenkripsi lengkap dengan tombol Coba Tampilan Demo.',
     },
     en: {
+      login: 'Sign In & Demo Mode — Encrypted monochrome login with instant one-tap Demo Mode.',
       wallet: 'Glass Wallet — Total balance and all bank/e-wallet cards tucked into one frosted pocket.',
       insights: 'Insights & Tools — Savings goals, debts, offline receipt OCR, and spending breakdown.',
-      cards: 'All Cards — Manage individual balances, monthly limits, and freeze controls at a glance.',
-      budgets: 'Budgets & Quick Log — Track per-card limits and log cash expenses or income in one tap.',
-      bills: 'Recurring Bills & Export — Track auto-posted subscriptions and export CSV or PDF reports.',
-      login: 'Sign In & Demo Mode — Encrypted monochrome login with instant one-tap Demo Mode.',
     },
   };
-  let activeScreenIdx = 0;
+  let activeScreenIdx = 1;
 
   function renderStageCaption() {
     const cap = document.getElementById('stageCaption');
@@ -268,7 +248,7 @@
       }, { passive: true });
     }
 
-    selectByIndex(0);
+    selectByIndex(1);
   }
 
   function initModals() {

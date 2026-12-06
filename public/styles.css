@@ -336,14 +336,28 @@ body {
   border-radius: 31px;
   overflow: hidden;
   background: #09090b;
-  aspect-ratio: 1080 / 2288;
+  aspect-ratio: 1080 / 2252;
 }
 
 .real-phone-frame img {
   width: 100%;
-  height: 104.5%;
+  height: 100%;
   object-fit: cover;
-  object-position: center bottom;
+  display: block;
+}
+
+.feature-shot {
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0c0c0f;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.feature-shot img {
+  width: 100%;
+  height: auto;
   display: block;
 }
 

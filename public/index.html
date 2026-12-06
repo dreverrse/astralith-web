@@ -61,67 +61,36 @@
         <div class="cta-sub" id="heroSubMeta" data-i18n="heroSubMeta">APK resmi · Gratis · Update langsung dari dalam aplikasi</div>
       </div>
 
-      <!-- Interactive 6-Screen Real Astralith App Showcase -->
+      <!-- Clean 3-Phone Hero Showcase (Android status bar cropped cleanly) -->
       <div class="hero-stage" id="preview" data-reveal>
         <div class="screen-tabs" role="tablist">
+          <button type="button" class="screen-tab" data-select-screen="login" data-i18n="tabLogin">Masuk &amp; Demo</button>
           <button type="button" class="screen-tab active" data-select-screen="wallet" data-i18n="tabWallet">Dompet Kaca</button>
           <button type="button" class="screen-tab" data-select-screen="insights" data-i18n="tabInsights">Analitik</button>
-          <button type="button" class="screen-tab" data-select-screen="cards" data-i18n="tabCards">Semua Kartu</button>
-          <button type="button" class="screen-tab" data-select-screen="budgets" data-i18n="tabBudgets">Anggaran</button>
-          <button type="button" class="screen-tab" data-select-screen="bills" data-i18n="tabBills">Tagihan</button>
-          <button type="button" class="screen-tab" data-select-screen="login" data-i18n="tabLogin">Masuk</button>
         </div>
 
-        <div class="carousel-shell">
-          <button type="button" class="carousel-nav prev" id="prevScreen" aria-label="Layar sebelumnya">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-          </button>
-
-          <div class="phones-trio" id="phonesStage">
-            <div class="real-phone active" data-screen="wallet">
-              <div class="real-phone-frame">
-                <img src="/screens/wallet.jpg?v=4" alt="Tampilan Astralith Glass Wallet" loading="eager" />
-              </div>
-            </div>
-
-            <div class="real-phone is-next" data-screen="insights">
-              <div class="real-phone-frame">
-                <img src="/screens/insights.jpg?v=4" alt="Tampilan Analitik dan Alat Keuangan Astralith" loading="eager" />
-              </div>
-            </div>
-
-            <div class="real-phone" data-screen="cards">
-              <div class="real-phone-frame">
-                <img src="/screens/cards.jpg?v=4" alt="Tampilan Daftar Kartu BCA, GoPay, dan Mandiri Astralith" loading="lazy" />
-              </div>
-            </div>
-
-            <div class="real-phone" data-screen="budgets">
-              <div class="real-phone-frame">
-                <img src="/screens/budgets.jpg?v=4" alt="Tampilan Catat Tunai Cepat dan Batas Anggaran Kartu Astralith" loading="lazy" />
-              </div>
-            </div>
-
-            <div class="real-phone" data-screen="bills">
-              <div class="real-phone-frame">
-                <img src="/screens/bills.jpg?v=4" alt="Tampilan Tagihan Berulang dan Ekspor Laporan CSV PDF Astralith" loading="lazy" />
-              </div>
-            </div>
-
-            <div class="real-phone is-prev" data-screen="login">
-              <div class="real-phone-frame">
-                <img src="/screens/login.jpg?v=4" alt="Tampilan Masuk ke Astralith dan Mode Demo" loading="eager" />
-              </div>
+        <div class="phones-trio" id="phonesStage">
+          <div class="real-phone is-prev" data-screen="login">
+            <div class="real-phone-frame">
+              <img src="/screens/login.jpg?v=5" alt="Tampilan Masuk ke Astralith dan Mode Demo" loading="eager" />
             </div>
           </div>
 
-          <button type="button" class="carousel-nav next" id="nextScreen" aria-label="Layar berikutnya">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-          </button>
+          <div class="real-phone active" data-screen="wallet">
+            <div class="real-phone-frame">
+              <img src="/screens/wallet.jpg?v=5" alt="Tampilan Astralith Glass Wallet" loading="eager" />
+            </div>
+          </div>
+
+          <div class="real-phone is-next" data-screen="insights">
+            <div class="real-phone-frame">
+              <img src="/screens/insights.jpg?v=5" alt="Tampilan Analitik dan Alat Keuangan Astralith" loading="eager" />
+            </div>
+          </div>
         </div>
 
         <p class="stage-caption" id="stageCaption">Dompet Kaca — Total saldo dan semua kartu tersusun rapi dalam satu kantong kaca.</p>
-        <p class="stage-hint" data-i18n="stageHint">6 tampilan asli Astralith di Android. Ketuk tab, panah, atau geser layar untuk menjelajahi.</p>
+        <p class="stage-hint" data-i18n="stageHint">Tampilan asli Astralith di Android. Ketuk layar lain untuk melihat detailnya.</p>
       </div>
     </section>
 
@@ -183,6 +152,9 @@
 
       <div class="bento-asym">
         <article class="b-card span-7" data-reveal>
+          <div class="feature-shot">
+            <img src="/screens/feature-cards.jpg?v=5" alt="Kartu BCA kaca di Astralith dengan logo resmi dan batas bulanan" loading="lazy" />
+          </div>
           <div class="logo-wall">
             <span class="mini-logo"><img src="/logos/gopay.svg?v=3" alt="GoPay" width="80" height="18" /></span>
             <span class="mini-logo"><img src="/logos/ovo.svg?v=3" alt="OVO" width="64" height="65" /></span>
@@ -206,48 +178,32 @@
         </article>
 
         <article class="b-card span-5" data-reveal>
-          <div class="goal-preview">
-            <div class="goal-top">
-              <strong data-i18n="goalSample">Dana Darurat</strong>
-              <span>68%</span>
-            </div>
-            <div class="progress-track"><div class="progress-fill"></div></div>
-            <div class="goal-nums">
-              <span>Rp 10.200.000</span>
-              <span>/ Rp 15.000.000</span>
-            </div>
+          <div class="feature-shot">
+            <img src="/screens/feature-budgets.jpg?v=5" alt="Catat Tunai Cepat dan Batas Anggaran Kartu di Astralith" loading="lazy" />
           </div>
           <div>
-            <h3 data-i18n="b2Title">Target tabungan</h3>
-            <p data-i18n="b2Desc">Sisihin langsung dari saldo dompet mana pun. Kelihatan jelas sudah terkumpul berapa persen.</p>
+            <h3 data-i18n="b2Title">Catat cepat &amp; batas anggaran kartu</h3>
+            <p data-i18n="b2Desc">Catat keluar atau masuk dalam satu ketuk dan pantau batas pengeluaran bulanan untuk setiap dompet.</p>
           </div>
         </article>
 
         <article class="b-card span-6" data-reveal>
-          <div class="debt-preview">
-            <div class="debt-row">
-              <div><strong>Budi</strong><small data-i18n="debtSample1">Piutang · Patungan makan</small></div>
-              <span class="debt-amt-in">+Rp 185.000</span>
-            </div>
-            <div class="debt-row">
-              <div><strong>Raka</strong><small data-i18n="debtSample2">Utang · Cicilan bulan ini</small></div>
-              <span class="debt-amt-out">-Rp 450.000</span>
-            </div>
+          <div class="feature-shot">
+            <img src="/screens/feature-tools.jpg?v=5" alt="Target Tabungan, Utang & Piutang, dan Scan Struk Otomatis di Astralith" loading="lazy" />
           </div>
           <div>
-            <h3 data-i18n="b3Title">Catat utang &amp; piutang</h3>
-            <p data-i18n="b3Desc">Biar nggak lupa siapa yang belum bayar patungan. Bisa dicicil sebagian atau langsung tandai lunas.</p>
+            <h3 data-i18n="b3Title">Target tabungan, utang &amp; scan struk</h3>
+            <p data-i18n="b3Desc">Semua alat keuangan harian kumpul rapi di satu layar — sisihkan tabungan, pantau piutang, atau foto struk langsung offline.</p>
           </div>
         </article>
 
         <article class="b-card span-6" data-reveal>
-          <div class="offline-stat">
-            SQLCipher AES-256<br />
-            <span data-i18n="offlineSub">Kunci di HP kamu sendiri.</span>
+          <div class="feature-shot">
+            <img src="/screens/feature-bills.jpg?v=5" alt="Tagihan Berulang dan Ekspor Laporan CSV PDF di Astralith" loading="lazy" />
           </div>
           <div>
-            <h3 data-i18n="b4Title">Jalan penuh tanpa internet</h3>
-            <p data-i18n="b4Desc">Data tersimpan lokal terenkripsi. Mau sinkron ke Supabase Cloud lewat Email/Google, atau backup pakai file .json di HP — bebas pilih.</p>
+            <h3 data-i18n="b4Title">Tagihan berulang &amp; ekspor CSV/PDF</h3>
+            <p data-i18n="b4Desc">Langganan bulanan tercatat otomatis sesuai tanggal jatuh tempo, dan laporan lengkap siap diunduh kapan saja.</p>
           </div>
         </article>
 
@@ -255,13 +211,13 @@
           <div class="notif-preview">
             <img src="/astralith-logo.jpg" alt="Astralith" />
             <div>
-              <strong data-i18n="notifSampleTitle">20:00 · Pengingat Harian Astralith</strong>
-              <span data-i18n="notifSampleBody">Sudah catat pengeluaran hari ini? Ketuk untuk memperbarui dompetmu.</span>
+              <strong data-i18n="notifSampleTitle">SQLCipher AES-256 · Pengingat Harian &amp; Update Otomatis</strong>
+              <span data-i18n="notifSampleBody">Data terenkripsi lokal di HP kamu sendiri. Sinkron Supabase Cloud opsional, plus notifikasi update langsung dari dalam aplikasi.</span>
             </div>
           </div>
           <div>
-            <h3 data-i18n="b5Title">Pengingat harian &amp; update otomatis di dalam aplikasi</h3>
-            <p data-i18n="b5Desc">Atur jam pengingat harian sendiri. Kalau ada versi Astralith terbaru, kamu langsung dapat notifikasi di dalam aplikasi dan tinggal pasang dalam satu ketukan.</p>
+            <h3 data-i18n="b5Title">Jalan penuh offline, aman, &amp; selalu mutakhir</h3>
+            <p data-i18n="b5Desc">Tanpa iklan dan tanpa pelacakan. Mau dipakai 100% lokal dengan backup JSON, atau sinkron lewat Email/Google — bebas pilih.</p>
           </div>
         </article>
       </div>
