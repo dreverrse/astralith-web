@@ -2,8 +2,8 @@
   "version": "2.10.0",
   "buildNumber": 50,
   "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.10.0",
-  "changelogId": "• Pembaruan Astralith v2.10.0\n• v2.10.0: Smart varied notifications, screen-off DownloadManager updater, cosmic AI thinking animation, sparkle quick-prompt icon & random 3 AI prompts",
-  "changelogEn": "• Astralith v2.10.0 release\n• v2.10.0: Smart varied notifications, screen-off DownloadManager updater, cosmic AI thinking animation, sparkle quick-prompt icon & random 3 AI prompts",
+  "changelogId": "• Notifikasi Cerdas & Variatif: 10 pesan pengingat harian bergilir otomatis (tetap aktif setelah HP restart), ditambah notifikasi real-time untuk peringatan anggaran (80% & 100%), tagihan & utang jatuh tempo, dan naik Cosmic Rank\n• Update Aplikasi di Latar Belakang: Kini menggunakan sistem Android DownloadManager sehingga unduhan tidak gagal saat layar dimatikan dan langsung memberi notifikasi siap pasang\n• Animasi Astra AI Berpikir Baru: Cincin orbit kosmik berpendar, 3 titik gelombang gradien, shimmer bar & teks status dinamis\n• Ikon Perintah Cepat Baru (Sparkle) & 3 Rekomendasi Chat Acak dari 12 pilihan prompt + tombol Acak",
+  "changelogEn": "• Smart Varied Notifications: 10 rotating daily reminders that survive device reboots, plus real-time heads-up alerts for budgets (80% & 100%), upcoming bills & debts, and Cosmic Rank upgrades\n• Screen-Off Background App Updater: Powered by native Android DownloadManager so APK downloads never fail when the screen locks, with a 1-tap Ready-to-Install notification\n• Upgraded Astra AI Thinking Animation: Glowing cosmic orbit ring, 3-dot gradient wave, energy shimmer bar & cycling status indicator\n• New Sparkle Quick-Prompt Icon & 3 Random Chat Suggestions drawn from 12 prompts with an instant Shuffle button",
   "isMandatory": false,
   "publishedAt": "2026-12-07T21:47:36Z"
 }
