@@ -3,10 +3,20 @@
   const LS_ANON = 'astralith_admin_supa_anon';
   const LS_EMAIL = 'astralith_admin_email';
 
+  const DONUT_PALETTE = [
+    '#FFE033', // Solar Yellow
+    '#2CE5A7', // Mint Emerald
+    '#2AA8FF', // Sky Cyan
+    '#9B6BFF', // Astral Violet
+    '#FF6B6B', // Nova Coral
+    '#FFB020', // Warning Amber
+  ];
+
   let sb = null;
   let summaryData = null;
   let errFilter = 'open';
   let liveFeed = null;
+  let selectedVersionIdx = null;
 
   const $ = (id) => document.getElementById(id);
 
@@ -40,7 +50,7 @@
     el.textContent = msg;
     el.classList.remove('hidden');
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
   }
 
   function showAlert(targetId, msg) {
@@ -63,15 +73,38 @@
     });
   }
 
+  // ---------------- TAB NAVIGATION + SLIDING FLOATING PILL DOCK ----------------
+  function switchTab(tabName) {
+    const items = Array.from(document.querySelectorAll('.dock-item'));
+    const targetBtn = items.find((b) => b.getAttribute('data-tab') === tabName);
+    if (!targetBtn) return;
+
+    const idx = Number(targetBtn.getAttribute('data-idx') || 0);
+    items.forEach((b) => b.classList.toggle('active', b === targetBtn));
+
+    const indicator = $('dock-indicator');
+    if (indicator) {
+      // itemWidth (58) + gap (8) = 66px per slot
+      indicator.style.transform = `translateX(${idx * 66}px)`;
+    }
+
+    document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+    const panel = $(`tab-${tabName}`);
+    if (panel) panel.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   // ---------------- LIVE VERCEL FEED & GITHUB COMMITS ----------------
   async function loadPublicReleaseFeeds() {
     try {
       const res = await fetch('/version.json?ts=' + Date.now(), { cache: 'no-store' });
       if (res.ok) {
         liveFeed = await res.json();
-        const badge = `v${liveFeed.version}+${liveFeed.buildNumber}`;
-        $('auth-live-version').textContent = `Rilis live: ${badge}`;
+        const badge = `v${liveFeed.version}`;
+        $('auth-live-version').textContent = `Rilis live: v${liveFeed.version}+${liveFeed.buildNumber}`;
         $('live-ver-pill').textContent = badge;
+        $('kpi-live-ver').textContent = badge;
+        $('kpi-live-build').textContent = `Build ${liveFeed.buildNumber}`;
         renderVercelFeed();
       }
     } catch (_) {
@@ -88,25 +121,24 @@
       }
     } catch (_) {
       $('gh-commits-list').innerHTML =
-        '<div class="empty-state">Gagal memuat riwayat GitHub.</div>';
+        '<div class="empty-sheet">Gagal memuat riwayat GitHub.</div>';
     }
   }
 
   function renderVercelFeed() {
     if (!liveFeed) return;
     $('vercel-feed-card').innerHTML = `
-      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
-        <strong>Astralith v${esc(liveFeed.version)} <span class="mono-muted">(build ${esc(liveFeed.buildNumber)})</span></strong>
-        <span class="tag ${liveFeed.isMandatory ? 'tag-warning' : 'tag-update'}">
-          ${liveFeed.isMandatory ? 'Mandatory' : 'Opsional'}
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+        <strong style="font-size:15px;">Astralith v${esc(liveFeed.version)} <span class="mono-muted">(+${esc(liveFeed.buildNumber)})</span></strong>
+        <span class="ltag ${liveFeed.isMandatory ? 'ltag-warning' : 'ltag-update'}">
+          ${liveFeed.isMandatory ? 'WAJIB UPDATE' : 'LIVE'}
         </span>
       </div>
-      <div class="muted" style="margin-bottom:8px;">Dirilis: ${esc(fmtDate(liveFeed.publishedAt))}</div>
-      <div style="white-space:pre-line;font-size:12.5px;color:#dedee8;margin-bottom:10px;">${esc(liveFeed.changelogId || liveFeed.changelogEn)}</div>
-      <a href="${esc(liveFeed.downloadUrl)}" class="link-muted" target="_blank" rel="noopener">Unduh APK Live ↗</a>
+      <div style="font-size:12px;color:#9a9aa0;margin-bottom:8px;">Dirilis: ${esc(fmtDate(liveFeed.publishedAt))}</div>
+      <div style="white-space:pre-line;font-size:12.5px;color:#e4e4ec;margin-bottom:10px;">${esc(liveFeed.changelogId || liveFeed.changelogEn)}</div>
+      <a href="${esc(liveFeed.downloadUrl)}" class="link-subtle" target="_blank" rel="noopener">Unduh APK Live ↗</a>
     `;
 
-    // Pre-fill release form defaults if empty
     if (!$('rel-version').value) $('rel-version').value = liveFeed.version || '';
     if (!$('rel-build').value) $('rel-build').value = liveFeed.buildNumber || '';
     if (!$('rel-url').value) {
@@ -119,7 +151,7 @@
   function renderGithubCommits(commits) {
     const list = $('gh-commits-list');
     if (!Array.isArray(commits) || commits.length === 0) {
-      list.innerHTML = '<div class="empty-state">Belum ada riwayat commit.</div>';
+      list.innerHTML = '<div class="empty-sheet">Belum ada riwayat publish.</div>';
       return;
     }
     list.innerHTML = commits
@@ -128,12 +160,12 @@
         const msg = (c.commit?.message || '').split('\n')[0];
         const dt = fmtDate(c.commit?.author?.date);
         return `
-          <div class="item-card">
-            <div class="item-top">
-              <strong style="font-size:13px;">${esc(msg)}</strong>
-              <span class="mono-muted">${esc(sha)}</span>
+          <div class="sheet-item">
+            <div class="sheet-item-top">
+              <strong style="font-size:13.5px;color:#111;">${esc(msg)}</strong>
+              <span class="ltag ltag-muted mono">${esc(sha)}</span>
             </div>
-            <div class="muted">${esc(dt)}</div>
+            <div style="font-size:12px;color:#8e8e93;">${esc(dt)}</div>
           </div>
         `;
       })
@@ -144,20 +176,19 @@
   async function loadDashboard() {
     if (!sb) return;
     showAlert('console-alert', '');
-    $('btn-refresh').disabled = true;
+    const refreshBtn = $('btn-refresh');
+    refreshBtn.disabled = true;
+    refreshBtn.classList.add('is-spinning');
     try {
       const { data, error } = await sb.rpc('admin_get_dashboard_summary');
       if (error) {
         if (String(error.message || '').toLowerCase().includes('access denied')) {
           showAlert(
             'console-alert',
-            'Akses ditolak: email akun ini belum terdaftar di tabel public.admin_users Supabase.'
+            'Akses ditolak: email akun ini belum terdaftar di public.admin_users Supabase.'
           );
         } else {
-          showAlert(
-            'console-alert',
-            `Gagal memuat ringkasan (${error.message}). Pastikan migrasi SQL developer_monitoring sudah dijalankan di Supabase SQL Editor.`
-          );
+          showAlert('console-alert', `Gagal memuat ringkasan (${error.message}).`);
         }
         return;
       }
@@ -166,7 +197,8 @@
     } catch (e) {
       showAlert('console-alert', `Error koneksi: ${e.message || e}`);
     } finally {
-      $('btn-refresh').disabled = false;
+      refreshBtn.disabled = false;
+      refreshBtn.classList.remove('is-spinning');
     }
   }
 
@@ -177,51 +209,43 @@
     const v = summaryData.vault_aggregates || {};
     const e = summaryData.errors || {};
 
+    // Hero + 4 Wallet Cards
     $('kpi-users').textContent = fmtNum(u.total_registered);
-    $('kpi-users-sub').textContent = `+${fmtNum(u.new_7d)} dalam 7 hari · +${fmtNum(u.new_24h)} (24j)`;
+    $('kpi-users-delta').textContent = `+${fmtNum(u.new_7d)} minggu ini · +${fmtNum(u.new_24h)} (24j)`;
 
     $('kpi-dau').textContent = fmtNum(a.dau);
-    $('kpi-wau-mau').textContent = `WAU: ${fmtNum(a.wau)} · MAU: ${fmtNum(a.mau)}`;
+    $('kpi-wau-mau').textContent = `WAU ${fmtNum(a.wau)} · MAU ${fmtNum(a.mau)}`;
 
     $('kpi-installs').textContent = fmtNum(a.total_installs);
     $('kpi-sessions').textContent = `${fmtNum(a.total_sessions)} sesi · ${fmtNum(a.demo_installs)} demo`;
 
     const unresolved = Number(e.unresolved_count || 0);
     $('kpi-errors').textContent = fmtNum(unresolved);
-    $('kpi-errors-sub').textContent = `Total ${fmtNum(e.total_count)} log tercatat`;
+    $('kpi-errors-sub').textContent = `Total ${fmtNum(e.total_count)} log`;
 
-    const badge = $('tab-error-badge');
-    if (unresolved > 0) {
-      badge.textContent = unresolved > 99 ? '99+' : String(unresolved);
-      badge.classList.remove('hidden');
-    } else {
-      badge.classList.add('hidden');
-    }
-
-    // Aggregates
-    $('agg-cards').textContent = fmtNum(v.cards);
-    $('agg-txs').textContent = fmtNum(v.transactions);
-    $('agg-goals').textContent = fmtNum(v.savings_goals);
-    $('agg-debts').textContent = fmtNum(v.debt_records);
-    $('agg-bills').textContent = fmtNum(v.recurring_bills);
-    $('agg-profiles').textContent = fmtNum(u.synced_profiles);
+    const badgeTxt = unresolved > 99 ? '99+' : String(unresolved);
+    ['bell-badge', 'dock-error-dot'].forEach((id) => {
+      const el = $(id);
+      if (unresolved > 0) {
+        el.textContent = badgeTxt;
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    });
 
     renderActivityChart(summaryData.daily_active_14d || []);
-    renderDistBars(
-      'version-bars',
-      (summaryData.versions || []).map((r) => ({
-        label: `v${r.app_version} (+${r.build_number})`,
-        value: Number(r.installs || 0),
-      }))
-    );
-    renderDistBars(
+    renderVersionDonut(summaryData.versions || []);
+    renderVaultRows(v, u);
+
+    renderLightDistBars(
       'lang-bars',
       (summaryData.languages || []).map((r) => ({
-        label: r.language_code === 'id' ? 'Indonesia (ID)' : 'English (EN)',
+        label: r.language_code === 'id' ? 'Bahasa Indonesia' : 'English',
         value: Number(r.installs || 0),
       }))
     );
-    renderDistBars(
+    renderLightDistBars(
       'curr-bars',
       (summaryData.currencies || []).map((r) => ({
         label: r.primary_currency || 'USD',
@@ -237,7 +261,8 @@
   function renderActivityChart(series) {
     const el = $('activity-chart');
     if (!series.length) {
-      el.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">Belum ada data aktivitas.</div>';
+      el.innerHTML =
+        '<div style="grid-column:1/-1;text-align:center;color:#9a9aa0;font-size:13px;padding:30px 0;">Belum ada data aktivitas.</div>';
       return;
     }
     const maxVal = Math.max(
@@ -248,8 +273,8 @@
       .map((d) => {
         const act = Number(d.active_installs || 0);
         const nw = Number(d.new_users || 0);
-        const actPct = Math.max(3, Math.round((act / maxVal) * 100));
-        const newPct = Math.max(3, Math.round((nw / maxVal) * 100));
+        const actPct = Math.max(5, Math.round((act / maxVal) * 100));
+        const newPct = Math.max(5, Math.round((nw / maxVal) * 100));
         const dayNum = String(d.day || '').slice(8, 10);
         return `
           <div class="bar-col" title="${esc(d.day)}: ${act} aktif, ${nw} akun baru">
@@ -264,10 +289,160 @@
       .join('');
   }
 
-  function renderDistBars(containerId, rows) {
+  function renderVersionDonut(versions) {
+    const donutEl = $('version-donut');
+    const legendEl = $('version-legend');
+
+    if (!versions.length) {
+      donutEl.innerHTML = `
+        <svg class="donut-svg" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="14"/>
+        </svg>
+        <div class="donut-center"><strong>0</strong><span>Perangkat</span></div>
+      `;
+      legendEl.innerHTML = '<div style="font-size:12.5px;color:#9a9aa0;">Menunggu heartbeat pertama dari APK v2.3.0+.</div>';
+      return;
+    }
+
+    const total = versions.reduce((sum, r) => sum + Number(r.installs || 0), 0) || 1;
+    const radius = 46;
+    const circ = 2 * Math.PI * radius;
+    let offset = 0;
+
+    if (selectedVersionIdx !== null && selectedVersionIdx >= versions.length) {
+      selectedVersionIdx = null;
+    }
+
+    const circles = versions
+      .map((r, i) => {
+        const val = Number(r.installs || 0);
+        const frac = val / total;
+        const dash = Math.max(2, frac * circ - 3);
+        const color = DONUT_PALETTE[i % DONUT_PALETTE.length];
+        const strokeW = selectedVersionIdx === i ? 17 : 13.5;
+        const opacity = selectedVersionIdx === null || selectedVersionIdx === i ? 1 : 0.35;
+        const svg = `
+          <circle cx="60" cy="60" r="${radius}" fill="none"
+            stroke="${color}" stroke-width="${strokeW}" stroke-linecap="round"
+            stroke-dasharray="${dash} ${circ}" stroke-dashoffset="${-offset}"
+            opacity="${opacity}" style="transition:all 0.25s ease;" />
+        `;
+        offset += frac * circ;
+        return svg;
+      })
+      .join('');
+
+    const activeItem = selectedVersionIdx !== null ? versions[selectedVersionIdx] : null;
+    const centerVal = activeItem ? fmtNum(activeItem.installs) : fmtNum(total);
+    const centerLbl = activeItem ? `v${activeItem.app_version}` : 'Total Install';
+
+    donutEl.innerHTML = `
+      <svg class="donut-svg" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="${radius}" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="13.5"/>
+        ${circles}
+      </svg>
+      <div class="donut-center">
+        <strong>${esc(centerVal)}</strong>
+        <span>${esc(centerLbl)}</span>
+      </div>
+    `;
+
+    legendEl.innerHTML = versions
+      .slice(0, 5)
+      .map((r, i) => {
+        const val = Number(r.installs || 0);
+        const pct = Math.round((val / total) * 100);
+        const color = DONUT_PALETTE[i % DONUT_PALETTE.length];
+        return `
+          <div class="donut-row ${selectedVersionIdx === i ? 'selected' : ''}" data-ver-idx="${i}">
+            <div class="donut-row-left">
+              <span class="donut-swatch" style="background:${color};"></span>
+              <span>v${esc(r.app_version)} <span style="color:#9a9aa0;font-weight:500;">+${esc(r.build_number)}</span></span>
+            </div>
+            <span class="donut-row-right">${fmtNum(val)} · ${pct}%</span>
+          </div>
+        `;
+      })
+      .join('');
+
+    legendEl.querySelectorAll('[data-ver-idx]').forEach((row) => {
+      row.addEventListener('click', () => {
+        const i = Number(row.getAttribute('data-ver-idx'));
+        selectedVersionIdx = selectedVersionIdx === i ? null : i;
+        renderVersionDonut(versions);
+      });
+    });
+  }
+
+  function renderVaultRows(v, u) {
+    const rows = [
+      {
+        title: 'Dompet & Kartu',
+        sub: 'Rekening bank & e-wallet tersinkron',
+        val: v.cards,
+        dot: '#FFE033',
+        icon: '<rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/>',
+      },
+      {
+        title: 'Transaksi Tercatat',
+        sub: 'Total riwayat keluar, masuk & transfer',
+        val: v.transactions,
+        dot: '#2CE5A7',
+        icon: '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+      },
+      {
+        title: 'Target Tabungan',
+        sub: 'Kantong impian aktif pengguna',
+        val: v.savings_goals,
+        dot: '#2AA8FF',
+        icon: '<path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/>',
+      },
+      {
+        title: 'Utang & Piutang',
+        sub: 'Catatan pinjaman & piutang tersimpan',
+        val: v.debt_records,
+        dot: '#9B6BFF',
+        icon: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+      },
+      {
+        title: 'Tagihan Berulang',
+        sub: 'Langganan & cicilan rutin terjadwal',
+        val: v.recurring_bills,
+        dot: '#FF6B6B',
+        icon: '<rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+      },
+      {
+        title: 'Profil Cloud Sync',
+        sub: 'Akun aktif terhubung Supabase',
+        val: u.synced_profiles,
+        dot: '#16DB29',
+        icon: '<path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>',
+      },
+    ];
+
+    $('vault-rows').innerHTML = rows
+      .map(
+        (r) => `
+      <div class="tx-row">
+        <div class="tx-squircle">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${r.icon}</svg>
+          <span class="tx-dot" style="background:${r.dot};"></span>
+        </div>
+        <div class="tx-info">
+          <strong>${esc(r.title)}</strong>
+          <span>${esc(r.sub)}</span>
+        </div>
+        <div class="tx-amount">${fmtNum(r.val)}</div>
+      </div>
+    `
+      )
+      .join('');
+  }
+
+  function renderLightDistBars(containerId, rows) {
     const el = $(containerId);
     if (!rows.length) {
-      el.innerHTML = '<div class="empty-state">Belum ada data perangkat.</div>';
+      el.innerHTML = '<div style="font-size:12.5px;color:#8e8e93;">Belum ada data.</div>';
       return;
     }
     const total = rows.reduce((acc, r) => acc + r.value, 0) || 1;
@@ -275,13 +450,13 @@
       .map((r) => {
         const pct = Math.round((r.value / total) * 100);
         return `
-          <div class="dist-row">
-            <div class="dist-meta">
+          <div>
+            <div class="ldist-meta">
               <span>${esc(r.label)}</span>
-              <span class="mono-muted">${fmtNum(r.value)} (${pct}%)</span>
+              <span style="color:#8e8e93;font-family:'JetBrains Mono',monospace;font-size:12px;">${fmtNum(r.value)} (${pct}%)</span>
             </div>
-            <div class="dist-track">
-              <div class="dist-fill" style="width:${Math.max(4, pct)}%"></div>
+            <div class="ldist-track">
+              <div class="ldist-fill" style="width:${Math.max(5, pct)}%"></div>
             </div>
           </div>
         `;
@@ -293,9 +468,9 @@
     const el = $('error-list');
     const filtered = errFilter === 'open' ? items.filter((i) => !i.resolved) : items;
     if (!filtered.length) {
-      el.innerHTML = `<div class="empty-state">${
+      el.innerHTML = `<div class="empty-sheet">${
         errFilter === 'open'
-          ? 'Mantap! Tidak ada error yang belum terselesaikan.'
+          ? 'Mantap! Tidak ada error aktif yang perlu ditangani.'
           : 'Belum ada error log yang tercatat.'
       }</div>`;
       return;
@@ -304,26 +479,26 @@
     el.innerHTML = filtered
       .map(
         (err) => `
-      <article class="item-card ${err.resolved ? 'is-resolved' : ''}">
-        <div class="item-top">
-          <div>
-            <span class="tag ${err.resolved ? 'tag-update' : 'tag-error'}">
+      <article class="sheet-item ${err.resolved ? 'is-resolved' : ''}">
+        <div class="sheet-item-top">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="ltag ${err.resolved ? 'ltag-update' : 'ltag-error'}">
               ${err.resolved ? 'Selesai' : esc(err.error_type || 'Error')}
             </span>
-            <span class="tag tag-muted">v${esc(err.app_version)}+${esc(err.build_number)} · ${esc(err.platform)}</span>
-            ${err.context ? `<span class="tag tag-muted">${esc(err.context)}</span>` : ''}
+            <span class="ltag ltag-muted">v${esc(err.app_version)}+${esc(err.build_number)} · ${esc(err.platform)}</span>
+            ${err.context ? `<span class="ltag ltag-muted">${esc(err.context)}</span>` : ''}
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="muted">${esc(fmtDate(err.created_at))}</span>
-            <button class="btn-mini" data-toggle-err="${esc(err.id)}" data-next-resolved="${!err.resolved}">
+            <span style="font-size:11.5px;color:#8e8e93;">${esc(fmtDate(err.created_at))}</span>
+            <button class="btn-sheet-mini" data-toggle-err="${esc(err.id)}" data-next-resolved="${!err.resolved}">
               ${err.resolved ? 'Buka Lagi' : 'Tandai Selesai'}
             </button>
           </div>
         </div>
-        <div style="font-size:13px;font-weight:600;word-break:break-word;">${esc(err.error_message)}</div>
+        <div style="font-size:13.5px;font-weight:700;color:#111;word-break:break-word;">${esc(err.error_message)}</div>
         ${
           err.stack_trace
-            ? `<details><summary class="muted" style="cursor:pointer;">Lihat Stack Trace</summary><pre class="trace-box" style="margin-top:8px;">${esc(err.stack_trace)}</pre></details>`
+            ? `<details><summary style="font-size:12px;color:#0066b8;font-weight:700;cursor:pointer;">Lihat Stack Trace</summary><pre class="trace-box" style="margin-top:8px;">${esc(err.stack_trace)}</pre></details>`
             : ''
         }
       </article>
@@ -340,9 +515,8 @@
           p_error_id: id,
           p_resolved: nextVal,
         });
-        if (error) {
-          showAlert('console-alert', error.message);
-        } else {
+        if (error) showAlert('console-alert', error.message);
+        else {
           showToast(nextVal ? 'Error ditandai selesai' : 'Error dibuka kembali');
           await loadDashboard();
         }
@@ -353,7 +527,7 @@
   function renderAnnouncements(items) {
     const el = $('ann-list');
     if (!items.length) {
-      el.innerHTML = '<div class="empty-state">Belum ada pengumuman. Buat dari formulir di samping.</div>';
+      el.innerHTML = '<div class="empty-sheet">Belum ada pengumuman. Buat dari formulir di samping.</div>';
       return;
     }
 
@@ -361,28 +535,28 @@
       .map((a) => {
         const sevClass =
           a.severity === 'warning'
-            ? 'tag-warning'
+            ? 'ltag-warning'
             : a.severity === 'update'
-              ? 'tag-update'
-              : 'tag-info';
+              ? 'ltag-update'
+              : 'ltag-info';
         return `
-          <article class="item-card ${a.is_active ? '' : 'is-resolved'}">
-            <div class="item-top">
-              <div>
-                <span class="tag ${sevClass}">${esc(a.severity.toUpperCase())}</span>
-                <span class="tag ${a.is_active ? 'tag-update' : 'tag-muted'}">
+          <article class="sheet-item ${a.is_active ? '' : 'is-resolved'}">
+            <div class="sheet-item-top">
+              <div style="display:flex;gap:6px;">
+                <span class="ltag ${sevClass}">${esc(a.severity.toUpperCase())}</span>
+                <span class="ltag ${a.is_active ? 'ltag-update' : 'ltag-muted'}">
                   ${a.is_active ? 'AKTIF' : 'NONAKTIF'}
                 </span>
               </div>
-              <span class="muted">${esc(fmtDate(a.created_at))}</span>
+              <span style="font-size:11.5px;color:#8e8e93;">${esc(fmtDate(a.created_at))}</span>
             </div>
-            <strong style="font-size:14px;">${esc(a.title_id || a.title_en)}</strong>
-            <p style="font-size:12.5px;color:#cfcfe0;line-height:1.45;">${esc(a.body_id || a.body_en)}</p>
+            <strong style="font-size:14.5px;color:#111;">${esc(a.title_id || a.title_en)}</strong>
+            <p style="font-size:13px;color:#4a4a55;line-height:1.45;">${esc(a.body_id || a.body_en)}</p>
             <div style="display:flex;gap:8px;margin-top:4px;">
-              <button class="btn-mini" data-toggle-ann="${esc(a.id)}">
+              <button class="btn-sheet-mini" data-toggle-ann="${esc(a.id)}">
                 ${a.is_active ? 'Nonaktifkan' : 'Aktifkan'}
               </button>
-              <button class="btn-mini" style="color:var(--coral);border-color:rgba(255,107,107,0.3);" data-del-ann="${esc(a.id)}">
+              <button class="btn-sheet-mini btn-sheet-danger" data-del-ann="${esc(a.id)}">
                 Hapus
               </button>
             </div>
@@ -433,21 +607,21 @@
   function renderSupabaseReleases(items) {
     const el = $('supabase-releases-list');
     if (!items.length) {
-      el.innerHTML = '<div class="empty-state">Belum ada entri di tabel app_releases Supabase.</div>';
+      el.innerHTML = '<div class="empty-sheet">Belum ada rilis di tabel app_releases.</div>';
       return;
     }
     el.innerHTML = items
       .map(
         (r) => `
-      <div class="item-card">
-        <div class="item-top">
-          <strong>v${esc(r.version)} <span class="mono-muted">(+${esc(r.build_number)})</span></strong>
-          <span class="tag ${r.is_mandatory ? 'tag-warning' : 'tag-update'}">
+      <div class="sheet-item">
+        <div class="sheet-item-top">
+          <strong style="font-size:14px;color:#111;">v${esc(r.version)} <span style="color:#8e8e93;font-family:'JetBrains Mono',monospace;font-size:12px;">(+${esc(r.build_number)})</span></strong>
+          <span class="ltag ${r.is_mandatory ? 'ltag-warning' : 'ltag-update'}">
             ${r.is_mandatory ? 'WAJIB UPDATE' : 'Opsional'}
           </span>
         </div>
-        <div class="muted">${esc(fmtDate(r.published_at))}</div>
-        ${r.changelog_id ? `<div style="font-size:12px;color:#d2d2df;white-space:pre-line;">${esc(r.changelog_id)}</div>` : ''}
+        <div style="font-size:11.5px;color:#8e8e93;">${esc(fmtDate(r.published_at))}</div>
+        ${r.changelog_id ? `<div style="font-size:12.5px;color:#3a3a44;white-space:pre-line;">${esc(r.changelog_id)}</div>` : ''}
       </div>
     `
       )
@@ -486,9 +660,7 @@
         if (data?.session?.user) {
           await enterConsole(data.session.user);
         }
-      } catch (_) {
-        // Stay on login view
-      }
+      } catch (_) {}
     }
   }
 
@@ -503,7 +675,7 @@
 
     const btn = $('btn-login');
     btn.disabled = true;
-    btn.textContent = 'Memverifikasi...';
+    btn.querySelector('span').textContent = 'Memverifikasi...';
 
     try {
       sb = createClient(url, anon);
@@ -517,7 +689,7 @@
       showAlert('auth-error', e.message || 'Login gagal. Periksa konfigurasi & kredensial.');
     } finally {
       btn.disabled = false;
-      btn.textContent = 'Masuk ke Console';
+      btn.querySelector('span').textContent = 'Masuk ke Console';
     }
   });
 
@@ -533,18 +705,19 @@
     showToast('Data diperbarui');
   });
 
-  // Tabs
-  document.querySelectorAll('.tab-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.getAttribute('data-tab');
-      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
-      btn.classList.add('active');
-      $(`tab-${target}`).classList.add('active');
-    });
+  $('btn-bell-errors').addEventListener('click', () => switchTab('errors'));
+
+  // Floating Pill Dock clicks
+  document.querySelectorAll('.dock-item').forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
   });
 
-  // Error filter
+  // Hero Quick-Action pills & clickable KPI cards
+  document.querySelectorAll('[data-jump]').forEach((el) => {
+    el.addEventListener('click', () => switchTab(el.getAttribute('data-jump')));
+  });
+
+  // Error filter segmented control
   document.querySelectorAll('[data-err-filter]').forEach((btn) => {
     btn.addEventListener('click', () => {
       errFilter = btn.getAttribute('data-err-filter');
@@ -583,9 +756,8 @@
       p_severity: severity,
       p_is_active: true,
     });
-    if (error) {
-      showAlert('console-alert', error.message);
-    } else {
+    if (error) showAlert('console-alert', error.message);
+    else {
       $('ann-form').reset();
       showToast('Pengumuman dipublikasikan ke semua pengguna!');
       await loadDashboard();
@@ -604,9 +776,8 @@
       p_changelog_en: $('rel-notes-en').value.trim(),
       p_is_mandatory: $('rel-mandatory').checked,
     });
-    if (error) {
-      showAlert('console-alert', error.message);
-    } else {
+    if (error) showAlert('console-alert', error.message);
+    else {
       showToast('Rilis disimpan ke Supabase app_releases!');
       await loadDashboard();
     }

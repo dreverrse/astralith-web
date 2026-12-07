@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#070709" />
+  <meta name="theme-color" content="#121212" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Astralith Dev" />
@@ -14,33 +14,42 @@
   <link rel="manifest" href="/admin/manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/admin/admin.css" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <div class="bg-orb orb-1" aria-hidden="true"></div>
-  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <!-- Ambient Aurora Backdrop matching Astralith app -->
+  <div class="aurora-backdrop" aria-hidden="true">
+    <div class="aurora-blob aurora-yellow"></div>
+    <div class="aurora-blob aurora-cyan"></div>
+    <div class="aurora-blob aurora-emerald"></div>
+  </div>
 
-  <!-- ===================== 1. ADMIN LOGIN GATE ===================== -->
+  <!-- ===================== 1. CELESTIAL MONOCHROME LOGIN GATE ===================== -->
   <main id="auth-view" class="auth-shell">
     <section class="auth-card">
-      <div class="auth-brand">
-        <img src="/astralith-logo.jpg" alt="Astralith" class="brand-logo" />
-        <div>
-          <span class="pill-badge">DEVELOPER CONSOLE</span>
-          <h1>Astralith Monitor</h1>
-        </div>
+      <div class="emblem-wrap">
+        <div class="emblem-ring"></div>
+        <img src="/astralith-logo.jpg" alt="Astralith" class="emblem-img" />
       </div>
-      <p class="auth-sub">
-        Pantau pengguna aktif, distribusi versi APK, crash log anonim, pengumuman in-app, dan status rilis secara real-time.
-      </p>
+
+      <div class="auth-head">
+        <span class="celestial-pill">ASTRALITH · DEVELOPER</span>
+        <h1>Console Monitor</h1>
+        <p class="auth-sub">
+          Pantau akun terdaftar, pengguna aktif, distribusi APK, error log, dan pengumuman in-app.
+        </p>
+      </div>
 
       <div id="auth-error" class="alert-box hidden" role="alert"></div>
 
       <form id="login-form" class="form-stack">
         <details id="config-details" class="config-accordion" open>
-          <summary>Konfigurasi Supabase Project (disimpan lokal di browser)</summary>
+          <summary>
+            <span>Konfigurasi Supabase Project</span>
+            <span class="acc-hint">Tersimpan lokal</span>
+          </summary>
           <div class="accordion-body">
             <label class="field">
               <span>Supabase Project URL</span>
@@ -63,305 +72,401 @@
           <input id="input-password" type="password" required placeholder="••••••••" autocomplete="current-password" />
         </label>
 
-        <button id="btn-login" type="submit" class="btn-primary">
+        <button id="btn-login" type="submit" class="btn-white-pill">
           <span>Masuk ke Console</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
         </button>
       </form>
 
       <div class="auth-footer">
-        <span id="auth-live-version" class="mono-muted">Memuat versi rilis...</span>
-        <a href="/" class="link-muted">← Landing Page</a>
+        <span id="auth-live-version" class="mono-muted">Memuat versi...</span>
+        <a href="/" class="link-subtle">← Website</a>
       </div>
     </section>
   </main>
 
-  <!-- ===================== 2. AUTHENTICATED CONSOLE ===================== -->
-  <div id="dashboard-view" class="console-shell hidden">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <div class="topbar-left">
-          <img src="/astralith-logo.jpg" alt="Astralith" class="topbar-logo" />
-          <div class="topbar-titles">
-            <div class="topbar-title-row">
-              <strong>Astralith Console</strong>
-              <span id="live-ver-pill" class="ver-pill">v—</span>
+  <!-- ===================== 2. ASTRALITH HYBRID DARK-LIGHT CONSOLE ===================== -->
+  <div id="dashboard-view" class="app-shell hidden">
+    <!-- App-Style Top Bar: User Avatar (Left) + Circular Glass Actions (Right) -->
+    <header class="app-topbar">
+      <div class="app-topbar-inner">
+        <div class="profile-cluster">
+          <div class="avatar-circle">
+            <img src="/astralith-logo.jpg" alt="Astralith" />
+            <span class="status-dot"></span>
+          </div>
+          <div class="profile-meta">
+            <div class="profile-name-row">
+              <strong>Astralith Dev</strong>
+              <svg class="verified-ic" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-label="Verified Admin">
+                <path d="M12 2l2.39 1.66 2.91-.19 1.07 2.71 2.48 1.52-.56 2.86 1.46 2.52-2.06 2.06.08 2.92-2.75.96-1.42 2.54-2.88-.45L12 22l-2.72-1.89-2.88.45-1.42-2.54-2.75-.96.08-2.92-2.06-2.06 1.46-2.52-.56-2.86 2.48-1.52 1.07-2.71 2.91.19L12 2zm-1.15 13.73l5.15-5.15-1.41-1.41-3.74 3.74-1.64-1.64-1.41 1.41 3.05 3.05z"/>
+              </svg>
+              <span id="live-ver-pill" class="live-pill">v—</span>
             </div>
-            <span id="admin-email-label" class="topbar-sub">Memuat sesi...</span>
+            <span id="admin-email-label" class="profile-handle">Memuat sesi...</span>
           </div>
         </div>
-        <div class="topbar-actions">
-          <button id="btn-refresh" class="btn-ghost" title="Refresh data">
-            <span class="refresh-dot"></span>
-            <span class="hide-xs">Refresh</span>
+
+        <div class="topbar-circles">
+          <button id="btn-refresh" class="circle-btn" title="Refresh Data" aria-label="Refresh">
+            <svg class="ic-refresh" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+              <path d="M21 3v6h-6"/>
+            </svg>
           </button>
-          <button id="btn-logout" class="btn-danger-ghost" title="Keluar">Keluar</button>
+          <button id="btn-bell-errors" class="circle-btn" title="Lihat Error Log" aria-label="Error Alerts">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span id="bell-badge" class="bell-badge hidden">0</span>
+          </button>
+          <button id="btn-logout" class="circle-btn circle-danger" title="Keluar" aria-label="Keluar">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16 17 21 12 16 7"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+          </button>
         </div>
       </div>
-
-      <nav class="tab-bar" role="tablist" aria-label="Developer Console Tabs">
-        <button class="tab-btn active" data-tab="overview" role="tab">Ringkasan</button>
-        <button class="tab-btn" data-tab="errors" role="tab">
-          Error Log <span id="tab-error-badge" class="count-badge hidden">0</span>
-        </button>
-        <button class="tab-btn" data-tab="announcements" role="tab">Pengumuman</button>
-        <button class="tab-btn" data-tab="releases" role="tab">Rilis &amp; CI</button>
-      </nav>
     </header>
 
-    <main class="console-main">
+    <main class="app-main">
       <div id="console-toast" class="toast hidden" role="status"></div>
       <div id="console-alert" class="alert-box hidden" role="alert"></div>
 
-      <!-- TAB 1: OVERVIEW -->
+      <!-- ===================== TAB 1: BERANDA / RINGKASAN ===================== -->
       <section id="tab-overview" class="tab-panel active">
-        <div class="kpi-grid">
-          <article class="kpi-card accent-yellow">
-            <span class="kpi-label">Total Akun Terdaftar</span>
-            <strong id="kpi-users" class="kpi-value">—</strong>
-            <span id="kpi-users-sub" class="kpi-sub">+0 dalam 7 hari</span>
-          </article>
-          <article class="kpi-card accent-emerald">
-            <span class="kpi-label">Aktif Harian (DAU)</span>
-            <strong id="kpi-dau" class="kpi-value">—</strong>
-            <span id="kpi-wau-mau" class="kpi-sub">WAU: — · MAU: —</span>
-          </article>
-          <article class="kpi-card accent-cyan">
-            <span class="kpi-label">Total Install Aktif</span>
-            <strong id="kpi-installs" class="kpi-value">—</strong>
-            <span id="kpi-sessions" class="kpi-sub">0 sesi tercatat</span>
-          </article>
-          <article class="kpi-card accent-coral">
-            <span class="kpi-label">Error Belum Selesai</span>
-            <strong id="kpi-errors" class="kpi-value">—</strong>
-            <span id="kpi-errors-sub" class="kpi-sub">Total 0 log</span>
-          </article>
-        </div>
-
-        <div class="two-col">
-          <!-- 14-Day Activity Chart -->
-          <section class="panel-card">
-            <div class="panel-head">
-              <div>
-                <h2>Aktivitas 14 Hari Terakhir</h2>
-                <p class="muted">Perangkat aktif harian vs akun baru terdaftar</p>
-              </div>
-              <div class="chart-legend">
-                <span><i class="dot dot-emerald"></i>Aktif</span>
-                <span><i class="dot dot-yellow"></i>Akun Baru</span>
-              </div>
+        <!-- Balance-Style Hero Header + Quick Action Pills (Exact Astralith Home vibe) -->
+        <div class="hero-stage">
+          <div class="hero-left">
+            <span class="hero-caption">Total akun terdaftar</span>
+            <div class="hero-number-row">
+              <strong id="kpi-users" class="hero-big-num">0</strong>
+              <span id="kpi-users-delta" class="hero-delta-pill">+0 minggu ini</span>
             </div>
-            <div id="activity-chart" class="bar-chart" aria-label="14 day activity chart"></div>
-          </section>
-
-          <!-- Version Distribution -->
-          <section class="panel-card">
-            <div class="panel-head">
-              <div>
-                <h2>Distribusi Versi APK</h2>
-                <p class="muted">Adopsi versi di perangkat pengguna</p>
-              </div>
-            </div>
-            <div id="version-bars" class="dist-list"></div>
-          </section>
-        </div>
-
-        <div class="two-col">
-          <!-- Language & Currency -->
-          <section class="panel-card">
-            <div class="panel-head">
-              <div>
-                <h2>Bahasa &amp; Mata Uang</h2>
-                <p class="muted">Preferensi perangkat aktif</p>
-              </div>
-            </div>
-            <div class="split-mini">
-              <div>
-                <h3 class="mini-title">Bahasa</h3>
-                <div id="lang-bars" class="dist-list"></div>
-              </div>
-              <div>
-                <h3 class="mini-title">Mata Uang</h3>
-                <div id="curr-bars" class="dist-list"></div>
-              </div>
-            </div>
-          </section>
-
-          <!-- Privacy-Safe Aggregate Vault Stats -->
-          <section class="panel-card">
-            <div class="panel-head">
-              <div>
-                <h2>Agregat Cloud Vault</h2>
-                <p class="muted">Jumlah entitas tersinkron (tanpa melihat nominal/catatan pribadi)</p>
-              </div>
-            </div>
-            <div class="agg-grid">
-              <div class="agg-item">
-                <span>Dompet / Kartu</span>
-                <strong id="agg-cards">—</strong>
-              </div>
-              <div class="agg-item">
-                <span>Transaksi</span>
-                <strong id="agg-txs">—</strong>
-              </div>
-              <div class="agg-item">
-                <span>Target Tabungan</span>
-                <strong id="agg-goals">—</strong>
-              </div>
-              <div class="agg-item">
-                <span>Utang &amp; Piutang</span>
-                <strong id="agg-debts">—</strong>
-              </div>
-              <div class="agg-item">
-                <span>Tagihan Berulang</span>
-                <strong id="agg-bills">—</strong>
-              </div>
-              <div class="agg-item">
-                <span>Profil Tersinkron</span>
-                <strong id="agg-profiles">—</strong>
-              </div>
-            </div>
-          </section>
-        </div>
-      </section>
-
-      <!-- TAB 2: ERROR & CRASH LOGS -->
-      <section id="tab-errors" class="tab-panel">
-        <div class="panel-card">
-          <div class="panel-head wrap-head">
-            <div>
-              <h2>Crash &amp; Error Log Anonim</h2>
-              <p class="muted">Dilaporkan otomatis dari Flutter saat terjadi error tak tertangani</p>
-            </div>
-            <div class="toolbar">
-              <div class="segmented">
-                <button class="seg-btn active" data-err-filter="open">Belum Selesai</button>
-                <button class="seg-btn" data-err-filter="all">Semua</button>
-              </div>
-              <button id="btn-clear-resolved" class="btn-danger-ghost">Hapus yg Selesai</button>
+            <div class="hero-pills">
+              <button class="pill-action pill-primary" data-jump="announcements">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                <span>Pengumuman</span>
+              </button>
+              <button class="pill-action pill-glass" data-jump="releases">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v14"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+                <span>Rilis &amp; CI</span>
+              </button>
             </div>
           </div>
-          <div id="error-list" class="stack-list"></div>
+
+          <!-- Signature Astralith Wallet-Style KPI Cards -->
+          <div class="wallet-cards-grid">
+            <article class="wallet-card card-emerald">
+              <div class="wc-top">
+                <span class="wc-label">Aktif Harian (DAU)</span>
+                <span class="wc-chip">24 JAM</span>
+              </div>
+              <strong id="kpi-dau" class="wc-num">0</strong>
+              <div class="wc-foot">
+                <span id="kpi-wau-mau">WAU 0 · MAU 0</span>
+                <span class="wc-dots">••••</span>
+              </div>
+            </article>
+
+            <article class="wallet-card card-cyan">
+              <div class="wc-top">
+                <span class="wc-label">Perangkat Install</span>
+                <span class="wc-chip">AKTIF</span>
+              </div>
+              <strong id="kpi-installs" class="wc-num">0</strong>
+              <div class="wc-foot">
+                <span id="kpi-sessions">0 sesi · 0 demo</span>
+                <span class="wc-dots">••••</span>
+              </div>
+            </article>
+
+            <article class="wallet-card card-yellow">
+              <div class="wc-top">
+                <span class="wc-label">Versi Live APK</span>
+                <span class="wc-chip">VERCEL</span>
+              </div>
+              <strong id="kpi-live-ver" class="wc-num">v—</strong>
+              <div class="wc-foot">
+                <span id="kpi-live-build">Build —</span>
+                <span class="wc-dots">LIVE</span>
+              </div>
+            </article>
+
+            <article class="wallet-card card-coral" data-jump="errors" style="cursor:pointer;">
+              <div class="wc-top">
+                <span class="wc-label">Error Aktif</span>
+                <span class="wc-chip">HEALTH</span>
+              </div>
+              <strong id="kpi-errors" class="wc-num">0</strong>
+              <div class="wc-foot">
+                <span id="kpi-errors-sub">Total 0 log</span>
+                <span class="wc-dots">LOG ↗</span>
+              </div>
+            </article>
+          </div>
         </div>
+
+        <!-- Dark Glassmorphic Analytics Deck (Matches InsightsScreen!) -->
+        <div class="dark-analytics-grid">
+          <section class="glass-card">
+            <div class="glass-head">
+              <div>
+                <h2>Aktivitas 14 Hari</h2>
+                <p>Perangkat aktif harian vs akun baru</p>
+              </div>
+              <div class="legend-pills">
+                <span><i class="ldot l-emerald"></i>Aktif</span>
+                <span><i class="ldot l-yellow"></i>Baru</span>
+              </div>
+            </div>
+            <div id="activity-chart" class="bar-chart"></div>
+          </section>
+
+          <section class="glass-card">
+            <div class="glass-head">
+              <div>
+                <h2>Distribusi Versi APK</h2>
+                <p>Ketuk versi untuk detail adopsi</p>
+              </div>
+            </div>
+            <div class="donut-layout">
+              <div id="version-donut" class="donut-wrap"></div>
+              <div id="version-legend" class="donut-legend"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Signature Astralith Pure-White Bottom Sheet Surface! -->
+        <section class="white-sheet">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-header">
+            <div>
+              <h2>Ringkasan Cloud Vault &amp; Preferensi</h2>
+              <p>Agregat anonim (tanpa nominal &amp; catatan pribadi pengguna)</p>
+            </div>
+            <span class="sheet-pill-badge">Terlindungi RLS</span>
+          </div>
+
+          <div class="sheet-columns">
+            <div class="sheet-list" id="vault-rows">
+              <!-- Populated as crisp Astralith transaction-style rows -->
+            </div>
+            <div class="sheet-prefs">
+              <div class="pref-block">
+                <h3>Bahasa Perangkat</h3>
+                <div id="lang-bars" class="light-dist-list"></div>
+              </div>
+              <div class="pref-block">
+                <h3>Mata Uang Utama</h3>
+                <div id="curr-bars" class="light-dist-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
       </section>
 
-      <!-- TAB 3: IN-APP ANNOUNCEMENTS -->
+      <!-- ===================== TAB 2: ERROR & CRASH LOGS ===================== -->
+      <section id="tab-errors" class="tab-panel">
+        <div class="dark-subhero">
+          <div>
+            <span class="hero-caption">Kesehatan Aplikasi</span>
+            <h2 class="subhero-title">Error &amp; Crash Log</h2>
+            <p class="subhero-desc">Error tak tertangani dari HP pengguna masuk otomatis ke sini.</p>
+          </div>
+          <div class="subhero-actions">
+            <button id="btn-clear-resolved" class="pill-action pill-danger-soft">Bersihkan yg Selesai</button>
+          </div>
+        </div>
+
+        <section class="white-sheet">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-header wrap-header">
+            <h2>Daftar Laporan</h2>
+            <div class="light-segmented">
+              <button class="lseg-btn active" data-err-filter="open">Belum Selesai</button>
+              <button class="lseg-btn" data-err-filter="all">Semua</button>
+            </div>
+          </div>
+          <div id="error-list" class="sheet-cards-stack"></div>
+        </section>
+      </section>
+
+      <!-- ===================== TAB 3: PENGUMUMAN IN-APP ===================== -->
       <section id="tab-announcements" class="tab-panel">
-        <div class="two-col asym-col">
-          <section class="panel-card">
-            <div class="panel-head">
+        <div class="dark-subhero">
+          <div>
+            <span class="hero-caption">Broadcast ke Pengguna</span>
+            <h2 class="subhero-title">Pengumuman In-App</h2>
+            <p class="subhero-desc">Langsung tampil di tab Notifikasi semua perangkat Astralith.</p>
+          </div>
+        </div>
+
+        <div class="hybrid-split">
+          <section class="glass-card">
+            <div class="glass-head">
               <div>
-                <h2>Kirim Pengumuman In-App</h2>
-                <p class="muted">Langsung muncul di tab Notifikasi semua pengguna Astralith</p>
+                <h2>Buat Pengumuman Baru</h2>
+                <p>Mendukung dwibahasa (Indonesia &amp; English)</p>
               </div>
             </div>
             <form id="ann-form" class="form-stack">
               <label class="field">
-                <span>Tingkat / Warna</span>
+                <span>Tingkat / Warna Badge</span>
                 <select id="ann-severity">
-                  <option value="info">Info (Biru Cyan)</option>
-                  <option value="update">Pembaruan (Hijau Emerald)</option>
-                  <option value="warning">Peringatan / Maintenance (Kuning Amber)</option>
+                  <option value="info">Info (Sky Cyan)</option>
+                  <option value="update">Pembaruan (Vibrant Green)</option>
+                  <option value="warning">Peringatan / Maintenance (Amber)</option>
                 </select>
               </label>
               <label class="field">
-                <span>Judul (Bahasa Indonesia)</span>
-                <input id="ann-title-id" type="text" required placeholder="Contoh: Fitur Baru Tersedia!" />
+                <span>Judul (Indonesia)</span>
+                <input id="ann-title-id" type="text" required placeholder="Contoh: Update Astralith v2.3.0!" />
               </label>
               <label class="field">
-                <span>Isi Pesan (Bahasa Indonesia)</span>
-                <textarea id="ann-body-id" rows="3" required placeholder="Tulis pesan singkat untuk pengguna..."></textarea>
+                <span>Isi Pesan (Indonesia)</span>
+                <textarea id="ann-body-id" rows="3" required placeholder="Tulis info singkat untuk pengguna..."></textarea>
               </label>
               <label class="field">
                 <span>Title (English · opsional)</span>
-                <input id="ann-title-en" type="text" placeholder="Example: New Feature Available!" />
+                <input id="ann-title-en" type="text" placeholder="Optional English title..." />
               </label>
               <label class="field">
                 <span>Message (English · opsional)</span>
-                <textarea id="ann-body-en" rows="2" placeholder="Optional English translation..."></textarea>
+                <textarea id="ann-body-en" rows="2" placeholder="Optional English message..."></textarea>
               </label>
-              <button type="submit" class="btn-primary">Publikasikan Pengumuman</button>
+              <button type="submit" class="btn-white-pill">Publikasikan Pengumuman</button>
             </form>
           </section>
 
-          <section class="panel-card">
-            <div class="panel-head">
+          <section class="white-sheet">
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <div class="sheet-header">
               <div>
-                <h2>Daftar Pengumuman</h2>
-                <p class="muted">Aktifkan, nonaktifkan, atau hapus pengumuman kapan saja</p>
+                <h2>Pengumuman Aktif &amp; Riwayat</h2>
+                <p>Kelola status tampil di aplikasi</p>
               </div>
             </div>
-            <div id="ann-list" class="stack-list"></div>
+            <div id="ann-list" class="sheet-cards-stack"></div>
           </section>
         </div>
       </section>
 
-      <!-- TAB 4: RELEASES & CI -->
+      <!-- ===================== TAB 4: RILIS & CI ===================== -->
       <section id="tab-releases" class="tab-panel">
-        <div class="two-col">
-          <section class="panel-card">
-            <div class="panel-head">
-              <div>
-                <h2>Feed Live Vercel (<code>/version.json</code>)</h2>
-                <p class="muted">Sumber utama auto-updater aplikasi Android</p>
-              </div>
-              <a href="/version.json" target="_blank" rel="noopener" class="link-muted">Buka JSON ↗</a>
-            </div>
-            <div id="vercel-feed-card" class="feed-box">Memuat version.json...</div>
+        <div class="dark-subhero">
+          <div>
+            <span class="hero-caption">Distribusi &amp; Auto-Updater</span>
+            <h2 class="subhero-title">Rilis APK &amp; CI</h2>
+            <p class="subhero-desc">Pantau Vercel <code>/version.json</code>, GitHub publish, &amp; Force Update.</p>
+          </div>
+          <a href="/version.json" target="_blank" rel="noopener" class="pill-action pill-glass">Buka version.json ↗</a>
+        </div>
 
-            <div class="divider"></div>
-
-            <div class="panel-head">
-              <div>
-                <h3>Riwayat Publish Terbaru (GitHub)</h3>
-                <p class="muted">Commit otomatis ke <code>dreverrse/astralith-web</code></p>
+        <div class="hybrid-split">
+          <div class="left-dark-stack">
+            <section class="glass-card">
+              <div class="glass-head">
+                <div>
+                  <h2>Feed Live Vercel</h2>
+                  <p>Sumber utama in-app updater</p>
+                </div>
               </div>
-            </div>
-            <div id="gh-commits-list" class="stack-list"></div>
-          </section>
+              <div id="vercel-feed-card" class="live-feed-box">Memuat version.json...</div>
+            </section>
 
-          <section class="panel-card">
-            <div class="panel-head">
-              <div>
-                <h2>Kontrol Rilis Supabase (<code>app_releases</code>)</h2>
-                <p class="muted">Atur Force/Mandatory Update atau catatan rilis khusus</p>
+            <section class="glass-card">
+              <div class="glass-head">
+                <div>
+                  <h2>Kontrol Force Update (Supabase)</h2>
+                  <p>Simpan atau ubah status wajib update di <code>app_releases</code></p>
+                </div>
               </div>
-            </div>
-            <form id="release-form" class="form-stack">
-              <div class="row-2">
+              <form id="release-form" class="form-stack">
+                <div class="row-2">
+                  <label class="field">
+                    <span>Versi</span>
+                    <input id="rel-version" type="text" required placeholder="2.3.0" />
+                  </label>
+                  <label class="field">
+                    <span>Build</span>
+                    <input id="rel-build" type="number" required placeholder="36" min="1" />
+                  </label>
+                </div>
                 <label class="field">
-                  <span>Versi</span>
-                  <input id="rel-version" type="text" required placeholder="2.3.0" />
+                  <span>URL Download APK</span>
+                  <input id="rel-url" type="url" required placeholder="https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk" />
                 </label>
                 <label class="field">
-                  <span>Build Number</span>
-                  <input id="rel-build" type="number" required placeholder="36" min="1" />
+                  <span>Changelog (ID)</span>
+                  <textarea id="rel-notes-id" rows="2" placeholder="• Pembaruan penting..."></textarea>
                 </label>
-              </div>
-              <label class="field">
-                <span>Download URL APK</span>
-                <input id="rel-url" type="url" required placeholder="https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk" />
-              </label>
-              <label class="field">
-                <span>Changelog (ID)</span>
-                <textarea id="rel-notes-id" rows="2" placeholder="• Pembaruan penting..."></textarea>
-              </label>
-              <label class="field">
-                <span>Changelog (EN)</span>
-                <textarea id="rel-notes-en" rows="2" placeholder="• Important update..."></textarea>
-              </label>
-              <label class="check-row">
-                <input id="rel-mandatory" type="checkbox" />
-                <span>Wajib Update (Mandatory / Force Update)</span>
-              </label>
-              <button type="submit" class="btn-primary">Simpan ke Supabase Releases</button>
-            </form>
+                <label class="field">
+                  <span>Changelog (EN)</span>
+                  <textarea id="rel-notes-en" rows="2" placeholder="• Important update..."></textarea>
+                </label>
+                <label class="check-row">
+                  <input id="rel-mandatory" type="checkbox" />
+                  <span>Wajib Update (Mandatory / Force Update)</span>
+                </label>
+                <button type="submit" class="btn-white-pill">Simpan ke Supabase Releases</button>
+              </form>
+            </section>
+          </div>
 
-            <div class="divider"></div>
-            <div id="supabase-releases-list" class="stack-list"></div>
+          <section class="white-sheet">
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <div class="sheet-header">
+              <div>
+                <h2>Riwayat Rilis &amp; Publish</h2>
+                <p>Supabase <code>app_releases</code> &amp; GitHub commits</p>
+              </div>
+            </div>
+            <h3 class="sheet-section-label">Supabase Releases</h3>
+            <div id="supabase-releases-list" class="sheet-cards-stack" style="margin-bottom:18px;"></div>
+            <h3 class="sheet-section-label">GitHub Auto-Publish</h3>
+            <div id="gh-commits-list" class="sheet-cards-stack"></div>
           </section>
         </div>
       </section>
     </main>
+
+    <!-- ===================== SIGNATURE ASTRALITH FLOATING PILL DOCK ===================== -->
+    <nav class="floating-dock-wrap" aria-label="Navigasi Developer Console">
+      <div class="floating-dock" id="floating-dock">
+        <div class="dock-pill-indicator" id="dock-indicator" aria-hidden="true"></div>
+        <button class="dock-item active" data-tab="overview" data-idx="0" title="Ringkasan" aria-label="Ringkasan">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+          </svg>
+        </button>
+        <button class="dock-item" data-tab="errors" data-idx="1" title="Error Log" aria-label="Error Log">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span id="dock-error-dot" class="dock-badge hidden">0</span>
+        </button>
+        <button class="dock-item" data-tab="announcements" data-idx="2" title="Pengumuman" aria-label="Pengumuman">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </button>
+        <button class="dock-item" data-tab="releases" data-idx="3" title="Rilis & CI" aria-label="Rilis & CI">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+            <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+            <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+            <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
   </div>
 
   <script src="/admin/admin.js"></script>
