@@ -1,9 +1,9 @@
 {
-  "version": "2.9.2",
-  "buildNumber": 49,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.9.2",
-  "changelogId": "• Kotak input chat Astra AI dibuat lurus satu baris ramping (height 50, maxLines 1, placeholder ringkas)",
-  "changelogEn": "• Enforced sleek single-line straight pill composer input in Astra AI",
+  "version": "2.10.0",
+  "buildNumber": 50,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.10.0",
+  "changelogId": "• Pembaruan Astralith v2.10.0\n• v2.10.0: Smart varied notifications, screen-off DownloadManager updater, cosmic AI thinking animation, sparkle quick-prompt icon & random 3 AI prompts",
+  "changelogEn": "• Astralith v2.10.0 release\n• v2.10.0: Smart varied notifications, screen-off DownloadManager updater, cosmic AI thinking animation, sparkle quick-prompt icon & random 3 AI prompts",
   "isMandatory": false,
-  "publishedAt": "2026-12-07T21:14:30Z"
+  "publishedAt": "2026-12-07T21:47:36Z"
 }
