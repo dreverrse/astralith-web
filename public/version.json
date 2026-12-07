@@ -1,9 +1,9 @@
 {
-  "version": "2.3.1",
-  "buildNumber": 37,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.3.1",
-  "changelogId": "• Pembaruan Astralith v2.3.1\n• feat(v2.3.1): replace Home Send/Request with Catat (direct expense/income) & Transfer (own-wallet & contact transfers)",
-  "changelogEn": "• Astralith v2.3.1 release\n• feat(v2.3.1): replace Home Send/Request with Catat (direct expense/income) & Transfer (own-wallet & contact transfers)",
+  "version": "2.4.0",
+  "buildNumber": 38,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.4.0",
+  "changelogId": "• Pembaruan Astralith v2.4.0\n• feat(v2.4.0): replace Quick Cash Logging in Insights with Financial Health Score, Safe-to-Spend Daily Limit & Month-End Projection",
+  "changelogEn": "• Astralith v2.4.0 release\n• feat(v2.4.0): replace Quick Cash Logging in Insights with Financial Health Score, Safe-to-Spend Daily Limit & Month-End Projection",
   "isMandatory": false,
-  "publishedAt": "2026-12-07T09:16:45Z"
+  "publishedAt": "2026-12-07T10:06:10Z"
 }
