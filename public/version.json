@@ -2,8 +2,8 @@
   "version": "2.9.1",
   "buildNumber": 48,
   "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.9.1",
-  "changelogId": "• Pembaruan Astralith v2.9.1\n• feat(v2.9.1): move Astra AI next to notifications on Home, integrate Scan Struk inside Astra AI composer, dynamic New Chat contextual header (no green dot) & deletable persistent chat history",
-  "changelogEn": "• Astralith v2.9.1 release\n• feat(v2.9.1): move Astra AI next to notifications on Home, integrate Scan Struk inside Astra AI composer, dynamic New Chat contextual header (no green dot) & deletable persistent chat history",
+  "changelogId": "• Tombol Astra AI dipindah ke sebelah lonceng notifikasi di Beranda & fitur Scan Struk masuk langsung ke dalam Astra AI (menggantikan tombol + di bar input chat)\n• Header chat dimulai dengan Chat Baru / New Chat tanpa titik hijau, lalu otomatis berubah mengikuti konteks percakapan\n• Riwayat percakapan Astra AI tersimpan permanen & bisa dihapus satuan atau hapus semua",
+  "changelogEn": "• Moved Astra AI beside notification bell on Home & integrated in-app Receipt Scanner directly inside Astra AI composer\n• Dynamic chat header starts as New Chat (no green dot) and adapts to conversation context\n• Persistent Astra AI chat history with per-item delete & Clear All support",
   "isMandatory": false,
-  "publishedAt": "2026-12-07T20:01:30Z"
+  "publishedAt": "2026-12-07T20:03:00Z"
 }
