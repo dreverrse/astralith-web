@@ -1,9 +1,9 @@
 {
-  "version": "2.5.0",
-  "buildNumber": 39,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.5.0",
-  "changelogId": "• Pembaruan Astralith v2.5.0\n• feat(v2.5.0): add live scrolling Market Ticker Banner on Home (Gold, BTC, ETH, IDX & US Stocks), in-app live camera receipt scanner & remove Scan Struk from Insights",
-  "changelogEn": "• Astralith v2.5.0 release\n• feat(v2.5.0): add live scrolling Market Ticker Banner on Home (Gold, BTC, ETH, IDX & US Stocks), in-app live camera receipt scanner & remove Scan Struk from Insights",
+  "version": "2.6.0",
+  "buildNumber": 40,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.6.0",
+  "changelogId": "• Pembaruan Astralith v2.6.0\n• fix(v2.6.0): supply required userId/status in cosmic_rank_service_test and drop unused maxLength param",
+  "changelogEn": "• Astralith v2.6.0 release\n• fix(v2.6.0): supply required userId/status in cosmic_rank_service_test and drop unused maxLength param",
   "isMandatory": false,
-  "publishedAt": "2026-12-07T10:39:16Z"
+  "publishedAt": "2026-12-07T11:22:57Z"
 }
