@@ -1,9 +1,9 @@
 {
-  "version": "2.7.1",
-  "buildNumber": 44,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.7.1",
-  "changelogId": "• Perbaikan responsivitas tombol & modal Catat Kilat Cerdas di semua ukuran layar & saat keyboard muncul\n• Penyempurnaan layout responsif tanpa overflow di Beranda, Portofolio, Patungan, Kalender Arus Kas, Cosmic Rank, Scan Struk & Analitik\n• Mode Privasi saldo juga menyamarkan kartu Tabungan di Analitik",
-  "changelogEn": "• Fixed Smart Quick-Log button & modal responsiveness across all screen sizes and soft-keyboard heights\n• Hardened responsive layouts across Home, Portfolio, Split Bill, Cashflow Calendar, Cosmic Rank, Receipt Scanner & Insights\n• Privacy Mode also masks Savings Goals card in Insights",
+  "version": "2.8.0",
+  "buildNumber": 45,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.8.0",
+  "changelogId": "• Pembaruan Astralith v2.8.0\n• feat(v2.8.0): replace Smart Quick-Log trigger with Astra AI full-screen financial chat assistant (transaction logging, monthly summary, affordability check, live market & rank)",
+  "changelogEn": "• Astralith v2.8.0 release\n• feat(v2.8.0): replace Smart Quick-Log trigger with Astra AI full-screen financial chat assistant (transaction logging, monthly summary, affordability check, live market & rank)",
   "isMandatory": false,
-  "publishedAt": "2026-12-07T15:16:00Z"
+  "publishedAt": "2026-12-07T15:50:13Z"
 }
