@@ -2,8 +2,8 @@
   "version": "2.7.0",
   "buildNumber": 43,
   "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.7.0",
-  "changelogId": "• Pembaruan Astralith v2.7.0\n• fix(v2.7.0): remove unused local privacyMode variables in cards_screen.dart sheets",
-  "changelogEn": "• Astralith v2.7.0 release\n• fix(v2.7.0): remove unused local privacyMode variables in cards_screen.dart sheets",
+  "changelogId": "• Portofolio Investasi & Total Kekayaan Bersih (Net Worth) real-time (Emas, Kripto, Saham IDX & Global)\n• Patungan / Split Bill cerdas (pajak, service, share WA & otomatis simpan ke Piutang)\n• Kalender Arus Kas & Jejak Streak bulanan interaktif\n• Catat Kilat Cerdas (ketik/suara kalimat santai offline)\n• Mode Privasi Saldo (ikon mata) + Pelindung Streak 1×/bulan & Misi Mingguan + Bagikan Rank",
+  "changelogEn": "• Live Investment Portfolio & Total Net Worth tracker (Gold, Crypto, IDX & US Stocks)\n• Smart Split Bill with tax/service, chat share & 1-tap save to Receivables\n• Interactive Monthly Cashflow & Streak Heatmap Calendar\n• Smart Quick-Log offline NLP parser\n• Privacy Mode balance hiding + 1×/month Streak Shield, Weekly Missions & Share Rank",
   "isMandatory": false,
-  "publishedAt": "2026-12-07T14:45:38Z"
+  "publishedAt": "2026-12-07T14:47:00Z"
 }
