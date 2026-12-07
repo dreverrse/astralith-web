@@ -3,20 +3,14 @@
   const LS_ANON = 'astralith_admin_supa_anon';
   const LS_EMAIL = 'astralith_admin_email';
 
-  const DONUT_PALETTE = [
-    '#FFE033', // Solar Yellow
-    '#2CE5A7', // Mint Emerald
-    '#2AA8FF', // Sky Cyan
-    '#9B6BFF', // Astral Violet
-    '#FF6B6B', // Nova Coral
-    '#FFB020', // Warning Amber
-  ];
-
   let sb = null;
   let summaryData = null;
-  let errFilter = 'open';
   let liveFeed = null;
-  let selectedVersionIdx = null;
+
+  let errFilter = 'open';
+  let chartRange = '14'; // '7' | '14' | 'versions' | 'prefs'
+  let chartMetric = 'active'; // 'active' | 'new' | 'total'
+  let activeBarIdx = null;
 
   const $ = (id) => document.getElementById(id);
 
@@ -43,6 +37,13 @@
       hour: '2-digit',
       minute: '2-digit',
     });
+  }
+
+  function dayShortName(isoDay) {
+    const d = new Date(isoDay + 'T00:00:00');
+    if (Number.isNaN(d.getTime())) return String(isoDay).slice(8, 10);
+    const names = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+    return names[d.getDay()];
   }
 
   function showToast(msg) {
@@ -73,21 +74,11 @@
     });
   }
 
-  // ---------------- TAB NAVIGATION + SLIDING FLOATING PILL DOCK ----------------
+  // ---------------- TAB NAVIGATION (FLOATING WHITE DOCK) ----------------
   function switchTab(tabName) {
-    const items = Array.from(document.querySelectorAll('.dock-item'));
-    const targetBtn = items.find((b) => b.getAttribute('data-tab') === tabName);
-    if (!targetBtn) return;
-
-    const idx = Number(targetBtn.getAttribute('data-idx') || 0);
-    items.forEach((b) => b.classList.toggle('active', b === targetBtn));
-
-    const indicator = $('dock-indicator');
-    if (indicator) {
-      // itemWidth (58) + gap (8) = 66px per slot
-      indicator.style.transform = `translateX(${idx * 66}px)`;
-    }
-
+    document.querySelectorAll('.dock-btn').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-tab') === tabName);
+    });
     document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
     const panel = $(`tab-${tabName}`);
     if (panel) panel.classList.add('active');
@@ -100,11 +91,10 @@
       const res = await fetch('/version.json?ts=' + Date.now(), { cache: 'no-store' });
       if (res.ok) {
         liveFeed = await res.json();
-        const badge = `v${liveFeed.version}`;
-        $('auth-live-version').textContent = `Rilis live: v${liveFeed.version}+${liveFeed.buildNumber}`;
-        $('live-ver-pill').textContent = badge;
-        $('kpi-live-ver').textContent = badge;
-        $('kpi-live-build').textContent = `Build ${liveFeed.buildNumber}`;
+        const ver = `v${liveFeed.version}`;
+        $('auth-live-version').textContent = `Rilis live: ${ver}+${liveFeed.buildNumber}`;
+        $('chip-live-ver').textContent = `Android · ${ver}`;
+        $('al-live-ver').textContent = ver;
         renderVercelFeed();
       }
     } catch (_) {
@@ -121,7 +111,7 @@
       }
     } catch (_) {
       $('gh-commits-list').innerHTML =
-        '<div class="empty-sheet">Gagal memuat riwayat GitHub.</div>';
+        '<div class="empty-state">Gagal memuat riwayat GitHub.</div>';
     }
   }
 
@@ -129,14 +119,14 @@
     if (!liveFeed) return;
     $('vercel-feed-card').innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
-        <strong style="font-size:15px;">Astralith v${esc(liveFeed.version)} <span class="mono-muted">(+${esc(liveFeed.buildNumber)})</span></strong>
-        <span class="ltag ${liveFeed.isMandatory ? 'ltag-warning' : 'ltag-update'}">
-          ${liveFeed.isMandatory ? 'WAJIB UPDATE' : 'LIVE'}
+        <strong style="font-size:16px;">Astralith v${esc(liveFeed.version)} <span class="mono-muted">(+${esc(liveFeed.buildNumber)})</span></strong>
+        <span class="${liveFeed.isMandatory ? 'peach-pill' : 'mint-pill'}">
+          ${liveFeed.isMandatory ? 'WAJIB UPDATE' : 'LIVE VERCEL'}
         </span>
       </div>
-      <div style="font-size:12px;color:#9a9aa0;margin-bottom:8px;">Dirilis: ${esc(fmtDate(liveFeed.publishedAt))}</div>
-      <div style="white-space:pre-line;font-size:12.5px;color:#e4e4ec;margin-bottom:10px;">${esc(liveFeed.changelogId || liveFeed.changelogEn)}</div>
-      <a href="${esc(liveFeed.downloadUrl)}" class="link-subtle" target="_blank" rel="noopener">Unduh APK Live ↗</a>
+      <div class="tiny-muted" style="margin-bottom:8px;">Dirilis: ${esc(fmtDate(liveFeed.publishedAt))}</div>
+      <div style="white-space:pre-line;font-size:13px;color:#2e3240;margin-bottom:10px;line-height:1.5;">${esc(liveFeed.changelogId || liveFeed.changelogEn)}</div>
+      <a href="${esc(liveFeed.downloadUrl)}" class="link-ink" target="_blank" rel="noopener" style="font-size:13px;">Unduh APK Live ↗</a>
     `;
 
     if (!$('rel-version').value) $('rel-version').value = liveFeed.version || '';
@@ -151,28 +141,38 @@
   function renderGithubCommits(commits) {
     const list = $('gh-commits-list');
     if (!Array.isArray(commits) || commits.length === 0) {
-      list.innerHTML = '<div class="empty-sheet">Belum ada riwayat publish.</div>';
+      list.innerHTML = '<div class="empty-state">Belum ada riwayat publish.</div>';
       return;
     }
+    const sqClasses = ['sq-blue', 'sq-yellow', 'sq-peach', 'sq-mint', 'sq-pink'];
     list.innerHTML = commits
-      .map((c) => {
+      .map((c, idx) => {
         const sha = (c.sha || '').slice(0, 7);
         const msg = (c.commit?.message || '').split('\n')[0];
         const dt = fmtDate(c.commit?.author?.date);
+        const num = String(idx + 1).padStart(2, '0');
         return `
-          <div class="sheet-item">
-            <div class="sheet-item-top">
-              <strong style="font-size:13.5px;color:#111;">${esc(msg)}</strong>
-              <span class="ltag ltag-muted mono">${esc(sha)}</span>
+          <div class="ranked-card">
+            <div class="ranked-main">
+              <span class="rank-num">${num}</span>
+              <div class="pastel-sq ${sqClasses[idx % sqClasses.length]}">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="1.05" y1="12" x2="7" y2="12"/><line x1="17.01" y1="12" x2="22.96" y2="12"/></svg>
+              </div>
+              <div class="ranked-info">
+                <strong>${esc(msg)}</strong>
+                <span>${esc(dt)}</span>
+              </div>
+              <div class="ranked-right">
+                <span class="mint-pill mono">${esc(sha)}</span>
+              </div>
             </div>
-            <div style="font-size:12px;color:#8e8e93;">${esc(dt)}</div>
           </div>
         `;
       })
       .join('');
   }
 
-  // ---------------- DASHBOARD DATA FETCH ----------------
+  // ---------------- LOAD DASHBOARD SUMMARY ----------------
   async function loadDashboard() {
     if (!sb) return;
     showAlert('console-alert', '');
@@ -208,10 +208,17 @@
     const a = summaryData.activity || {};
     const v = summaryData.vault_aggregates || {};
     const e = summaryData.errors || {};
+    const anns = summaryData.announcements || [];
 
-    // Hero + 4 Wallet Cards
-    $('kpi-users').textContent = fmtNum(u.total_registered);
-    $('kpi-users-delta').textContent = `+${fmtNum(u.new_7d)} minggu ini · +${fmtNum(u.new_24h)} (24j)`;
+    const totalUsers = Number(u.total_registered || 0);
+    const unresolved = Number(e.unresolved_count || 0);
+    const activeAnns = anns.filter((x) => x.is_active).length;
+
+    // Overview KPIs
+    $('kpi-users').textContent = fmtNum(totalUsers);
+    $('kpi-users-sub').textContent = `+${fmtNum(u.new_7d)} minggu ini`;
+    $('stack-more-pill').textContent = `+${Math.max(0, totalUsers)}`;
+    $('updated-at-label').textContent = `Diperbarui ${fmtDate(summaryData.generated_at)}`;
 
     $('kpi-dau').textContent = fmtNum(a.dau);
     $('kpi-wau-mau').textContent = `WAU ${fmtNum(a.wau)} · MAU ${fmtNum(a.mau)}`;
@@ -219,10 +226,10 @@
     $('kpi-installs').textContent = fmtNum(a.total_installs);
     $('kpi-sessions').textContent = `${fmtNum(a.total_sessions)} sesi · ${fmtNum(a.demo_installs)} demo`;
 
-    const unresolved = Number(e.unresolved_count || 0);
     $('kpi-errors').textContent = fmtNum(unresolved);
     $('kpi-errors-sub').textContent = `Total ${fmtNum(e.total_count)} log`;
 
+    // Badges
     const badgeTxt = unresolved > 99 ? '99+' : String(unresolved);
     ['bell-badge', 'dock-error-dot'].forEach((id) => {
       const el = $(id);
@@ -234,241 +241,232 @@
       }
     });
 
-    renderActivityChart(summaryData.daily_active_14d || []);
-    renderVersionDonut(summaryData.versions || []);
-    renderVaultRows(v, u);
+    // Alerts tab summary
+    $('al-open-err').textContent = fmtNum(unresolved);
+    $('al-total-err').textContent = fmtNum(e.total_count);
+    $('al-active-ann').textContent = fmtNum(activeAnns);
+    $('alerts-summary-meta').textContent = `${fmtNum(unresolved)} error aktif · ${fmtNum(activeAnns)} pengumuman aktif`;
 
-    renderLightDistBars(
-      'lang-bars',
-      (summaryData.languages || []).map((r) => ({
-        label: r.language_code === 'id' ? 'Bahasa Indonesia' : 'English',
-        value: Number(r.installs || 0),
-      }))
-    );
-    renderLightDistBars(
-      'curr-bars',
-      (summaryData.currencies || []).map((r) => ({
-        label: r.primary_currency || 'USD',
-        value: Number(r.installs || 0),
-      }))
-    );
+    // Vault totals in Analytics secondary card
+    const coreCount = Number(v.transactions || 0) + Number(v.cards || 0);
+    const toolsCount =
+      Number(v.savings_goals || 0) +
+      Number(v.debt_records || 0) +
+      Number(v.recurring_bills || 0);
+    const grandTotal = coreCount + toolsCount + Number(u.synced_profiles || 0);
+    $('vault-grand-total').textContent = fmtNum(grandTotal);
+    $('cbar-core-val').textContent = fmtNum(coreCount);
+    $('cbar-tools-val').textContent = fmtNum(toolsCount);
+    const denom = Math.max(1, coreCount + toolsCount);
+    $('cbar-core-fill').style.width = `${Math.max(8, Math.round((coreCount / denom) * 100))}%`;
+    $('cbar-tools-fill').style.width = `${Math.max(8, Math.round((toolsCount / denom) * 100))}%`;
 
+    renderOverviewSpark(summaryData.daily_active_14d || []);
+    renderCapsuleChart();
+    renderVaultRankedList(v, u);
     renderErrors(e.recent || []);
-    renderAnnouncements(summaryData.announcements || []);
+    renderAnnouncements(anns);
     renderSupabaseReleases(summaryData.releases || []);
   }
 
-  function renderActivityChart(series) {
-    const el = $('activity-chart');
-    if (!series.length) {
-      el.innerHTML =
-        '<div style="grid-column:1/-1;text-align:center;color:#9a9aa0;font-size:13px;padding:30px 0;">Belum ada data aktivitas.</div>';
+  function renderOverviewSpark(series) {
+    const el = $('overview-mini-bars');
+    const slice = series.slice(-10);
+    if (!slice.length) {
+      el.innerHTML = '<span class="tiny-muted">Menunggu data aktivitas pertama...</span>';
       return;
     }
-    const maxVal = Math.max(
-      1,
-      ...series.map((d) => Math.max(Number(d.active_installs || 0), Number(d.new_users || 0)))
-    );
-    el.innerHTML = series
-      .map((d) => {
-        const act = Number(d.active_installs || 0);
-        const nw = Number(d.new_users || 0);
-        const actPct = Math.max(5, Math.round((act / maxVal) * 100));
-        const newPct = Math.max(5, Math.round((nw / maxVal) * 100));
-        const dayNum = String(d.day || '').slice(8, 10);
-        return `
-          <div class="bar-col" title="${esc(d.day)}: ${act} aktif, ${nw} akun baru">
-            <div class="bar-pair">
-              <div class="bar-stick bar-active" style="height:${actPct}%"></div>
-              <div class="bar-stick bar-new" style="height:${newPct}%"></div>
-            </div>
-            <span class="bar-day">${esc(dayNum)}</span>
-          </div>
-        `;
+    const vals = slice.map((d) => Number(d.active_installs || 0) + Number(d.new_users || 0));
+    const maxV = Math.max(1, ...vals);
+    let peakIdx = 0;
+    vals.forEach((val, i) => {
+      if (val >= vals[peakIdx]) peakIdx = i;
+    });
+    el.innerHTML = vals
+      .map((val, i) => {
+        const pct = Math.max(18, Math.round((val / maxV) * 100));
+        return `<div class="mini-spark-bar ${i === peakIdx ? 'is-peak' : ''}" style="height:${pct}%"></div>`;
       })
       .join('');
   }
 
-  function renderVersionDonut(versions) {
-    const donutEl = $('version-donut');
-    const legendEl = $('version-legend');
+  // ---------------- SIGNATURE CAPSULE BAR CHART (PRD CENTER PHONE) ----------------
+  function renderCapsuleChart() {
+    if (!summaryData) return;
+    const container = $('capsule-chart');
+    const segWrap = $('chart-metric-seg');
 
-    if (!versions.length) {
-      donutEl.innerHTML = `
-        <svg class="donut-svg" viewBox="0 0 120 120">
-          <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="14"/>
-        </svg>
-        <div class="donut-center"><strong>0</strong><span>Perangkat</span></div>
-      `;
-      legendEl.innerHTML = '<div style="font-size:12.5px;color:#9a9aa0;">Menunggu heartbeat pertama dari APK v2.3.0+.</div>';
+    let bars = [];
+    if (chartRange === '7' || chartRange === '14') {
+      segWrap.classList.remove('hidden');
+      const series = (summaryData.daily_active_14d || []).slice(chartRange === '7' ? -7 : -10);
+      $('chart-card-title').textContent = 'Performa Aktivitas';
+      $('chart-card-sub').textContent =
+        chartMetric === 'new'
+          ? 'Akun baru terdaftar per hari'
+          : chartMetric === 'total'
+            ? 'Gabungan perangkat aktif & akun baru'
+            : 'Perangkat aktif per hari';
+
+      bars = series.map((d) => {
+        const act = Number(d.active_installs || 0);
+        const nw = Number(d.new_users || 0);
+        const val = chartMetric === 'new' ? nw : chartMetric === 'total' ? act + nw : act;
+        return {
+          label: chartRange === '7' ? dayShortName(d.day) : String(d.day || '').slice(8, 10),
+          value: val,
+          fullLabel: d.day,
+        };
+      });
+    } else if (chartRange === 'versions') {
+      segWrap.classList.add('hidden');
+      $('chart-card-title').textContent = 'Distribusi Versi APK';
+      $('chart-card-sub').textContent = 'Jumlah install per versi rilis';
+      bars = (summaryData.versions || []).slice(0, 7).map((r) => ({
+        label: `v${r.app_version}`,
+        value: Number(r.installs || 0),
+        fullLabel: `v${r.app_version} (+${r.build_number})`,
+      }));
+    } else {
+      segWrap.classList.add('hidden');
+      $('chart-card-title').textContent = 'Bahasa & Mata Uang';
+      $('chart-card-sub').textContent = 'Preferensi perangkat aktif';
+      const langs = (summaryData.languages || []).map((r) => ({
+        label: (r.language_code || 'EN').toUpperCase(),
+        value: Number(r.installs || 0),
+        fullLabel: r.language_code === 'id' ? 'Indonesia' : 'English',
+      }));
+      const currs = (summaryData.currencies || []).map((r) => ({
+        label: r.primary_currency || 'USD',
+        value: Number(r.installs || 0),
+        fullLabel: r.primary_currency || 'USD',
+      }));
+      bars = [...langs, ...currs];
+    }
+
+    if (!bars.length) {
+      container.innerHTML =
+        '<div style="width:100%;text-align:center;color:#7f8799;font-size:13px;align-self:center;">Belum ada data perangkat. Buka APK v2.3.0+ untuk mulai mencatat.</div>';
       return;
     }
 
-    const total = versions.reduce((sum, r) => sum + Number(r.installs || 0), 0) || 1;
-    const radius = 46;
-    const circ = 2 * Math.PI * radius;
-    let offset = 0;
-
-    if (selectedVersionIdx !== null && selectedVersionIdx >= versions.length) {
-      selectedVersionIdx = null;
+    const maxV = Math.max(1, ...bars.map((b) => b.value));
+    if (activeBarIdx === null || activeBarIdx >= bars.length) {
+      // Auto-highlight highest bar (just like Friday in the PRD!)
+      let best = bars.length - 1;
+      bars.forEach((b, i) => {
+        if (b.value >= bars[best].value) best = i;
+      });
+      activeBarIdx = best;
     }
 
-    const circles = versions
-      .map((r, i) => {
-        const val = Number(r.installs || 0);
-        const frac = val / total;
-        const dash = Math.max(2, frac * circ - 3);
-        const color = DONUT_PALETTE[i % DONUT_PALETTE.length];
-        const strokeW = selectedVersionIdx === i ? 17 : 13.5;
-        const opacity = selectedVersionIdx === null || selectedVersionIdx === i ? 1 : 0.35;
-        const svg = `
-          <circle cx="60" cy="60" r="${radius}" fill="none"
-            stroke="${color}" stroke-width="${strokeW}" stroke-linecap="round"
-            stroke-dasharray="${dash} ${circ}" stroke-dashoffset="${-offset}"
-            opacity="${opacity}" style="transition:all 0.25s ease;" />
-        `;
-        offset += frac * circ;
-        return svg;
-      })
-      .join('');
-
-    const activeItem = selectedVersionIdx !== null ? versions[selectedVersionIdx] : null;
-    const centerVal = activeItem ? fmtNum(activeItem.installs) : fmtNum(total);
-    const centerLbl = activeItem ? `v${activeItem.app_version}` : 'Total Install';
-
-    donutEl.innerHTML = `
-      <svg class="donut-svg" viewBox="0 0 120 120">
-        <circle cx="60" cy="60" r="${radius}" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="13.5"/>
-        ${circles}
-      </svg>
-      <div class="donut-center">
-        <strong>${esc(centerVal)}</strong>
-        <span>${esc(centerLbl)}</span>
-      </div>
-    `;
-
-    legendEl.innerHTML = versions
-      .slice(0, 5)
-      .map((r, i) => {
-        const val = Number(r.installs || 0);
-        const pct = Math.round((val / total) * 100);
-        const color = DONUT_PALETTE[i % DONUT_PALETTE.length];
+    container.innerHTML = bars
+      .map((b, i) => {
+        const pct = Math.max(18, Math.round((b.value / maxV) * 100));
+        const isActive = i === activeBarIdx;
         return `
-          <div class="donut-row ${selectedVersionIdx === i ? 'selected' : ''}" data-ver-idx="${i}">
-            <div class="donut-row-left">
-              <span class="donut-swatch" style="background:${color};"></span>
-              <span>v${esc(r.app_version)} <span style="color:#9a9aa0;font-weight:500;">+${esc(r.build_number)}</span></span>
+          <div class="cap-col ${isActive ? 'is-active' : ''}" data-bar-idx="${i}" title="${esc(b.fullLabel)}: ${fmtNum(b.value)}">
+            <div class="cap-bar-wrap">
+              ${isActive ? `<span class="cap-callout">${fmtNum(b.value)}</span>` : ''}
+              <div class="cap-bar" style="height:${pct}%"></div>
             </div>
-            <span class="donut-row-right">${fmtNum(val)} · ${pct}%</span>
+            <span class="cap-lbl">${esc(b.label)}</span>
           </div>
         `;
       })
       .join('');
 
-    legendEl.querySelectorAll('[data-ver-idx]').forEach((row) => {
-      row.addEventListener('click', () => {
-        const i = Number(row.getAttribute('data-ver-idx'));
-        selectedVersionIdx = selectedVersionIdx === i ? null : i;
-        renderVersionDonut(versions);
+    container.querySelectorAll('[data-bar-idx]').forEach((col) => {
+      col.addEventListener('click', () => {
+        activeBarIdx = Number(col.getAttribute('data-bar-idx'));
+        renderCapsuleChart();
       });
     });
   }
 
-  function renderVaultRows(v, u) {
-    const rows = [
+  // ---------------- RANKED PASTEL SQUIRCLE VAULT LIST (PRD RIGHT PHONE) ----------------
+  function renderVaultRankedList(v, u) {
+    const items = [
       {
         title: 'Dompet & Kartu',
-        sub: 'Rekening bank & e-wallet tersinkron',
-        val: v.cards,
-        dot: '#FFE033',
+        sub: 'Rekening bank & e-wallet',
+        val: Number(v.cards || 0),
+        sq: 'sq-yellow',
+        tag: 'Tersinkron',
         icon: '<rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/>',
       },
       {
         title: 'Transaksi Tercatat',
-        sub: 'Total riwayat keluar, masuk & transfer',
-        val: v.transactions,
-        dot: '#2CE5A7',
+        sub: 'Keluar, masuk & transfer',
+        val: Number(v.transactions || 0),
+        sq: 'sq-pink',
+        tag: 'RLS Aktif',
         icon: '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
       },
       {
         title: 'Target Tabungan',
-        sub: 'Kantong impian aktif pengguna',
-        val: v.savings_goals,
-        dot: '#2AA8FF',
+        sub: 'Kantong impian pengguna',
+        val: Number(v.savings_goals || 0),
+        sq: 'sq-peach',
+        tag: 'Goals',
         icon: '<path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/>',
       },
       {
         title: 'Utang & Piutang',
-        sub: 'Catatan pinjaman & piutang tersimpan',
-        val: v.debt_records,
-        dot: '#9B6BFF',
-        icon: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+        sub: 'Catatan pinjaman aktif',
+        val: Number(v.debt_records || 0),
+        sq: 'sq-blue',
+        tag: 'Debts',
+        icon: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>',
       },
       {
         title: 'Tagihan Berulang',
-        sub: 'Langganan & cicilan rutin terjadwal',
-        val: v.recurring_bills,
-        dot: '#FF6B6B',
+        sub: 'Langganan rutin terjadwal',
+        val: Number(v.recurring_bills || 0),
+        sq: 'sq-mint',
+        tag: 'Auto',
         icon: '<rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
       },
       {
         title: 'Profil Cloud Sync',
-        sub: 'Akun aktif terhubung Supabase',
-        val: u.synced_profiles,
-        dot: '#16DB29',
+        sub: 'Akun aktif terhubung cloud',
+        val: Number(u.synced_profiles || 0),
+        sq: 'sq-blue',
+        tag: 'Synced',
         icon: '<path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>',
       },
     ];
 
-    $('vault-rows').innerHTML = rows
+    $('vault-ranked-list').innerHTML = items
       .map(
-        (r) => `
-      <div class="tx-row">
-        <div class="tx-squircle">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${r.icon}</svg>
-          <span class="tx-dot" style="background:${r.dot};"></span>
+        (it, idx) => `
+      <div class="ranked-card">
+        <div class="ranked-main">
+          <span class="rank-num">${String(idx + 1).padStart(2, '0')}</span>
+          <div class="pastel-sq ${it.sq}">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${it.icon}</svg>
+          </div>
+          <div class="ranked-info">
+            <strong>${esc(it.title)}</strong>
+            <span>${esc(it.sub)}</span>
+          </div>
+          <div class="ranked-right">
+            <span class="ranked-val">${fmtNum(it.val)}</span>
+            <span class="mint-pill">↗ ${esc(it.tag)}</span>
+          </div>
         </div>
-        <div class="tx-info">
-          <strong>${esc(r.title)}</strong>
-          <span>${esc(r.sub)}</span>
-        </div>
-        <div class="tx-amount">${fmtNum(r.val)}</div>
       </div>
     `
       )
       .join('');
   }
 
-  function renderLightDistBars(containerId, rows) {
-    const el = $(containerId);
-    if (!rows.length) {
-      el.innerHTML = '<div style="font-size:12.5px;color:#8e8e93;">Belum ada data.</div>';
-      return;
-    }
-    const total = rows.reduce((acc, r) => acc + r.value, 0) || 1;
-    el.innerHTML = rows
-      .map((r) => {
-        const pct = Math.round((r.value / total) * 100);
-        return `
-          <div>
-            <div class="ldist-meta">
-              <span>${esc(r.label)}</span>
-              <span style="color:#8e8e93;font-family:'JetBrains Mono',monospace;font-size:12px;">${fmtNum(r.value)} (${pct}%)</span>
-            </div>
-            <div class="ldist-track">
-              <div class="ldist-fill" style="width:${Math.max(5, pct)}%"></div>
-            </div>
-          </div>
-        `;
-      })
-      .join('');
-  }
-
+  // ---------------- ERRORS LIST ----------------
   function renderErrors(items) {
     const el = $('error-list');
     const filtered = errFilter === 'open' ? items.filter((i) => !i.resolved) : items;
     if (!filtered.length) {
-      el.innerHTML = `<div class="empty-sheet">${
+      el.innerHTML = `<div class="empty-state">${
         errFilter === 'open'
           ? 'Mantap! Tidak ada error aktif yang perlu ditangani.'
           : 'Belum ada error log yang tercatat.'
@@ -478,29 +476,32 @@
 
     el.innerHTML = filtered
       .map(
-        (err) => `
-      <article class="sheet-item ${err.resolved ? 'is-resolved' : ''}">
-        <div class="sheet-item-top">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <span class="ltag ${err.resolved ? 'ltag-update' : 'ltag-error'}">
-              ${err.resolved ? 'Selesai' : esc(err.error_type || 'Error')}
-            </span>
-            <span class="ltag ltag-muted">v${esc(err.app_version)}+${esc(err.build_number)} · ${esc(err.platform)}</span>
-            ${err.context ? `<span class="ltag ltag-muted">${esc(err.context)}</span>` : ''}
+        (err, idx) => `
+      <article class="ranked-card ${err.resolved ? 'is-muted' : ''}">
+        <div class="ranked-main">
+          <span class="rank-num">${String(idx + 1).padStart(2, '0')}</span>
+          <div class="pastel-sq ${err.resolved ? 'sq-mint' : 'sq-coral'}">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span style="font-size:11.5px;color:#8e8e93;">${esc(fmtDate(err.created_at))}</span>
-            <button class="btn-sheet-mini" data-toggle-err="${esc(err.id)}" data-next-resolved="${!err.resolved}">
-              ${err.resolved ? 'Buka Lagi' : 'Tandai Selesai'}
-            </button>
+          <div class="ranked-info">
+            <strong>${esc(err.error_type || 'Error')}</strong>
+            <span>v${esc(err.app_version)}+${esc(err.build_number)} · ${esc(fmtDate(err.created_at))}</span>
+          </div>
+          <div class="ranked-right">
+            <span class="${err.resolved ? 'mint-pill' : 'coral-pill'}">${err.resolved ? 'Selesai' : 'Aktif'}</span>
           </div>
         </div>
-        <div style="font-size:13.5px;font-weight:700;color:#111;word-break:break-word;">${esc(err.error_message)}</div>
+        <div style="font-size:13px;color:#2e3240;word-break:break-word;line-height:1.45;">${esc(err.error_message)}</div>
         ${
           err.stack_trace
-            ? `<details><summary style="font-size:12px;color:#0066b8;font-weight:700;cursor:pointer;">Lihat Stack Trace</summary><pre class="trace-box" style="margin-top:8px;">${esc(err.stack_trace)}</pre></details>`
+            ? `<details><summary style="font-size:12px;color:#4c6fff;font-weight:700;cursor:pointer;">Lihat Stack Trace</summary><pre class="trace-box" style="margin-top:8px;">${esc(err.stack_trace)}</pre></details>`
             : ''
         }
+        <div class="action-row">
+          <button class="btn-soft-sm" data-toggle-err="${esc(err.id)}" data-next-resolved="${!err.resolved}">
+            ${err.resolved ? 'Buka Kembali' : 'Tandai Selesai'}
+          </button>
+        </div>
       </article>
     `
       )
@@ -524,41 +525,49 @@
     });
   }
 
+  // ---------------- ANNOUNCEMENTS LIST ----------------
   function renderAnnouncements(items) {
     const el = $('ann-list');
     if (!items.length) {
-      el.innerHTML = '<div class="empty-sheet">Belum ada pengumuman. Buat dari formulir di samping.</div>';
+      el.innerHTML = '<div class="empty-state">Belum ada pengumuman. Klik "+ Buat Baru" di atas.</div>';
       return;
     }
 
     el.innerHTML = items
-      .map((a) => {
-        const sevClass =
+      .map((a, idx) => {
+        const sq =
           a.severity === 'warning'
-            ? 'ltag-warning'
+            ? 'sq-peach'
             : a.severity === 'update'
-              ? 'ltag-update'
-              : 'ltag-info';
+              ? 'sq-mint'
+              : 'sq-blue';
+        const pill =
+          a.severity === 'warning'
+            ? 'peach-pill'
+            : a.severity === 'update'
+              ? 'mint-pill'
+              : 'mint-pill';
         return `
-          <article class="sheet-item ${a.is_active ? '' : 'is-resolved'}">
-            <div class="sheet-item-top">
-              <div style="display:flex;gap:6px;">
-                <span class="ltag ${sevClass}">${esc(a.severity.toUpperCase())}</span>
-                <span class="ltag ${a.is_active ? 'ltag-update' : 'ltag-muted'}">
-                  ${a.is_active ? 'AKTIF' : 'NONAKTIF'}
-                </span>
+          <article class="ranked-card ${a.is_active ? '' : 'is-muted'}">
+            <div class="ranked-main">
+              <span class="rank-num">${String(idx + 1).padStart(2, '0')}</span>
+              <div class="pastel-sq ${sq}">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
               </div>
-              <span style="font-size:11.5px;color:#8e8e93;">${esc(fmtDate(a.created_at))}</span>
+              <div class="ranked-info">
+                <strong>${esc(a.title_id || a.title_en)}</strong>
+                <span>${esc(fmtDate(a.created_at))}</span>
+              </div>
+              <div class="ranked-right">
+                <span class="${a.is_active ? pill : 'coral-pill'}">${a.is_active ? 'AKTIF' : 'OFF'}</span>
+              </div>
             </div>
-            <strong style="font-size:14.5px;color:#111;">${esc(a.title_id || a.title_en)}</strong>
-            <p style="font-size:13px;color:#4a4a55;line-height:1.45;">${esc(a.body_id || a.body_en)}</p>
-            <div style="display:flex;gap:8px;margin-top:4px;">
-              <button class="btn-sheet-mini" data-toggle-ann="${esc(a.id)}">
+            <p style="font-size:13px;color:#4a5064;line-height:1.48;">${esc(a.body_id || a.body_en)}</p>
+            <div class="action-row">
+              <button class="btn-soft-sm" data-toggle-ann="${esc(a.id)}">
                 ${a.is_active ? 'Nonaktifkan' : 'Aktifkan'}
               </button>
-              <button class="btn-sheet-mini btn-sheet-danger" data-del-ann="${esc(a.id)}">
-                Hapus
-              </button>
+              <button class="btn-soft-sm btn-soft-danger" data-del-ann="${esc(a.id)}">Hapus</button>
             </div>
           </article>
         `;
@@ -607,32 +616,42 @@
   function renderSupabaseReleases(items) {
     const el = $('supabase-releases-list');
     if (!items.length) {
-      el.innerHTML = '<div class="empty-sheet">Belum ada rilis di tabel app_releases.</div>';
+      el.innerHTML = '<div class="empty-state">Belum ada entri di app_releases.</div>';
       return;
     }
     el.innerHTML = items
       .map(
-        (r) => `
-      <div class="sheet-item">
-        <div class="sheet-item-top">
-          <strong style="font-size:14px;color:#111;">v${esc(r.version)} <span style="color:#8e8e93;font-family:'JetBrains Mono',monospace;font-size:12px;">(+${esc(r.build_number)})</span></strong>
-          <span class="ltag ${r.is_mandatory ? 'ltag-warning' : 'ltag-update'}">
-            ${r.is_mandatory ? 'WAJIB UPDATE' : 'Opsional'}
-          </span>
+        (r, idx) => `
+      <div class="ranked-card">
+        <div class="ranked-main">
+          <span class="rank-num">${String(idx + 1).padStart(2, '0')}</span>
+          <div class="pastel-sq sq-peach">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v14"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+          </div>
+          <div class="ranked-info">
+            <strong>Astralith v${esc(r.version)}</strong>
+            <span>Build ${esc(r.build_number)} · ${esc(fmtDate(r.published_at))}</span>
+          </div>
+          <div class="ranked-right">
+            <span class="${r.is_mandatory ? 'peach-pill' : 'mint-pill'}">
+              ${r.is_mandatory ? 'WAJIB' : 'Opsional'}
+            </span>
+          </div>
         </div>
-        <div style="font-size:11.5px;color:#8e8e93;">${esc(fmtDate(r.published_at))}</div>
-        ${r.changelog_id ? `<div style="font-size:12.5px;color:#3a3a44;white-space:pre-line;">${esc(r.changelog_id)}</div>` : ''}
+        ${r.changelog_id ? `<div style="font-size:12.5px;color:#4a5064;white-space:pre-line;line-height:1.45;">${esc(r.changelog_id)}</div>` : ''}
       </div>
     `
       )
       .join('');
   }
 
-  // ---------------- AUTH & SESSION LIFECYCLE ----------------
+  // ---------------- AUTH LIFECYCLE ----------------
   async function enterConsole(user) {
     $('auth-view').classList.add('hidden');
     $('dashboard-view').classList.remove('hidden');
-    $('admin-email-label').textContent = user?.email || 'Admin';
+    const email = user?.email || 'admin';
+    $('admin-email-chip').textContent = email.split('@')[0];
+    $('admin-initials').textContent = email.slice(0, 2).toUpperCase();
     await loadDashboard();
   }
 
@@ -694,30 +713,79 @@
   });
 
   $('btn-logout').addEventListener('click', async () => {
+    if (!confirm('Keluar dari Developer Console?')) return;
     try {
       if (sb) await sb.auth.signOut();
     } catch (_) {}
     leaveConsole();
   });
 
-  $('btn-refresh').addEventListener('click', async () => {
+  async function doRefresh() {
     await Promise.all([loadDashboard(), loadPublicReleaseFeeds()]);
     showToast('Data diperbarui');
-  });
+  }
 
-  $('btn-bell-errors').addEventListener('click', () => switchTab('errors'));
+  $('btn-refresh').addEventListener('click', doRefresh);
+  document.querySelectorAll('.js-refresh-trigger').forEach((b) =>
+    b.addEventListener('click', doRefresh)
+  );
+  $('btn-bell-errors').addEventListener('click', () => switchTab('alerts'));
 
-  // Floating Pill Dock clicks
-  document.querySelectorAll('.dock-item').forEach((btn) => {
+  // Floating White Pill Dock
+  document.querySelectorAll('.dock-btn').forEach((btn) => {
     btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
   });
 
-  // Hero Quick-Action pills & clickable KPI cards
+  // Jump triggers
   document.querySelectorAll('[data-jump]').forEach((el) => {
     el.addEventListener('click', () => switchTab(el.getAttribute('data-jump')));
   });
 
-  // Error filter segmented control
+  // Analytics period pills
+  document.querySelectorAll('.p-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      chartRange = btn.getAttribute('data-range');
+      activeBarIdx = null;
+      document.querySelectorAll('.p-pill').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCapsuleChart();
+    });
+  });
+
+  // Analytics inner segmented control
+  document.querySelectorAll('.iseg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      chartMetric = btn.getAttribute('data-metric');
+      activeBarIdx = null;
+      document.querySelectorAll('.iseg-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCapsuleChart();
+    });
+  });
+
+  // Alerts subtabs
+  document.querySelectorAll('[data-al-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-al-tab');
+      document.querySelectorAll('[data-al-tab]').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('.al-subview').forEach((v) => v.classList.remove('active'));
+      btn.classList.add('active');
+      $(`al-view-${target}`).classList.add('active');
+    });
+  });
+
+  // Releases subtabs
+  document.querySelectorAll('[data-rel-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-rel-tab');
+      document.querySelectorAll('[data-rel-tab]').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('.rel-subview').forEach((v) => v.classList.remove('active'));
+      btn.classList.add('active');
+      $(`rel-view-${target}`).classList.add('active');
+    });
+  });
+
+  // Error filter
   document.querySelectorAll('[data-err-filter]').forEach((btn) => {
     btn.addEventListener('click', () => {
       errFilter = btn.getAttribute('data-err-filter');
@@ -738,7 +806,7 @@
     }
   });
 
-  // Announcement publish form
+  // Publish Announcement
   $('ann-form').addEventListener('submit', async (ev) => {
     ev.preventDefault();
     if (!sb) return;
@@ -759,12 +827,14 @@
     if (error) showAlert('console-alert', error.message);
     else {
       $('ann-form').reset();
-      showToast('Pengumuman dipublikasikan ke semua pengguna!');
+      showToast('Pengumuman dipublikasikan!');
       await loadDashboard();
+      // Jump straight to announcements list
+      document.querySelector('[data-al-tab="announcements"]')?.click();
     }
   });
 
-  // Release control form
+  // Publish Release
   $('release-form').addEventListener('submit', async (ev) => {
     ev.preventDefault();
     if (!sb) return;
@@ -778,7 +848,7 @@
     });
     if (error) showAlert('console-alert', error.message);
     else {
-      showToast('Rilis disimpan ke Supabase app_releases!');
+      showToast('Rilis disimpan ke Supabase!');
       await loadDashboard();
     }
   });
