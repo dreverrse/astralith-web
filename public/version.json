@@ -1,9 +1,9 @@
 {
-  "version": "2.11.0",
-  "buildNumber": 51,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.11.0",
-  "changelogId": "• Glass Wallet — NFC Auto-Tracking: Tempel kartu fisik e-Money, Flazz, BRIZZI, atau TapCash di belakang HP untuk deteksi saldo otomatis, registrasi cepat, pencatatan pengeluaran otomatis (auto-save 5 detik + kategori Tol/Parkir/Transport), deteksi Top-Up, dan verifikasi saldo\n• Glass Wallet — QR/Barcode Vault & QRIS Dinamis: Ubah QRIS statis menjadi QRIS dinamis ber-nominal otomatis (EMVCo CRC-16) siap dibagikan sebagai kartu tagihan PNG, plus simpan kartu member & loyalty (QR, Code 128, EAN-13) terenkripsi\n• Bagikan Peringkat Streak Berupa Gambar PNG: Kartu poster Cosmic Rank resolusi tinggi siap dibagikan ke WhatsApp & media sosial\n• Ikon Kirim Pesawat Kertas di Astra AI\n• Pengerasan Keamanan Menyeluruh: Obfuskasi kode rilis, anti-MITM HTTPS-only, PIN 10.000-round HMAC + lockout brute-force, FLAG_SECURE anti-screenshot, serta keamanan ketat Supabase RLS, Admin Console & Web",
-  "changelogEn": "• Glass Wallet — NFC Auto-Tracking: Tap Mandiri e-Money, BCA Flazz, BRI BRIZZI, or BNI TapCash on the back of your phone for automatic balance detection, quick registration, 5-second auto-save expense logging, Top-Up detection & balance verification\n• Glass Wallet — QR/Barcode Vault & Dynamic QRIS: Convert static QRIS into exact-amount EMVCo CRC-16 dynamic QRIS invoices shareable as PNG, plus encrypted loyalty card storage (QR, Code 128, EAN-13)\n• Share Cosmic Rank & Streak as High-Res PNG Poster Image\n• Classic Paper-Plane Send Icon in Astra AI\n• Full-Stack Security Hardening: Release obfuscation, HTTPS-only anti-MITM, 10,000-round HMAC PIN with brute-force lockout, FLAG_SECURE screen protection, and hardened Supabase/Admin/Web defenses",
+  "version": "2.11.1",
+  "buildNumber": 52,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.11.1",
+  "changelogId": "• Pembaruan Astralith v2.11.1\n• fix(v2.11.1): resolve exact DownloadManager COLUMN_LOCAL_URI & ParcelFileDescriptor fallback so in-app APK updates never report invalid/incomplete",
+  "changelogEn": "• Astralith v2.11.1 release\n• fix(v2.11.1): resolve exact DownloadManager COLUMN_LOCAL_URI & ParcelFileDescriptor fallback so in-app APK updates never report invalid/incomplete",
   "isMandatory": false,
-  "publishedAt": "2026-12-07T23:01:35Z"
+  "publishedAt": "2026-12-07T23:22:48Z"
 }
