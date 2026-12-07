@@ -1,9 +1,9 @@
 {
-  "version": "2.8.0",
-  "buildNumber": 45,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.8.0",
-  "changelogId": "• Fitur Baru: Astra AI — Asisten Keuangan Pribadi berbasis chat layar penuh (menggantikan tombol Catat Kilat di Beranda)\n• Catat transaksi langsung lewat chat dengan kartu konfirmasi & pemilih dompet berlogo\n• Tanya ringkasan bulan ini, saldo/Net Worth, simulasi mampu beli & nabung, harga Emas/BTC live, tagihan/hutang, hingga Cosmic Rank & Streak",
-  "changelogEn": "• New Feature: Astra AI — Full-screen Personal Finance AI Chat Assistant (replaces Quick-Log button on Home)\n• Log transactions naturally in chat with inline wallet-logo confirmation card\n• Ask for monthly summaries, wallet/Net Worth checks, affordability & savings simulations, live Gold/BTC prices, bills/debts & Cosmic Rank",
+  "version": "2.8.1",
+  "buildNumber": 46,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.8.1",
+  "changelogId": "• Pembaruan Astralith v2.8.1\n• feat(v2.8.1): use custom icon-only Astra AI emblem on Home & redesign Astra AI chat to clean pure-white editorial UI with iridescent orb, history & floating pill composer",
+  "changelogEn": "• Astralith v2.8.1 release\n• feat(v2.8.1): use custom icon-only Astra AI emblem on Home & redesign Astra AI chat to clean pure-white editorial UI with iridescent orb, history & floating pill composer",
   "isMandatory": false,
-  "publishedAt": "2026-12-07T15:52:00Z"
+  "publishedAt": "2026-12-07T17:26:14Z"
 }
