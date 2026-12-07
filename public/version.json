@@ -1,9 +1,9 @@
 {
-  "version": "2.6.2",
-  "buildNumber": 42,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.6.2",
-  "changelogId": "• Sekat per hari & tanggal di daftar Transaksi (Beranda & Detail Kartu) dengan ringkasan harian\n• Perbaikan label mata uang di kartu agar otomatis mengikuti Rupiah (IDR)",
-  "changelogEn": "• Per-day & date section dividers in Transactions (Home & Card Detail) with daily net summary\n• Fixed card currency badge to automatically match active display currency (IDR/USD)",
+  "version": "2.7.0",
+  "buildNumber": 43,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.7.0",
+  "changelogId": "• Pembaruan Astralith v2.7.0\n• fix(v2.7.0): remove unused local privacyMode variables in cards_screen.dart sheets",
+  "changelogEn": "• Astralith v2.7.0 release\n• fix(v2.7.0): remove unused local privacyMode variables in cards_screen.dart sheets",
   "isMandatory": false,
-  "publishedAt": "2026-12-07T13:26:00Z"
+  "publishedAt": "2026-12-07T14:45:38Z"
 }
