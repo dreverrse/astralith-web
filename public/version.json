@@ -2,8 +2,8 @@
   "version": "2.8.1",
   "buildNumber": 46,
   "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.8.1",
-  "changelogId": "• Pembaruan Astralith v2.8.1\n• feat(v2.8.1): use custom icon-only Astra AI emblem on Home & redesign Astra AI chat to clean pure-white editorial UI with iridescent orb, history & floating pill composer",
-  "changelogEn": "• Astralith v2.8.1 release\n• feat(v2.8.1): use custom icon-only Astra AI emblem on Home & redesign Astra AI chat to clean pure-white editorial UI with iridescent orb, history & floating pill composer",
+  "changelogId": "• Ikon Astra AI kustom metalik (tanpa teks AI) di Beranda\n• Desain ulang penuh ruang chat Astra AI bergaya putih minimalis (orb bercahaya, header × · Astra AI · + · Riwayat, 3 pil saran, bubble user abu-abu lembut, indikator :: Memproses ..., dan input pil melayang)",
+  "changelogEn": "• Custom metallic Astra AI emblem icon (icon-only, no AI text) on Home\n• Full pure-white editorial redesign of Astra AI chat (iridescent orb, minimal header with New Chat & History, 3 suggestion pills, light-gray user bubbles, 4-dot Processing indicator & floating pill composer)",
   "isMandatory": false,
-  "publishedAt": "2026-12-07T17:26:14Z"
+  "publishedAt": "2026-12-07T17:28:00Z"
 }
