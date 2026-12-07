@@ -2,8 +2,8 @@
   "version": "2.9.2",
   "buildNumber": 49,
   "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.9.2",
-  "changelogId": "• Pembaruan Astralith v2.9.2\n• fix(v2.9.2): enforce sleek single-line straight pill composer input in Astra AI",
-  "changelogEn": "• Astralith v2.9.2 release\n• fix(v2.9.2): enforce sleek single-line straight pill composer input in Astra AI",
+  "changelogId": "• Kotak input chat Astra AI dibuat lurus satu baris ramping (height 50, maxLines 1, placeholder ringkas)",
+  "changelogEn": "• Enforced sleek single-line straight pill composer input in Astra AI",
   "isMandatory": false,
-  "publishedAt": "2026-12-07T21:13:16Z"
+  "publishedAt": "2026-12-07T21:14:30Z"
 }
