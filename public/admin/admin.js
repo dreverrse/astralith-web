@@ -23,6 +23,42 @@
       .replace(/'/g, '&#39;');
   }
 
+  function safeHttpsUrl(raw, fallback = '#') {
+    try {
+      const parsed = new URL(String(raw || '').trim());
+      if (parsed.protocol !== 'https:') return fallback;
+      return parsed.href;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function isValidSupabaseUrl(raw) {
+    return /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(String(raw || '').trim());
+  }
+
+  // Idle auto-logout (30 minutes) + brute-force login throttle
+  const IDLE_TIMEOUT_MS = 30 * 60 * 1000;
+  let idleTimer = null;
+  let failedLoginAttempts = 0;
+  let loginLockedUntil = 0;
+
+  function resetIdleTimer() {
+    if ($('dashboard-view').classList.contains('hidden')) return;
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(async () => {
+      try {
+        if (sb) await sb.auth.signOut();
+      } catch (_) {}
+      leaveConsole();
+      showAlert('auth-error', 'Sesi admin berakhir otomatis karena tidak aktif selama 30 menit.');
+    }, IDLE_TIMEOUT_MS);
+  }
+
+  ['pointerdown', 'keydown', 'scroll'].forEach((evt) => {
+    window.addEventListener(evt, resetIdleTimer, { passive: true });
+  });
+
   function fmtNum(n) {
     return new Intl.NumberFormat('id-ID').format(Number(n) || 0);
   }
@@ -126,7 +162,7 @@
       </div>
       <div class="tiny-muted" style="margin-bottom:8px;">Dirilis: ${esc(fmtDate(liveFeed.publishedAt))}</div>
       <div style="white-space:pre-line;font-size:13px;color:#2e3240;margin-bottom:10px;line-height:1.5;">${esc(liveFeed.changelogId || liveFeed.changelogEn)}</div>
-      <a href="${esc(liveFeed.downloadUrl)}" class="link-ink" target="_blank" rel="noopener" style="font-size:13px;">Unduh APK Live ↗</a>
+      <a href="${esc(safeHttpsUrl(liveFeed.downloadUrl, '/downloads/astralith-latest.apk'))}" class="link-ink" target="_blank" rel="noopener noreferrer" style="font-size:13px;">Unduh APK Live ↗</a>
     `;
 
     if (!$('rel-version').value) $('rel-version').value = liveFeed.version || '';
@@ -652,10 +688,13 @@
     const email = user?.email || 'admin';
     $('admin-email-chip').textContent = email.split('@')[0];
     $('admin-initials').textContent = email.slice(0, 2).toUpperCase();
+    resetIdleTimer();
     await loadDashboard();
   }
 
   function leaveConsole() {
+    clearTimeout(idleTimer);
+    summaryData = null;
     $('dashboard-view').classList.add('hidden');
     $('auth-view').classList.remove('hidden');
   }
@@ -692,6 +731,17 @@
     const email = $('input-email').value.trim();
     const password = $('input-password').value;
 
+    if (Date.now() < loginLockedUntil) {
+      const waitSec = Math.ceil((loginLockedUntil - Date.now()) / 1000);
+      showAlert('auth-error', `Terlalu banyak percobaan gagal. Coba lagi dalam ${waitSec} detik.`);
+      return;
+    }
+
+    if (!isValidSupabaseUrl(url)) {
+      showAlert('auth-error', 'URL Supabase tidak valid. Harus HTTPS resmi (*.supabase.co).');
+      return;
+    }
+
     const btn = $('btn-login');
     btn.disabled = true;
     btn.querySelector('span').textContent = 'Memverifikasi...';
@@ -700,11 +750,27 @@
       sb = createClient(url, anon);
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
       if (error) throw error;
+
+      // Enforce server-side admin verification BEFORE entering console
+      const { data: isAdmin, error: adminErr } = await sb.rpc('is_astralith_admin');
+      if (adminErr || !isAdmin) {
+        await sb.auth.signOut();
+        throw new Error('Akses ditolak: akun ini bukan admin terverifikasi Astralith.');
+      }
+
+      failedLoginAttempts = 0;
+      loginLockedUntil = 0;
+      $('input-password').value = '';
       localStorage.setItem(LS_URL, url);
       localStorage.setItem(LS_ANON, anon);
       localStorage.setItem(LS_EMAIL, email);
       await enterConsole(data.user);
     } catch (e) {
+      failedLoginAttempts += 1;
+      if (failedLoginAttempts >= 5) {
+        loginLockedUntil = Date.now() + 60 * 1000;
+        failedLoginAttempts = 0;
+      }
       showAlert('auth-error', e.message || 'Login gagal. Periksa konfigurasi & kredensial.');
     } finally {
       btn.disabled = false;
