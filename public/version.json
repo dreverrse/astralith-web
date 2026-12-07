@@ -1,9 +1,9 @@
 {
-  "version": "2.6.1",
-  "buildNumber": 41,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.6.1",
-  "changelogId": "• Pembaruan Astralith v2.6.1\n• feat(v2.6.1): add custom high-res Cosmic Rank emblem icons (STARDUST to SINGULARITY) on Home pill and Rank Ladder",
-  "changelogEn": "• Astralith v2.6.1 release\n• feat(v2.6.1): add custom high-res Cosmic Rank emblem icons (STARDUST to SINGULARITY) on Home pill and Rank Ladder",
+  "version": "2.6.2",
+  "buildNumber": 42,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.6.2",
+  "changelogId": "• Pembaruan Astralith v2.6.2\n• feat(v2.6.2): add per-day and date section dividers in Transactions & fix card currency badges to follow active displayCurrency (IDR/USD)",
+  "changelogEn": "• Astralith v2.6.2 release\n• feat(v2.6.2): add per-day and date section dividers in Transactions & fix card currency badges to follow active displayCurrency (IDR/USD)",
   "isMandatory": false,
-  "publishedAt": "2026-12-07T12:43:21Z"
+  "publishedAt": "2026-12-07T13:17:04Z"
 }
