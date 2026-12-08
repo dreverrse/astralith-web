@@ -2,8 +2,8 @@
   "version": "2.12.0",
   "buildNumber": 53,
   "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.12.0",
-  "changelogId": "• Pembaruan Astralith v2.12.0\n• fix(brands): prioritize specific e-wallet/bank brands over generic cash keyword (e.g. OVO Cash)",
-  "changelogEn": "• Astralith v2.12.0 release\n• fix(brands): prioritize specific e-wallet/bank brands over generic cash keyword (e.g. OVO Cash)",
+  "changelogId": "• Opsi Dompet Uang Tunai (Cash) & Form Tambah Kartu Baru: Tab Tunai | E-Wallet | Crypto | Bank dengan preset Uang Tunai, Kas Harian, Dompet Saku & Celengan Cash, tampilan rapi dan responsif\n• Tampilan Tempel QRIS & Vault Lebih Rapi & Responsif: Tombol Tempel & Hapus langsung di atas input, deteksi nama merchant & kota QRIS secara live, serta ukuran QR adaptif di semua layar\n• Tutorial Pengguna Baru 10 Langkah Diperbarui: Memandu lengkap fitur Astra AI + Scan Struk, Uang Tunai, NFC Auto-Tracking & QRIS Dinamis, Cosmic Rank Poster PNG, Portofolio, Split Bill, serta Mode Privasi & Keamanan",
+  "changelogEn": "• Physical Cash Wallet Option & Redesigned Add Card Sheet: Cash | E-Wallet | Crypto | Bank switcher with dedicated Cash presets, responsive fields & clean keyboard layout\n• Polished Responsive QRIS Paste & Vault UI: Inline Paste/Clear controls, live EMVCo merchant & city auto-detection, and adaptive QR sizing across all screens\n• Updated 10-Step Interactive New-User Tutorial covering Astra AI + Receipt Scan, Cash wallets, NFC Auto-Tracking & Dynamic QRIS, Cosmic Rank Poster PNG, Smart Tools & Security",
   "isMandatory": false,
   "publishedAt": "2026-12-08T06:32:23Z"
 }
