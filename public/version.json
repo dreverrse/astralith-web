@@ -1,9 +1,9 @@
 {
-  "version": "2.11.1",
-  "buildNumber": 52,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.11.1",
-  "changelogId": "• Perbaikan Updater In-App (Android 10–15): Resolusi URI DownloadManager 4 lapis (COLUMN_LOCAL_URI, ParcelFileDescriptor -> internal cache, dan content:// fallback) sehingga error 'Downloaded file is invalid or incomplete' tidak akan terjadi lagi, termasuk saat layar dimatikan\n• Termasuk seluruh fitur v2.11.0: Glass Wallet NFC Auto-Tracking (e-Money, Flazz, BRIZZI, TapCash), QR/Barcode Vault & Konverter QRIS Dinamis EMVCo CRC-16, Bagikan Peringkat Streak sebagai Gambar PNG, Ikon Kirim Pesawat Kertas di Astra AI & Pengerasan Keamanan Menyeluruh",
-  "changelogEn": "• In-App Updater Fix (Android 10–15): 4-tier native DownloadManager URI & FileProvider resolution (COLUMN_LOCAL_URI, ParcelFileDescriptor -> internal cache, and content:// fallback) permanently eliminating 'Downloaded file is invalid or incomplete' errors even when the screen locks\n• Includes all v2.11.0 features: Glass Wallet NFC Auto-Tracking, QR/Barcode Vault & Dynamic EMVCo CRC-16 QRIS, Share Cosmic Rank Poster PNG, Paper-Plane AI Send Icon & Full-Stack Security Hardening",
+  "version": "2.12.0",
+  "buildNumber": 53,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.12.0",
+  "changelogId": "• Pembaruan Astralith v2.12.0\n• fix(brands): prioritize specific e-wallet/bank brands over generic cash keyword (e.g. OVO Cash)",
+  "changelogEn": "• Astralith v2.12.0 release\n• fix(brands): prioritize specific e-wallet/bank brands over generic cash keyword (e.g. OVO Cash)",
   "isMandatory": false,
-  "publishedAt": "2026-12-07T23:22:48Z"
+  "publishedAt": "2026-12-08T06:32:23Z"
 }
