@@ -1,9 +1,9 @@
 {
-  "version": "2.18.0",
-  "buildNumber": 64,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.18.0",
-  "changelogId": "• Pembaruan Astralith v2.18.0\n• feat(typography): Gen-Z font pairing Space Grotesk + DM Sans bundled offline (v2.18.0)",
-  "changelogEn": "• Astralith v2.18.0 release\n• feat(typography): Gen-Z font pairing Space Grotesk + DM Sans bundled offline (v2.18.0)",
+  "version": "2.18.1",
+  "buildNumber": 65,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.18.1",
+  "changelogId": "• Pembaruan Astralith v2.18.1\n• fix(icons,budget,cards): unique icons on all pages, responsive budget card, keyboard-aware wallet inputs (v2.18.1)",
+  "changelogEn": "• Astralith v2.18.1 release\n• fix(icons,budget,cards): unique icons on all pages, responsive budget card, keyboard-aware wallet inputs (v2.18.1)",
   "isMandatory": false,
-  "publishedAt": "2026-12-21T13:01:36Z"
+  "publishedAt": "2026-12-21T15:58:13Z"
 }
