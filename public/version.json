@@ -1,9 +1,9 @@
 {
-  "version": "2.19.0",
-  "buildNumber": 67,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.19.0",
-  "changelogId": "• Pembaruan Astralith v2.19.0\n• feat(astra-ai): ultra-clean UI, new minimal icons, remove eyebrow, random greeting & regenerate AI (v2.19.0)",
-  "changelogEn": "• Astralith v2.19.0 release\n• feat(astra-ai): ultra-clean UI, new minimal icons, remove eyebrow, random greeting & regenerate AI (v2.19.0)",
+  "version": "2.19.3",
+  "buildNumber": 70,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.19.3",
+  "changelogId": "• Pembaruan Astralith v2.19.3\n• fix(home): auto-expand transactions sheet above keyboard when searching (v2.19.3)",
+  "changelogEn": "• Astralith v2.19.3 release\n• fix(home): auto-expand transactions sheet above keyboard when searching (v2.19.3)",
   "isMandatory": false,
-  "publishedAt": "2026-12-21T17:41:07Z"
+  "publishedAt": "2026-12-21T21:27:14Z"
 }
