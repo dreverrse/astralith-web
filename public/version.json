@@ -1,9 +1,9 @@
 {
-  "version": "2.14.0",
-  "buildNumber": 56,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.14.0",
-  "changelogId": "• Pembaruan Astralith v2.14.0\n• feat(cards,autotrack): physical customizable cards with bare logos & chip, Pocket/Stack icon toggle, Android Notification Auto-Track (v2.14.0)",
-  "changelogEn": "• Astralith v2.14.0 release\n• feat(cards,autotrack): physical customizable cards with bare logos & chip, Pocket/Stack icon toggle, Android Notification Auto-Track (v2.14.0)",
+  "version": "2.14.1",
+  "buildNumber": 57,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.14.1",
+  "changelogId": "• Pembaruan Astralith v2.14.1\n• fix(cards): fix multi-layer e-wallet SVG logos & align card balance to right corner (v2.14.1)",
+  "changelogEn": "• Astralith v2.14.1 release\n• fix(cards): fix multi-layer e-wallet SVG logos & align card balance to right corner (v2.14.1)",
   "isMandatory": false,
-  "publishedAt": "2026-12-21T05:59:33Z"
+  "publishedAt": "2026-12-21T06:52:03Z"
 }
