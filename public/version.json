@@ -1,9 +1,9 @@
 {
-  "version": "2.16.1",
-  "buildNumber": 61,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.16.1",
-  "changelogId": "• Pembaruan Astralith v2.16.1\n• fix(transfer,db): atomic 2-way wallet transfer, edit/delete reconciliation, currency-safe DB & detail sheet fixes (v2.16.1)",
-  "changelogEn": "• Astralith v2.16.1 release\n• fix(transfer,db): atomic 2-way wallet transfer, edit/delete reconciliation, currency-safe DB & detail sheet fixes (v2.16.1)",
+  "version": "2.17.0",
+  "buildNumber": 62,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.17.0",
+  "changelogId": "• Pembaruan Astralith v2.17.0\n• chore(portfolio): remove unused helper & import for clean analyzer pass (v2.17.0)",
+  "changelogEn": "• Astralith v2.17.0 release\n• chore(portfolio): remove unused helper & import for clean analyzer pass (v2.17.0)",
   "isMandatory": false,
-  "publishedAt": "2026-12-21T08:47:21Z"
+  "publishedAt": "2026-12-21T10:17:49Z"
 }
