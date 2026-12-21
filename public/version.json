@@ -1,9 +1,9 @@
 {
-  "version": "2.14.1",
-  "buildNumber": 57,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.14.1",
-  "changelogId": "• Pembaruan Astralith v2.14.1\n• fix(cards): fix multi-layer e-wallet SVG logos & align card balance to right corner (v2.14.1)",
-  "changelogEn": "• Astralith v2.14.1 release\n• fix(cards): fix multi-layer e-wallet SVG logos & align card balance to right corner (v2.14.1)",
+  "version": "2.15.1",
+  "buildNumber": 59,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.15.1",
+  "changelogId": "• Pembaruan Astralith v2.15.1\n• feat(transactions): rich category icons (food, coffee, transport, bills, etc.) in lists, picker & insights (v2.15.1)",
+  "changelogEn": "• Astralith v2.15.1 release\n• feat(transactions): rich category icons (food, coffee, transport, bills, etc.) in lists, picker & insights (v2.15.1)",
   "isMandatory": false,
-  "publishedAt": "2026-12-21T06:52:03Z"
+  "publishedAt": "2026-12-21T08:08:11Z"
 }
