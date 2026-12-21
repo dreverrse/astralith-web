@@ -1,9 +1,9 @@
 {
-  "version": "2.17.1",
-  "buildNumber": 63,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.17.1",
-  "changelogId": "• Pembaruan Astralith v2.17.1\n• chore(avatar): remove redundant null check on effectiveBorder for clean analyzer (v2.17.1)",
-  "changelogEn": "• Astralith v2.17.1 release\n• chore(avatar): remove redundant null check on effectiveBorder for clean analyzer (v2.17.1)",
+  "version": "2.18.0",
+  "buildNumber": 64,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.18.0",
+  "changelogId": "• Pembaruan Astralith v2.18.0\n• feat(typography): Gen-Z font pairing Space Grotesk + DM Sans bundled offline (v2.18.0)",
+  "changelogEn": "• Astralith v2.18.0 release\n• feat(typography): Gen-Z font pairing Space Grotesk + DM Sans bundled offline (v2.18.0)",
   "isMandatory": false,
-  "publishedAt": "2026-12-21T11:22:05Z"
+  "publishedAt": "2026-12-21T13:01:36Z"
 }
