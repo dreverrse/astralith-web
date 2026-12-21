@@ -132,14 +132,14 @@
   const screenOrder = ['insights', 'home', 'wallet'];
   const screenCaptions = {
     id: {
-      insights: 'Analitik & Anggaran — Target tabungan, utang piutang, scan struk OCR, dan grafik pengeluaran.',
-      home: 'Beranda — Total saldo, aksi kirim/minta cepat, ringkasan pengeluaran, dan daftar transaksi harian.',
-      wallet: 'Kartu & Dompet Kaca — Total saldo dan semua kartu bank atau e-wallet tersusun rapi dalam satu kantong.',
+      insights: 'Analitik & Anggaran — Grafik rincian pengeluaran per kategori, budget bulanan, dan peta harian (heatmap).',
+      home: 'Beranda — Ringkasan total kekayaan, batas harian, aksi cepat Keluar/Masuk/Pindah, dompet & portofolio live.',
+      wallet: 'Kartu — Tampilan stack & pocket kartu fisik Bank, E-Wallet & Crypto lengkap dengan chip, tekstur, dan saldo real-time.',
     },
     en: {
-      insights: 'Insights & Budgets — Savings goals, debts, offline receipt OCR, and spending breakdown.',
-      home: 'Home — Total balance, quick send/request actions, spending summary, and daily transactions.',
-      wallet: 'Cards & Glass Wallet — Total balance and all bank or e-wallet cards tucked into one frosted pocket.',
+      insights: 'Insights & Budgets — Category donut breakdown, monthly budgets, and daily spending heatmap.',
+      home: 'Home — Total net worth overview, daily safe limit, quick Expense/Income/Transfer actions, wallets & live portfolio.',
+      wallet: 'Cards — Stack & pocket physical Bank, E-Wallet & Crypto cards with EMV chip, custom textures, and live balances.',
     },
   };
   let activeScreenIdx = 1;
