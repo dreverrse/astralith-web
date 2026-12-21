@@ -1,9 +1,9 @@
 {
-  "version": "2.18.1",
-  "buildNumber": 65,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.18.1",
-  "changelogId": "• Pembaruan Astralith v2.18.1\n• fix(icons,budget,cards): unique icons on all pages, responsive budget card, keyboard-aware wallet inputs (v2.18.1)",
-  "changelogEn": "• Astralith v2.18.1 release\n• fix(icons,budget,cards): unique icons on all pages, responsive budget card, keyboard-aware wallet inputs (v2.18.1)",
+  "version": "2.18.2",
+  "buildNumber": 66,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.18.2",
+  "changelogId": "• Pembaruan Astralith v2.18.2\n• feat(brand,dock): new Astralith & Astra AI logo, move Astra AI to bottom dock, remove from Home header (v2.18.2)",
+  "changelogEn": "• Astralith v2.18.2 release\n• feat(brand,dock): new Astralith & Astra AI logo, move Astra AI to bottom dock, remove from Home header (v2.18.2)",
   "isMandatory": false,
-  "publishedAt": "2026-12-21T15:58:13Z"
+  "publishedAt": "2026-12-21T16:39:10Z"
 }
