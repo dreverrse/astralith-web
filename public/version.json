@@ -1,9 +1,9 @@
 {
-  "version": "2.13.1",
-  "buildNumber": 55,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.13.1",
-  "changelogId": "• Pembaruan Astralith v2.13.1\n• fix(theme): unify Light/Dark OLED colors across all screens & add Daily Spending Limit (v2.13.1)",
-  "changelogEn": "• Astralith v2.13.1 release\n• fix(theme): unify Light/Dark OLED colors across all screens & add Daily Spending Limit (v2.13.1)",
+  "version": "2.14.0",
+  "buildNumber": 56,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.14.0",
+  "changelogId": "• Pembaruan Astralith v2.14.0\n• feat(cards,autotrack): physical customizable cards with bare logos & chip, Pocket/Stack icon toggle, Android Notification Auto-Track (v2.14.0)",
+  "changelogEn": "• Astralith v2.14.0 release\n• feat(cards,autotrack): physical customizable cards with bare logos & chip, Pocket/Stack icon toggle, Android Notification Auto-Track (v2.14.0)",
   "isMandatory": false,
-  "publishedAt": "2026-12-21T05:34:48Z"
+  "publishedAt": "2026-12-21T05:59:33Z"
 }
