@@ -1,9 +1,9 @@
 {
-  "version": "2.17.0",
-  "buildNumber": 62,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.17.0",
-  "changelogId": "• Pembaruan Astralith v2.17.0\n• chore(portfolio): remove unused helper & import for clean analyzer pass (v2.17.0)",
-  "changelogEn": "• Astralith v2.17.0 release\n• chore(portfolio): remove unused helper & import for clean analyzer pass (v2.17.0)",
+  "version": "2.17.1",
+  "buildNumber": 63,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.17.1",
+  "changelogId": "• Pembaruan Astralith v2.17.1\n• chore(avatar): remove redundant null check on effectiveBorder for clean analyzer (v2.17.1)",
+  "changelogEn": "• Astralith v2.17.1 release\n• chore(avatar): remove redundant null check on effectiveBorder for clean analyzer (v2.17.1)",
   "isMandatory": false,
-  "publishedAt": "2026-12-21T10:17:49Z"
+  "publishedAt": "2026-12-21T11:22:05Z"
 }
