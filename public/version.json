@@ -1,9 +1,9 @@
 {
-  "version": "2.21.0",
-  "buildNumber": 73,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.21.0",
-  "changelogId": "• Pembaruan Astralith v2.21.0\n• feat(emergency-fund): pinned Dana Darurat hero in Target Tabungan with 3x/6x/12x runway, linked wallet & 2-mode withdrawal (v2.21.0)",
-  "changelogEn": "• Astralith v2.21.0 release\n• feat(emergency-fund): pinned Dana Darurat hero in Target Tabungan with 3x/6x/12x runway, linked wallet & 2-mode withdrawal (v2.21.0)",
+  "version": "2.21.1",
+  "buildNumber": 74,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.21.1",
+  "changelogId": "• Pembaruan Astralith v2.21.1\n• fix(accounting): align full-app financial & emergency fund logic (v2.21.1+74)",
+  "changelogEn": "• Astralith v2.21.1 release\n• fix(accounting): align full-app financial & emergency fund logic (v2.21.1+74)",
   "isMandatory": false,
-  "publishedAt": "2026-12-22T14:53:23Z"
+  "publishedAt": "2026-12-22T15:45:06Z"
 }
