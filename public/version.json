@@ -1,9 +1,9 @@
 {
-  "version": "2.20.1",
-  "buildNumber": 72,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.20.1",
-  "changelogId": "• Pembaruan Astralith v2.20.1\n• feat(profile): UK & Indonesia flag SVGs for language switch and $ / Rp currency badges (v2.20.1)",
-  "changelogEn": "• Astralith v2.20.1 release\n• feat(profile): UK & Indonesia flag SVGs for language switch and $ / Rp currency badges (v2.20.1)",
+  "version": "2.21.0",
+  "buildNumber": 73,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.21.0",
+  "changelogId": "• Pembaruan Astralith v2.21.0\n• feat(emergency-fund): pinned Dana Darurat hero in Target Tabungan with 3x/6x/12x runway, linked wallet & 2-mode withdrawal (v2.21.0)",
+  "changelogEn": "• Astralith v2.21.0 release\n• feat(emergency-fund): pinned Dana Darurat hero in Target Tabungan with 3x/6x/12x runway, linked wallet & 2-mode withdrawal (v2.21.0)",
   "isMandatory": false,
-  "publishedAt": "2026-12-22T05:01:39Z"
+  "publishedAt": "2026-12-22T14:53:23Z"
 }
