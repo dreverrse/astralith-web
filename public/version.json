@@ -1,9 +1,9 @@
 {
-  "version": "2.21.1",
-  "buildNumber": 74,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.21.1",
-  "changelogId": "• Pembaruan Astralith v2.21.1\n• fix(accounting): align full-app financial & emergency fund logic (v2.21.1+74)",
-  "changelogEn": "• Astralith v2.21.1 release\n• fix(accounting): align full-app financial & emergency fund logic (v2.21.1+74)",
+  "version": "2.21.2",
+  "buildNumber": 75,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.21.2",
+  "changelogId": "• Pembaruan Astralith v2.21.2\n• feat(goals): replace redundant Emergency Fund quick template with Self-Reward (v2.21.2+75)",
+  "changelogEn": "• Astralith v2.21.2 release\n• feat(goals): replace redundant Emergency Fund quick template with Self-Reward (v2.21.2+75)",
   "isMandatory": false,
-  "publishedAt": "2026-12-22T15:45:06Z"
+  "publishedAt": "2026-12-22T17:11:46Z"
 }
