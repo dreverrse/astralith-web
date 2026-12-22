@@ -1,9 +1,9 @@
 {
-  "version": "2.19.3",
-  "buildNumber": 70,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.19.3",
-  "changelogId": "• Pembaruan Astralith v2.19.3\n• fix(home): auto-expand transactions sheet above keyboard when searching (v2.19.3)",
-  "changelogEn": "• Astralith v2.19.3 release\n• fix(home): auto-expand transactions sheet above keyboard when searching (v2.19.3)",
+  "version": "2.20.0",
+  "buildNumber": 71,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.20.0",
+  "changelogId": "• Pembaruan Astralith v2.20.0\n• feat(auth): total minimalist login redesign with cosmic indigo-horizon nebula backdrop (v2.20.0)",
+  "changelogEn": "• Astralith v2.20.0 release\n• feat(auth): total minimalist login redesign with cosmic indigo-horizon nebula backdrop (v2.20.0)",
   "isMandatory": false,
-  "publishedAt": "2026-12-21T21:27:14Z"
+  "publishedAt": "2026-12-22T00:22:15Z"
 }
