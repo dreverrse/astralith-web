@@ -1,9 +1,9 @@
 {
-  "version": "2.23.0",
-  "buildNumber": 77,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.23.0",
-  "changelogId": "• Pembaruan Astralith v2.23.0\n• feat(security): password recovery & change flow, branded email templates, stall-free APK updater, & Astralith default avatar (v2.23.0+77)",
-  "changelogEn": "• Astralith v2.23.0 release\n• feat(security): password recovery & change flow, branded email templates, stall-free APK updater, & Astralith default avatar (v2.23.0+77)",
+  "version": "2.23.1",
+  "buildNumber": 78,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.23.1",
+  "changelogId": "• Pembaruan Astralith v2.23.1\n• fix(profile): prevent Google OAuth refresh from reverting custom or default profile avatar (v2.23.1+78)",
+  "changelogEn": "• Astralith v2.23.1 release\n• fix(profile): prevent Google OAuth refresh from reverting custom or default profile avatar (v2.23.1+78)",
   "isMandatory": false,
-  "publishedAt": "2026-12-23T09:06:35Z"
+  "publishedAt": "2026-12-23T13:07:45Z"
 }
