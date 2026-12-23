@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Astralith — Kendali Penuh Uangmu, Elegan &amp; Cerdas</title>
+  <title>Astralith — Catat Uang Tanpa Ribet, Tanpa Iklan</title>
   <meta name="description" content="Aplikasi keuangan Android premium: Astra AI &amp; Scan Struk, Kartu Fisik 3D Stack &amp; Pocket, Auto-Catat Notifikasi, NFC e-Money, QRIS Vault, Dana Darurat, Portofolio Live, Split Bill, dan SQLCipher AES-256 tanpa iklan." />
   <link rel="canonical" href="https://astralith-web-theta.vercel.app/" />
   <meta property="og:site_name" content="Astralith" />
@@ -22,60 +22,51 @@
   <meta name="twitter:title" content="Astralith — Catat Uang Cerdas, Astra AI &amp; Kartu 3D" />
   <meta name="twitter:description" content="Astra AI + Scan Struk, Auto-Catat Notifikasi, NFC e-Money, Dana Darurat &amp; SQLCipher AES-256 untuk Android." />
   <meta name="twitter:image" content="https://astralith-web-theta.vercel.app/og-preview.jpg?v=6" />
-  <meta name="theme-color" content="#050508" />
+  <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/jpeg" href="/astralith-logo.jpg?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=21" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=22" />
 </head>
 <body>
-  <!-- Cosmic Animated Background Layer -->
-  <canvas id="cosmosCanvas" class="cosmos-canvas" aria-hidden="true"></canvas>
-  <div class="aurora-layer" id="auroraLayer" aria-hidden="true">
-    <span class="aurora-blob blob-indigo"></span>
-    <span class="aurora-blob blob-cyan"></span>
-    <span class="aurora-blob blob-emerald"></span>
+  <!-- Subtle Pure-OLED Apple Ambient Backdrop -->
+  <div class="ambient-bg" id="auroraLayer" aria-hidden="true">
+    <span class="ambient-orb orb-1"></span>
+    <span class="ambient-orb orb-2"></span>
   </div>
-  <div class="grid-vignette" aria-hidden="true"></div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Floating Glass Pill Header -->
+  <!-- Full-Width Edge-to-Edge Glassmorphic Header (Classic Astralith Theme) -->
   <header class="site-header" id="siteHeader">
-    <nav class="nav-shell">
+    <nav class="wrap header-inner">
       <a href="#top" class="brand-mark">
-        <span class="brand-icon"><img src="/astralith-logo.jpg?v=2" alt="Astralith" width="32" height="32" /></span>
+        <span class="brand-icon"><img src="/astralith-logo.jpg?v=2" alt="Astralith" width="36" height="36" /></span>
         <span class="brand-name">Astralith</span>
       </a>
 
-      <div class="nav-center hide-tablet">
-        <a href="#preview" class="nav-link active" data-nav-section="preview" data-i18n="navPreview">Preview</a>
-        <a href="#wallet-studio" class="nav-link" data-nav-section="wallet-studio" data-i18n="navWallet">Kartu 3D</a>
-        <a href="#astra-ai" class="nav-link" data-nav-section="astra-ai" data-i18n="navAi">Astra AI</a>
-        <a href="#features" class="nav-link" data-nav-section="features" data-i18n="navFeatures">Fitur</a>
-      </div>
-
-      <div class="nav-actions">
-        <button type="button" class="nav-text-btn hide-mobile" data-open-modal="installModal" data-i18n="navInstall">Cara pasang</button>
-        <button type="button" class="nav-text-btn hide-mobile" data-open-modal="privacyModal" data-i18n="navPrivacy">Privasi</button>
-        <a href="https://buymeacoffee.com/4ndrexyz" target="_blank" rel="noopener noreferrer" class="nav-support-pill" data-i18n="navSupport">Dukung</a>
+      <div class="header-links">
+        <a href="#preview" class="text-link active hide-tablet" data-nav-section="preview" data-i18n="navPreview">Preview</a>
+        <a href="#wallet-studio" class="text-link hide-tablet" data-nav-section="wallet-studio" data-i18n="navWallet">Kartu 3D</a>
+        <a href="#astra-ai" class="text-link hide-tablet" data-nav-section="astra-ai" data-i18n="navAi">Astra AI</a>
+        <a href="#features" class="text-link hide-tablet" data-nav-section="features" data-i18n="navFeatures">Fitur</a>
+        <button type="button" class="text-link hide-mobile" data-open-modal="installModal" data-i18n="navInstall">Cara pasang</button>
+        <button type="button" class="text-link hide-mobile" data-open-modal="privacyModal" data-i18n="navPrivacy">Privasi</button>
+        <a href="https://buymeacoffee.com/4ndrexyz" target="_blank" rel="noopener noreferrer" class="nav-bmc-pill" data-i18n="navSupport">Dukung</a>
         <button type="button" id="langSwitch" class="lang-switch" aria-label="Switch language">ID</button>
       </div>
     </nav>
   </header>
 
   <main id="top">
-    <!-- 1. MONUMENTAL COSMIC HERO -->
+    <!-- 1. EDITORIAL PURE-BLACK HERO -->
     <section class="hero-section wrap" data-section="preview">
       <div class="hero-intro">
-        <div class="release-pill" data-reveal="up">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span id="heroTag">ANDROID · v2.21.2</span>
-        </div>
+        <div class="hero-tag" data-reveal="up" id="heroTag">ANDROID · v2.21.2</div>
 
         <h1 class="hero-title" data-reveal="up">
           <span data-i18n="heroTitleLine1">Kendali penuh uangmu.</span>
-          <span class="hero-gradient-text" data-i18n="heroTitleLine2">Elegan, cerdas, tanpa drama.</span>
+          <span class="hero-title-soft" data-i18n="heroTitleLine2">Elegan, cerdas, tanpa drama.</span>
         </h1>
 
         <p class="hero-lead" data-reveal="up" data-i18n="heroLead">
@@ -83,15 +74,12 @@
         </p>
 
         <div class="hero-cta-row" data-reveal="up">
-          <a class="btn-primary-glow magnetic-btn js-apk-link" href="/downloads/astralith-latest.apk" download="Astralith.apk">
-            <span class="btn-beam" aria-hidden="true"></span>
-            <span class="btn-inner">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-              <span data-i18n="ctaDownload">Unduh untuk Android</span>
-            </span>
+          <a class="cta-pill magnetic-btn js-apk-link" href="/downloads/astralith-latest.apk" download="Astralith.apk">
+            <span data-i18n="ctaDownload">Unduh untuk Android</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
           </a>
 
-          <a class="btn-glass magnetic-btn" href="#wallet-studio">
+          <a class="cta-secondary magnetic-btn" href="#wallet-studio">
             <span data-i18n="ctaExplore">Lihat Fitur</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
           </a>
@@ -116,21 +104,18 @@
           <div class="phones-trio" id="phonesStage">
             <div class="trio-phone" data-idx="0" data-zoom-src="/screens/hero-insights.jpg?v=21" data-zoom-key="heroInsights">
               <div class="ui-frame hero-frame">
-                <span class="bezel-glare" aria-hidden="true"></span>
                 <img src="/screens/hero-insights.jpg?v=21" alt="Pengeluaran, Grafik Donut, Budget & Heatmap Astralith" loading="eager" />
               </div>
             </div>
 
             <div class="trio-phone" data-idx="1" data-zoom-src="/screens/hero-home.jpg?v=21" data-zoom-key="heroHome">
               <div class="ui-frame hero-frame">
-                <span class="bezel-glare" aria-hidden="true"></span>
                 <img src="/screens/hero-home.jpg?v=21" alt="Beranda Ringkasan Kekayaan & Aksi Cepat Astralith" loading="eager" />
               </div>
             </div>
 
             <div class="trio-phone" data-idx="2" data-zoom-src="/screens/hero-stack.jpg?v=21" data-zoom-key="heroStack">
               <div class="ui-frame hero-frame">
-                <span class="bezel-glare" aria-hidden="true"></span>
                 <img src="/screens/hero-stack.jpg?v=21" alt="Tampilan Kartu Fisik Stack BCA GoPay Mandiri Astralith" loading="eager" />
               </div>
             </div>
@@ -259,7 +244,6 @@
           </div>
 
           <div class="slice-stage" data-scroll-float="18">
-            <div class="slice-glow glow-blue" aria-hidden="true"></div>
             <div class="ui-slice interactive-swap tilt-card" id="walletSwapFrame" data-zoom-src="/screens/slice-cards-stack.jpg?v=21" data-zoom-key="cardsStack">
               <img src="/screens/slice-cards-stack.jpg?v=21" alt="Tumpukan Kartu Fisik BCA GoPay Mandiri Astralith" class="swap-img active" data-mode-img="stack" loading="lazy" />
               <img src="/screens/slice-cards-pocket.jpg?v=21" alt="Kantong Pocket Kartu Fisik Astralith" class="swap-img" data-mode-img="pocket" loading="lazy" />
@@ -270,7 +254,7 @@
         <!-- Sub Feature 1: Custom Card Creator Slice -->
         <article class="studio-tile spotlight-card" data-reveal="left">
           <div class="studio-copy">
-            <span class="mini-badge badge-blue" data-i18n="addCardTag">CUSTOM STUDIO</span>
+            <span class="mini-badge" data-i18n="addCardTag">CUSTOM STUDIO</span>
             <h3 data-i18n="addCardTitle">Tambah kartu secepat kilat &amp; kustom desain</h3>
             <p data-i18n="addCardDesc">Pilih kategori Tunai, E-Wallet, Crypto, atau Bank — lihat live preview kartu langsung sambil mengatur saldo awal, warna, dan limit bulanan.</p>
           </div>
@@ -284,7 +268,7 @@
         <!-- Sub Feature 2: Smart Automation Sheet Slice -->
         <article class="studio-tile spotlight-card" data-reveal="right">
           <div class="studio-copy">
-            <span class="mini-badge badge-violet" data-i18n="smartCardTag">SMART AUTOMATION</span>
+            <span class="mini-badge" data-i18n="smartCardTag">SMART AUTOMATION</span>
             <h3 data-i18n="smartCardTitle">Auto-Catat Notifikasi, NFC e-Money &amp; QRIS Vault</h3>
             <p data-i18n="smartCardDesc">Deteksi otomatis transaksi dari notifikasi bank &amp; e-wallet dengan izinmu, tempel kartu e-Money via NFC, dan simpan QRIS pembayaran di satu brankas.</p>
           </div>
@@ -297,7 +281,7 @@
       </div>
     </section>
 
-    <!-- 4. ASTRA AI OBSIDIAN SPOTLIGHT (CROPPED FEATURE SLICE) -->
+    <!-- 4. ASTRA AI EDITORIAL SPOTLIGHT (CROPPED FEATURE SLICE) -->
     <section class="section-block wrap" id="astra-ai" data-section="astra-ai">
       <div class="ai-spotlight spotlight-card" data-reveal="flip">
         <div class="ai-copy-col">
@@ -312,7 +296,7 @@
           <!-- Animated Live Prompt Terminal -->
           <div class="ai-demo-box">
             <div class="ai-demo-label">
-              <span class="pulse-dot cyan" aria-hidden="true"></span>
+              <span class="pulse-dot" aria-hidden="true"></span>
               <span data-i18n="aiDemoTag">Contoh perintah cepat</span>
             </div>
             <div class="ai-typewriter-line">
@@ -328,7 +312,6 @@
         </div>
 
         <div class="ai-slice-col" data-scroll-float="20">
-          <div class="ai-aura-ring" aria-hidden="true"></div>
           <div class="ui-slice ai-slice tilt-card" data-zoom-src="/screens/slice-astra-ai.jpg?v=21" data-zoom-key="astraAi">
             <img src="/screens/slice-astra-ai.jpg?v=21" alt="Astra AI Minimalist Chat & Scan Struk Astralith" loading="lazy" />
           </div>
@@ -336,7 +319,7 @@
       </div>
     </section>
 
-    <!-- 5. FEATURE-SLICED BENTO ECOSYSTEM (EVERY MODULE CROPPED CLEANLY) -->
+    <!-- 5. FEATURE-SLICED BENTO ECOSYSTEM -->
     <section class="section-block wrap" id="features" data-section="features">
       <div class="section-head" data-reveal="up">
         <span class="eyebrow" data-i18n="bentoEyebrow">EKOSISTEM LENGKAP</span>
@@ -349,7 +332,7 @@
         <article class="bento-card span-7 spotlight-card" data-reveal="left">
           <div class="bento-split">
             <div class="bento-text">
-              <span class="mini-badge badge-emerald" data-i18n="b1Tag">DANA DARURAT &amp; TARGET</span>
+              <span class="mini-badge" data-i18n="b1Tag">DANA DARURAT &amp; TARGET</span>
               <h3 data-i18n="b1Title">Dana Darurat terpisah + Target Tabungan impian</h3>
               <p data-i18n="b1Desc">Hitung otomatis kebutuhan dana darurat 3×, 6×, atau 12× pengeluaran bulanan lengkap dengan indikator bulan bertahan, setor &amp; tarik fleksibel 2 mode, plus progres target tabungan.</p>
               <ul class="check-list">
@@ -359,7 +342,6 @@
               </ul>
             </div>
             <div class="bento-slice-box" data-scroll-float="16">
-              <div class="slice-glow glow-emerald" aria-hidden="true"></div>
               <div class="ui-slice tilt-card" data-zoom-src="/screens/slice-goals-emergency.jpg?v=21" data-zoom-key="goals">
                 <img src="/screens/slice-goals-emergency.jpg?v=21" alt="Dana Darurat & Target Tabungan Astralith" loading="lazy" />
               </div>
@@ -371,13 +353,12 @@
         <article class="bento-card span-5 spotlight-card" data-reveal="right">
           <div class="bento-stack">
             <div class="bento-slice-box full-w" data-scroll-float="14">
-              <div class="slice-glow glow-amber" aria-hidden="true"></div>
               <div class="ui-slice tilt-card" data-zoom-src="/screens/slice-portfolio.jpg?v=21" data-zoom-key="portfolio">
                 <img src="/screens/slice-portfolio.jpg?v=21" alt="Ticker Live Emas Perak & Total Kekayaan Bersih Astralith" loading="lazy" />
               </div>
             </div>
             <div class="bento-text">
-              <span class="mini-badge badge-amber" data-i18n="b2Tag">LIVE PORTFOLIO</span>
+              <span class="mini-badge" data-i18n="b2Tag">LIVE PORTFOLIO</span>
               <h3 data-i18n="b2Title">Portofolio &amp; Kekayaan Bersih real-time</h3>
               <p data-i18n="b2Desc">Harga live Emas, Perak, Crypto, saham IDX &amp; Global langsung menjumlahkan Total Kekayaan Bersih bersama dompet dan tabunganmu.</p>
             </div>
@@ -388,7 +369,7 @@
         <article class="bento-card span-6 spotlight-card" data-reveal="left">
           <div class="bento-stack">
             <div class="bento-text">
-              <span class="mini-badge badge-cyan" data-i18n="b3aTag">RINCIAN PENGELUARAN</span>
+              <span class="mini-badge" data-i18n="b3aTag">RINCIAN PENGELUARAN</span>
               <h3 data-i18n="b3aTitle">Grafik donut interaktif &amp; kategori otomatis</h3>
               <p data-i18n="b3aDesc">Ketuk segmen kategori untuk mengintip rincian pengeluaran Mingguan, Bulanan, atau Tahunan lengkap dengan Budget &amp; Heatmap harian.</p>
             </div>
@@ -404,7 +385,7 @@
         <article class="bento-card span-6 spotlight-card" data-reveal="right">
           <div class="bento-split compact">
             <div class="bento-text">
-              <span class="mini-badge badge-blue" data-i18n="b3Tag">ANALITIK &amp; LAPORAN</span>
+              <span class="mini-badge" data-i18n="b3Tag">ANALITIK &amp; LAPORAN</span>
               <h3 data-i18n="b3Title">Pengeluaran per kartu, rata-rata harian &amp; ekspor CSV/PDF</h3>
               <p data-i18n="b3Desc">Lihat distribusi pengeluaran antar BCA, GoPay, dan Mandiri, cek rata-rata harian, lalu unduh laporan lengkap kapan saja dalam format CSV atau PDF.</p>
             </div>
@@ -420,12 +401,11 @@
         <article class="bento-card span-6 spotlight-card" data-reveal="left">
           <div class="bento-split compact">
             <div class="bento-text">
-              <span class="mini-badge badge-rose" data-i18n="b4Tag">UTANG &amp; PIUTANG</span>
+              <span class="mini-badge" data-i18n="b4Tag">UTANG &amp; PIUTANG</span>
               <h3 data-i18n="b4Title">Catat utang, piutang &amp; progres cicilan tanpa lupa</h3>
               <p data-i18n="b4Desc">Pantau posisi bersih (Piutang − Utang), tanggal jatuh tempo, progres pelunasan per orang, dan lunasi langsung dari dompet pilihan dalam 1 tap.</p>
             </div>
             <div class="bento-slice-box" data-scroll-float="16">
-              <div class="slice-glow glow-rose" aria-hidden="true"></div>
               <div class="ui-slice tilt-card" data-zoom-src="/screens/slice-debts.jpg?v=21" data-zoom-key="debts">
                 <img src="/screens/slice-debts.jpg?v=21" alt="Utang & Piutang Progres Cicilan Astralith" loading="lazy" />
               </div>
@@ -437,12 +417,11 @@
         <article class="bento-card span-6 spotlight-card" data-reveal="right">
           <div class="bento-split compact">
             <div class="bento-text">
-              <span class="mini-badge badge-violet" data-i18n="b5Tag">PATUNGAN / SPLIT BILL</span>
+              <span class="mini-badge" data-i18n="b5Tag">PATUNGAN / SPLIT BILL</span>
               <h3 data-i18n="b5Title">Bagi tagihan nongkrong adil + pajak, langsung share ke WA</h3>
               <p data-i18n="b5Desc">Pilih Bagi Rata atau Per Orang, tambahkan PPN/PB1 &amp; service charge otomatis, sisipkan rekening BCA/GoPay/Mandiri, lalu share ke grup WhatsApp.</p>
             </div>
             <div class="bento-slice-box" data-scroll-float="16">
-              <div class="slice-glow glow-violet" aria-hidden="true"></div>
               <div class="ui-slice tilt-card" data-zoom-src="/screens/slice-split-bill.jpg?v=21" data-zoom-key="splitBill">
                 <img src="/screens/slice-split-bill.jpg?v=21" alt="Patungan Split Bill & Share WhatsApp Astralith" loading="lazy" />
               </div>
@@ -488,22 +467,18 @@
         </div>
       </div>
 
-      <!-- Final Luminous Download CTA Banner -->
+      <!-- Final Clean Editorial Download Banner -->
       <div class="final-cta-card spotlight-card" data-reveal="zoom">
-        <div class="final-cta-glow" aria-hidden="true"></div>
         <span class="final-logo"><img src="/astralith-logo.jpg?v=2" alt="Astralith" width="56" height="56" /></span>
         <h2 data-i18n="finalTitle">Siap merapikan keuanganmu hari ini?</h2>
         <p data-i18n="finalDesc">Gratis, ringan, bebas iklan, dan langsung siap dipakai di Android 8.0 ke atas.</p>
 
         <div class="hero-cta-row">
-          <a class="btn-primary-glow magnetic-btn js-apk-link" href="/downloads/astralith-latest.apk" download="Astralith.apk">
-            <span class="btn-beam" aria-hidden="true"></span>
-            <span class="btn-inner">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-              <span data-i18n="ctaDownload">Unduh untuk Android</span>
-            </span>
+          <a class="cta-pill magnetic-btn js-apk-link" href="/downloads/astralith-latest.apk" download="Astralith.apk">
+            <span data-i18n="ctaDownload">Unduh untuk Android</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
           </a>
-          <button type="button" class="btn-glass" data-open-modal="installModal" data-i18n="navInstall">Cara pasang</button>
+          <button type="button" class="cta-secondary" data-open-modal="installModal" data-i18n="navInstall">Cara pasang</button>
         </div>
 
         <div class="release-footer-meta" id="footerReleaseNote">v2.21.2 · Android 8.0+ · Bebas iklan</div>
@@ -511,7 +486,7 @@
     </section>
   </main>
 
-  <!-- Monumental Edge-to-Edge Cosmic Footer -->
+  <!-- Monumental Edge-to-Edge Editorial Footer -->
   <footer class="site-footer">
     <div class="giant-wordmark-wrap" id="giantWordmarkWrap">
       <div class="giant-wordmark" id="giantWordmark" aria-hidden="true">ASTRALITH</div>
@@ -592,6 +567,6 @@
     </div>
   </div>
 
-  <script src="/app.js?v=21"></script>
+  <script src="/app.js?v=22"></script>
 </body>
 </html>
