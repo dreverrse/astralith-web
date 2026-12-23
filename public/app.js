@@ -8,7 +8,6 @@
       navWallet: 'Kartu 3D',
       navAi: 'Astra AI',
       navFeatures: 'Fitur',
-      navGallery: '12 Layar',
       navInstall: 'Cara pasang',
       navPrivacy: 'Privasi',
       navSupport: 'Dukung',
@@ -16,21 +15,18 @@
       heroTitleLine2: 'Elegan, cerdas, tanpa drama.',
       heroLead: 'Aplikasi keuangan Android bebas iklan dengan Astra AI, kartu fisik 3D, auto-catat notifikasi, Dana Darurat, portofolio live, dan enkripsi SQLCipher AES-256.',
       ctaDownload: 'Unduh untuk Android',
-      ctaExplore: 'Jelajahi 12 Layar',
+      ctaExplore: 'Lihat Fitur',
       heroSubMeta: 'APK resmi · Gratis · Update otomatis dari dalam aplikasi',
       tabInsights: 'Pengeluaran',
-      tabPocket: 'Pocket',
       tabHome: 'Beranda',
-      tabStack: 'Kartu Stack',
-      tabAi: 'Astra AI',
-      stageHint: 'Geser, tekan panah, atau ketuk layar tengah untuk memperbesar dalam HD.',
+      tabStack: 'Kartu 3D',
       m1Label: 'Logo Bank, E-Wallet & Crypto Asli',
-      m2Label: 'Modul Keuangan Terintegrasi',
+      m2Label: 'Scan Struk & Data Offline-First',
       m3Label: 'Enkripsi SQLCipher Lokal',
       m4Label: 'Iklan, Banner Promo & Pelacak',
       walletEyebrow: 'GLASS WALLET 3D',
       walletTitle: 'Kartu fisik nyata, tinggal geser antara Pocket & Stack.',
-      walletDesc: 'Setiap bank, e-wallet, dan crypto hadir dengan logo asli, tekstur topografi, chip EMV, limit bulanan, plus Auto-Catat Notifikasi & NFC e-Money.',
+      walletDesc: 'Logo asli bank, e-wallet & crypto menempel langsung di kartu lengkap dengan chip EMV, tekstur topografi, Auto-Catat Notifikasi, dan NFC e-Money.',
       modeStack: 'Tampilan Stack',
       modePocket: 'Tampilan Pocket',
       walletStackTitle: 'Tumpukan Kartu Fisik dengan Tekstur & Chip EMV',
@@ -51,8 +47,8 @@
       aiChip2: 'Cek batas harian',
       aiChip3: 'Harga Emas & BTC',
       bentoEyebrow: 'EKOSISTEM LENGKAP',
-      bentoTitle: 'Semua alat finansial modern dalam satu aplikasi ringan.',
-      bentoDesc: 'Dari Dana Darurat 6× pengeluaran, Portofolio live Emas & Crypto, Utang-Piutang, sampai Patungan + Share WA — semuanya saling terhubung otomatis.',
+      bentoTitle: 'Setiap fitur dipotong presisi, langsung terlihat manfaatnya.',
+      bentoDesc: 'Dari Dana Darurat 6× pengeluaran, Portofolio live Emas & Crypto, Donut Analitik, Utang-Piutang, sampai Patungan + Share WA — semuanya tersinkron otomatis.',
       b1Tag: 'DANA DARURAT & TARGET',
       b1Title: 'Dana Darurat terpisah + Target Tabungan impian',
       b1Desc: 'Hitung otomatis kebutuhan dana darurat 3×, 6×, atau 12× pengeluaran bulanan lengkap dengan indikator bulan bertahan, setor & tarik fleksibel 2 mode, plus progres target tabungan.',
@@ -61,30 +57,19 @@
       b1Li3: 'Setor tabungan tidak mengotori batas jajan harian',
       b2Tag: 'LIVE PORTFOLIO',
       b2Title: 'Portofolio & Kekayaan Bersih real-time',
-      b2Desc: 'Pantau harga live Emas, Perak, Crypto, saham IDX & Global yang langsung menjumlahkan Total Kekayaan Bersih bersama dompet dan tabunganmu.',
+      b2Desc: 'Harga live Emas, Perak, Crypto, saham IDX & Global langsung menjumlahkan Total Kekayaan Bersih bersama dompet dan tabunganmu.',
+      b3aTag: 'RINCIAN PENGELUARAN',
+      b3aTitle: 'Grafik donut interaktif & kategori otomatis',
+      b3aDesc: 'Ketuk segmen kategori untuk mengintip rincian pengeluaran Mingguan, Bulanan, atau Tahunan lengkap dengan Budget & Heatmap harian.',
       b3Tag: 'ANALITIK & LAPORAN',
       b3Title: 'Pengeluaran per kartu, rata-rata harian & ekspor CSV/PDF',
-      b3Desc: 'Lihat distribusi pengeluaran antar BCA, GoPay, dan Mandiri, cek rata-rata harian, lalu unduh laporan keuangan lengkap kapan saja dalam format CSV atau PDF.',
+      b3Desc: 'Lihat distribusi pengeluaran antar BCA, GoPay, dan Mandiri, cek rata-rata harian, lalu unduh laporan lengkap kapan saja dalam format CSV atau PDF.',
       b4Tag: 'UTANG & PIUTANG',
       b4Title: 'Catat utang, piutang & progres cicilan tanpa lupa',
       b4Desc: 'Pantau posisi bersih (Piutang − Utang), tanggal jatuh tempo, progres pelunasan per orang, dan lunasi langsung dari dompet pilihan dalam 1 tap.',
       b5Tag: 'PATUNGAN / SPLIT BILL',
-      b5Title: 'Bagi tagihan nongkrong adil + pajak, langsung share ke WhatsApp.',
-      b5Desc: 'Pilih mode Bagi Rata atau Per Orang, tambahkan PPN/PB1 dan service charge otomatis, sisipkan rekening tujuan transfermu (BCA, GoPay, Mandiri), lalu kirim rincian ke grup WA atau simpan otomatis ke Piutang.',
-      galEyebrow: 'GALERI LENGKAP',
-      galTitle: 'Lihat seluruh 12 layar asli Astralith.',
-      g01: 'Beranda & Ringkasan',
-      g02: 'Kartu Stack 3D',
-      g03: 'Kartu Pocket',
-      g04: 'Tambah & Kustom Kartu',
-      g05: 'Auto-Catat, NFC & QRIS',
-      g06: 'Astra AI & Scan Struk',
-      g07: 'Rincian Pengeluaran',
-      g08: 'Analitik & Ekspor',
-      g09: 'Dana Darurat & Target',
-      g10: 'Portofolio & Kekayaan',
-      g11: 'Utang & Piutang',
-      g12: 'Patungan / Split Bill',
+      b5Title: 'Bagi tagihan nongkrong adil + pajak, langsung share ke WA',
+      b5Desc: 'Pilih Bagi Rata atau Per Orang, tambahkan PPN/PB1 & service charge otomatis, sisipkan rekening BCA/GoPay/Mandiri, lalu share ke grup WhatsApp.',
       sec1T: 'SQLCipher AES-256',
       sec1D: 'Database finansial terkunci lokal dengan Android Keystore, PIN 10.000-round HMAC & biometrik.',
       sec2T: 'Scan Struk 100% Offline',
@@ -115,7 +100,6 @@
       navWallet: '3D Cards',
       navAi: 'Astra AI',
       navFeatures: 'Features',
-      navGallery: '12 Screens',
       navInstall: 'How to install',
       navPrivacy: 'Privacy',
       navSupport: 'Support',
@@ -123,21 +107,18 @@
       heroTitleLine2: 'Elegant, smart, zero drama.',
       heroLead: 'An ad-free Android finance app featuring Astra AI, physical 3D cards, auto-track notifications, Emergency Fund, live portfolio, and SQLCipher AES-256 encryption.',
       ctaDownload: 'Download for Android',
-      ctaExplore: 'Explore 12 Screens',
+      ctaExplore: 'See Features',
       heroSubMeta: 'Official APK · Free · Auto-updates right inside the app',
       tabInsights: 'Spending',
-      tabPocket: 'Pocket',
       tabHome: 'Home',
-      tabStack: 'Card Stack',
-      tabAi: 'Astra AI',
-      stageHint: 'Swipe, press arrows, or tap the center phone to zoom in HD.',
+      tabStack: '3D Cards',
       m1Label: 'Official Bank, E-Wallet & Crypto Logos',
-      m2Label: 'Unified Financial Modules',
+      m2Label: 'Offline-First OCR & Local Vault',
       m3Label: 'Local SQLCipher Encryption',
       m4Label: 'Ads, Promo Banners & Trackers',
       walletEyebrow: 'GLASS WALLET 3D',
       walletTitle: 'Real physical cards, flip effortlessly between Pocket & Stack.',
-      walletDesc: 'Every bank, e-wallet, and crypto wallet comes with authentic brand logos, topographic wave textures, EMV chips, monthly limits, Auto-Track Notifications & NFC e-Money.',
+      walletDesc: 'Official bank, e-wallet & crypto logos directly on textured physical cards with EMV chips, Auto-Track Notifications, and NFC e-Money.',
       modeStack: 'Stack View',
       modePocket: 'Pocket View',
       walletStackTitle: 'Physical Card Stack with Wave Textures & EMV Chips',
@@ -158,8 +139,8 @@
       aiChip2: 'Check daily limit',
       aiChip3: 'Gold & BTC prices',
       bentoEyebrow: 'COMPLETE ECOSYSTEM',
-      bentoTitle: 'Every modern money tool in one lightweight app.',
-      bentoDesc: 'From a dedicated 6× Emergency Fund and live Gold/Crypto Portfolio to Debts and Split Bill + WhatsApp share — everything stays perfectly in sync.',
+      bentoTitle: 'Every feature focused cleanly on what matters.',
+      bentoDesc: 'From a dedicated 6× Emergency Fund and live Gold/Crypto Portfolio to Analytics, Debts, and Split Bill + WhatsApp share — everything stays in sync.',
       b1Tag: 'EMERGENCY FUND & GOALS',
       b1Title: 'Dedicated Emergency Fund + dream Savings Goals',
       b1Desc: 'Auto-calculates your 3×, 6×, or 12× monthly expense runway with protection tiers, 2-mode deposit & withdrawal, and savings progress rings.',
@@ -168,7 +149,10 @@
       b1Li3: 'Deposits never distort your daily spending limit',
       b2Tag: 'LIVE PORTFOLIO',
       b2Title: 'Real-time Investment Portfolio & Net Worth',
-      b2Desc: 'Track live Gold, Silver, Crypto, IDX & Global stocks automatically combined with wallets and savings into one accurate Net Worth.',
+      b2Desc: 'Live Gold, Silver, Crypto, IDX & Global stocks automatically combine with your wallets and savings into one accurate Net Worth.',
+      b3aTag: 'SPENDING BREAKDOWN',
+      b3aTitle: 'Interactive donut chart & automatic categories',
+      b3aDesc: 'Tap any slice to inspect Weekly, Monthly, or Yearly expenses alongside monthly budgets and a daily spending heatmap.',
       b3Tag: 'ANALYTICS & EXPORT',
       b3Title: 'Per-card breakdown, daily average & CSV/PDF export',
       b3Desc: 'Inspect spending distribution across BCA, GoPay, and Mandiri, track daily averages, and export crisp CSV or PDF statements anytime.',
@@ -176,22 +160,8 @@
       b4Title: 'Track debts, receivables & installments cleanly',
       b4Desc: 'Monitor net position (Receivable − Payable), due dates, installment progress per person, and settle directly from any wallet in one tap.',
       b5Tag: 'SPLIT BILL',
-      b5Title: 'Split group bills fairly with tax, share straight to WhatsApp.',
-      b5Desc: 'Switch between Even or Per-Person split, include tax & service charge automatically, attach your transfer wallet (BCA, GoPay, Mandiri), and send to WhatsApp or log into Receivables.',
-      galEyebrow: 'COMPLETE GALLERY',
-      galTitle: 'Explore all 12 real screens of Astralith.',
-      g01: 'Home & Overview',
-      g02: '3D Card Stack',
-      g03: 'Glass Pocket',
-      g04: 'Add & Custom Card',
-      g05: 'Auto-Track, NFC & QRIS',
-      g06: 'Astra AI & Receipt Scan',
-      g07: 'Expense Breakdown',
-      g08: 'Analytics & Export',
-      g09: 'Emergency Fund & Goals',
-      g10: 'Portfolio & Net Worth',
-      g11: 'Debts & Receivables',
-      g12: 'Split Bill & Share WA',
+      b5Title: 'Split group bills fairly with tax, share straight to WhatsApp',
+      b5Desc: 'Switch between Even or Per-Person split, include tax & service charge automatically, attach your BCA/GoPay/Mandiri account, and share to WhatsApp.',
       sec1T: 'SQLCipher AES-256',
       sec1D: 'Encrypted locally with Android Keystore, 10,000-round HMAC PIN & biometric unlock.',
       sec2T: '100% Offline Receipt Scan',
@@ -219,72 +189,66 @@
     },
   };
 
-  // Master catalog of all 12 real screenshots for Lightbox + captions
-  const allScreens = [
-    {
-      src: '/screens/card-features.jpg?v=20',
-      id: { title: 'Fitur Kartu Cerdas', desc: 'Auto-Catat Notifikasi transaksi bank/e-wallet, NFC e-Money Tap, dan QRIS Vault dalam satu panel.' },
-      en: { title: 'Smart Card Features', desc: 'Auto-Track bank/e-wallet notifications, NFC e-Money Tap, and QRIS Vault in one sheet.' },
+  const featureMeta = {
+    heroInsights: {
+      id: { title: 'Pengeluaran & Analitik', desc: 'Grafik donut kategori, budget bulanan, dan heatmap pengeluaran harian.' },
+      en: { title: 'Spending & Analytics', desc: 'Category donut chart, monthly budgets, and daily spending heatmap.' },
     },
-    {
-      src: '/screens/add-card.jpg?v=20',
-      id: { title: 'Tambah Kartu & Kustom Desain', desc: 'Live preview kartu fisik dengan logo asli BCA, GoPay, Blu, Mandiri, BRI, warna, tekstur & limit bulanan.' },
-      en: { title: 'Add Card & Custom Studio', desc: 'Live physical card preview with official bank/e-wallet logos, custom themes, and monthly limits.' },
+    heroHome: {
+      id: { title: 'Beranda & Ringkasan', desc: 'Total kekayaan bersih, batas harian, aksi cepat Keluar/Masuk/Pindah, dan dompet aktif.' },
+      en: { title: 'Home & Overview', desc: 'Total net worth, daily safe limit, quick Expense/Income/Transfer actions, and active wallets.' },
     },
-    {
-      src: '/screens/astra-ai.jpg?v=20',
-      id: { title: 'Astra AI & Scan Struk', desc: 'Antarmuka chat minimalis OLED gelap untuk tanya finansial, cek pasar live, dan scan struk offline.' },
-      en: { title: 'Astra AI & Receipt Scan', desc: 'Minimal OLED dark chat for financial analysis, live market quotes, and offline receipt scanning.' },
+    heroStack: {
+      id: { title: 'Kartu Fisik 3D Stack', desc: 'Tumpukan kartu fisik BCA, GoPay & Mandiri dengan chip EMV dan saldo real-time.' },
+      en: { title: '3D Physical Card Stack', desc: 'Physical BCA, GoPay & Mandiri cards with EMV chips and real-time balances.' },
     },
-    {
-      src: '/screens/cards-pocket.jpg?v=20',
-      id: { title: 'Kartu — Tampilan Pocket', desc: 'Semua kartu tersusun elegan di dalam kantong kaca dengan total saldo aktif real-time.' },
-      en: { title: 'Cards — Pocket View', desc: 'All wallets tucked inside a frosted glass pocket with real-time total balance.' },
+    cardsStack: {
+      id: { title: 'Kartu Stack 3D', desc: 'Tampilan tumpukan kartu fisik dengan logo asli, tekstur wave, dan badge saldo kanan.' },
+      en: { title: '3D Card Stack', desc: 'Stacked physical cards with official logos, wave textures, and right-aligned balances.' },
     },
-    {
-      src: '/screens/split-bill.jpg?v=20',
-      id: { title: 'Patungan / Split Bill', desc: 'Hitung adil Bagi Rata atau Per Orang + PPN & Service, pilih rekening tujuan, lalu share ke WhatsApp.' },
-      en: { title: 'Split Bill', desc: 'Split evenly or per-person with tax & service fees, pick your wallet, and share to WhatsApp.' },
+    cardsPocket: {
+      id: { title: 'Kartu Pocket Kaca', desc: 'Semua kartu tersusun dalam kantong kaca dengan total saldo aktif instan.' },
+      en: { title: 'Frosted Glass Pocket', desc: 'All cards neatly tucked in a glass pouch with instant total balance.' },
     },
-    {
-      src: '/screens/portfolio.jpg?v=20',
-      id: { title: 'Portofolio & Kekayaan Bersih', desc: 'Pantau harga live Emas, Perak, Crypto & saham yang terhubung langsung ke Total Kekayaan Bersih.' },
-      en: { title: 'Portfolio & Net Worth', desc: 'Track live Gold, Silver, Crypto & stocks unified directly with your Total Net Worth.' },
+    addCard: {
+      id: { title: 'Tambah & Kustom Kartu Baru', desc: 'Live preview kartu fisik sambil pilih Bank, E-Wallet, Crypto, warna & limit.' },
+      en: { title: 'Add & Customize New Card', desc: 'Live card preview while picking Bank, E-Wallet, Crypto, colors & limits.' },
     },
-    {
-      src: '/screens/goals-emergency.jpg?v=20',
-      id: { title: 'Dana Darurat & Target Tabungan', desc: 'Kartu Dana Darurat khusus dengan runway bulan bertahan + progres target tabungan impian.' },
-      en: { title: 'Emergency Fund & Savings Goals', desc: 'Dedicated Emergency Fund with runway months + savings goal progress rings.' },
+    cardFeatures: {
+      id: { title: 'Auto-Catat, NFC & QRIS Vault', desc: 'Catat transaksi otomatis dari notifikasi, tap NFC e-Money, dan brankas QRIS.' },
+      en: { title: 'Auto-Track, NFC & QRIS Vault', desc: 'Automatic notification tracking, NFC e-Money tap, and QRIS vault.' },
     },
-    {
-      src: '/screens/debts.jpg?v=20',
-      id: { title: 'Utang & Piutang', desc: 'Lacak posisi bersih, progres cicilan per orang, jatuh tempo, dan tombol lunasi cepat.' },
-      en: { title: 'Debts & Receivables', desc: 'Track net balance, per-person installment progress, due dates, and 1-tap settlement.' },
+    astraAi: {
+      id: { title: 'Astra AI & Scan Struk', desc: 'Asisten keuangan pribadi minimalis dengan OCR struk 100% offline.' },
+      en: { title: 'Astra AI & Receipt Scan', desc: 'Minimal personal finance assistant with 100% offline receipt OCR.' },
     },
-    {
-      src: '/screens/home.jpg?v=20',
-      id: { title: 'Beranda & Ringkasan', desc: 'Total Kekayaan Bersih, batas harian, aksi cepat Keluar/Masuk/Pindah, dan kartu ringkasan warna-warni.' },
-      en: { title: 'Home & Overview', desc: 'Total Net Worth, daily safe limit, quick Expense/Income/Transfer actions, and stacked overview cards.' },
+    goals: {
+      id: { title: 'Dana Darurat & Target Tabungan', desc: 'Runway 3×/6×/12× pengeluaran bulanan + progres target tabungan impian.' },
+      en: { title: 'Emergency Fund & Goals', desc: '3×/6×/12× monthly expense runway + dream savings progress ring.' },
     },
-    {
-      src: '/screens/insights.jpg?v=20',
-      id: { title: 'Pengeluaran, Budget & Heatmap', desc: 'Grafik donut interaktif per kategori dengan filter Mingguan, Bulanan, dan Tahunan.' },
-      en: { title: 'Spending, Budgets & Heatmap', desc: 'Interactive category donut chart with Weekly, Monthly, and Yearly filters.' },
+    portfolio: {
+      id: { title: 'Portofolio & Kekayaan Live', desc: 'Ticker live Emas/Perak/Crypto & rincian Total Kekayaan Bersih.' },
+      en: { title: 'Live Portfolio & Net Worth', desc: 'Live Gold/Silver/Crypto ticker & unified Total Net Worth breakdown.' },
     },
-    {
-      src: '/screens/cards-stack.jpg?v=20',
-      id: { title: 'Kartu — Tampilan Stack 3D', desc: 'Tumpukan kartu fisik BCA, GoPay & Mandiri dengan chip EMV, tekstur wave, dan badge saldo kanan.' },
-      en: { title: 'Cards — 3D Stack View', desc: 'Physical BCA, GoPay & Mandiri cards with EMV chips, wave textures, and right-aligned balance pills.' },
+    analyticsDonut: {
+      id: { title: 'Grafik Donut Pengeluaran', desc: 'Visualisasi kategori pengeluaran teratas Mingguan, Bulanan & Tahunan.' },
+      en: { title: 'Expense Donut Breakdown', desc: 'Top spending categories across Weekly, Monthly & Yearly periods.' },
     },
-    {
-      src: '/screens/analytics-tools.jpg?v=20',
-      id: { title: 'Analitik per Kartu & Ekspor CSV/PDF', desc: 'Rata-rata harian, pembagian pengeluaran per kartu, shortcut modul finansial, dan unduh CSV/PDF.' },
-      en: { title: 'Per-Card Analytics & CSV/PDF Export', desc: 'Daily averages, per-card spending bar, quick tool shortcuts, and instant CSV/PDF export.' },
+    analyticsExport: {
+      id: { title: 'Pengeluaran per Kartu & Ekspor CSV/PDF', desc: 'Rata-rata harian, distribusi per kartu, shortcut modul, dan unduh CSV/PDF.' },
+      en: { title: 'Per-Card Analytics & CSV/PDF', desc: 'Daily averages, per-card split, quick tools, and CSV/PDF export.' },
     },
-  ];
+    debts: {
+      id: { title: 'Utang & Piutang', desc: 'Posisi bersih, jatuh tempo, progres cicilan per orang & 1-tap lunas.' },
+      en: { title: 'Debts & Receivables', desc: 'Net position, due dates, per-person installments & 1-tap settle.' },
+    },
+    splitBill: {
+      id: { title: 'Patungan / Split Bill + Share WA', desc: 'Bagi Rata / Per Orang, PPN & service, plus rekening tujuan di pesan WhatsApp.' },
+      en: { title: 'Split Bill + WhatsApp Share', desc: 'Even or Per-Person split, tax & service fee, plus wallet info for WhatsApp.' },
+    },
+  };
 
-  // Hero 5-screen mapping -> index in allScreens
-  const heroScreenMap = [9, 3, 8, 10, 2];
+  const heroKeys = ['heroInsights', 'heroHome', 'heroStack'];
 
   const aiDemos = {
     id: [
@@ -319,18 +283,17 @@
 
   let lang = localStorage.getItem('astralith_lang') || 'id';
   let release = { version: BUNDLED_VERSION, downloadUrl: DIRECT_APK_URL };
-  let activeHeroIdx = 2; // Beranda center
+  let activeHeroIdx = 1; // Beranda center
   let activeWalletMode = 'stack';
   let activeAiDemo = 0;
-  let activeLightboxIdx = 8;
   let typeTimer = null;
 
   function renderHeroCaption() {
     const cap = document.getElementById('stageCaption');
     if (!cap) return;
-    const item = allScreens[heroScreenMap[activeHeroIdx]];
-    if (!item) return;
-    const info = item[lang] || item.id;
+    const meta = featureMeta[heroKeys[activeHeroIdx]];
+    if (!meta) return;
+    const info = meta[lang] || meta.id;
     cap.textContent = `${info.title} — ${info.desc}`;
   }
 
@@ -341,7 +304,12 @@
     const frame = document.getElementById('walletSwapFrame');
     if (t) t.textContent = activeWalletMode === 'stack' ? dict.walletStackTitle : dict.walletPocketTitle;
     if (d) d.textContent = activeWalletMode === 'stack' ? dict.walletStackDesc : dict.walletPocketDesc;
-    if (frame) frame.dataset.lightboxIdx = activeWalletMode === 'stack' ? '10' : '3';
+    if (frame) {
+      frame.dataset.zoomSrc = activeWalletMode === 'stack'
+        ? '/screens/slice-cards-stack.jpg?v=21'
+        : '/screens/slice-cards-pocket.jpg?v=21';
+      frame.dataset.zoomKey = activeWalletMode === 'stack' ? 'cardsStack' : 'cardsPocket';
+    }
   }
 
   function playAiTypewriter(idx) {
@@ -369,7 +337,7 @@
         replyEl.textContent = demo.a;
         replyEl.style.opacity = '1';
       }
-    }, 24);
+    }, 22);
   }
 
   function renderRelease() {
@@ -423,8 +391,7 @@
   /* ---- 1. Cosmic Starfield Canvas ---- */
   function initCosmosCanvas() {
     const canvas = document.getElementById('cosmosCanvas');
-    if (!canvas) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
@@ -441,7 +408,7 @@
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(95, Math.max(42, Math.floor((width * height) / 17000)));
+      const count = Math.min(90, Math.max(40, Math.floor((width * height) / 18000)));
       stars = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -485,205 +452,117 @@
     draw();
   }
 
-  /* ---- 2. 5-Phone Interactive Perspective Hero Carousel ---- */
-  function initHeroCarousel() {
-    const phones = Array.from(document.querySelectorAll('.fan-phone'));
+  /* ---- 2. 3-Screen Nav-Free Interactive Hero Stage ---- */
+  function initHeroTrio() {
+    const phones = Array.from(document.querySelectorAll('.trio-phone'));
     const tabs = Array.from(document.querySelectorAll('.screen-tab'));
     const stage = document.getElementById('phonesStage');
-    const prevBtn = document.getElementById('stagePrev');
-    const nextBtn = document.getElementById('stageNext');
     if (!phones.length) return;
 
     const n = phones.length;
-    let autoTimer = null;
 
-    function updatePositions(idx) {
+    function selectIdx(idx) {
       activeHeroIdx = ((idx % n) + n) % n;
-      phones.forEach((phone, i) => {
+      phones.forEach((p, i) => {
         let diff = i - activeHeroIdx;
-        if (diff > 2) diff -= n;
-        if (diff < -2) diff += n;
-        phone.dataset.pos = String(diff);
+        if (diff > 1) diff -= n;
+        if (diff < -1) diff += n;
+        p.dataset.pos = String(diff);
       });
-      tabs.forEach((tab) => {
-        tab.classList.toggle('active', Number(tab.dataset.selectIdx) === activeHeroIdx);
+      tabs.forEach((t) => {
+        t.classList.toggle('active', Number(t.dataset.selectIdx) === activeHeroIdx);
       });
       renderHeroCaption();
     }
 
-    function startAuto() {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      stopAuto();
-      autoTimer = setInterval(() => updatePositions(activeHeroIdx + 1), 4800);
-    }
-
-    function stopAuto() {
-      if (autoTimer) {
-        clearInterval(autoTimer);
-        autoTimer = null;
-      }
-    }
-
-    phones.forEach((phone) => {
-      phone.addEventListener('click', () => {
-        const i = Number(phone.dataset.idx);
+    phones.forEach((p) => {
+      p.addEventListener('click', () => {
+        const i = Number(p.dataset.idx);
         if (i === activeHeroIdx) {
-          openLightbox(Number(phone.dataset.lightboxIdx));
+          openFeatureZoom(p.dataset.zoomSrc, p.dataset.zoomKey);
         } else {
-          updatePositions(i);
-          startAuto();
+          selectIdx(i);
         }
       });
     });
 
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        updatePositions(Number(tab.dataset.selectIdx));
-        startAuto();
-      });
-    });
-
-    prevBtn?.addEventListener('click', () => {
-      updatePositions(activeHeroIdx - 1);
-      startAuto();
-    });
-    nextBtn?.addEventListener('click', () => {
-      updatePositions(activeHeroIdx + 1);
-      startAuto();
+    tabs.forEach((t) => {
+      t.addEventListener('click', () => selectIdx(Number(t.dataset.selectIdx)));
     });
 
     if (stage) {
-      stage.addEventListener('mouseenter', stopAuto);
-      stage.addEventListener('mouseleave', startAuto);
-
-      let startX = 0;
-      stage.addEventListener('touchstart', (e) => {
-        startX = e.changedTouches[0].clientX;
-        stopAuto();
-      }, { passive: true });
+      let sx = 0;
+      stage.addEventListener('touchstart', (e) => { sx = e.changedTouches[0].clientX; }, { passive: true });
       stage.addEventListener('touchend', (e) => {
-        const dx = e.changedTouches[0].clientX - startX;
-        if (Math.abs(dx) > 38) {
-          updatePositions(dx < 0 ? activeHeroIdx + 1 : activeHeroIdx - 1);
-        }
-        startAuto();
+        const dx = e.changedTouches[0].clientX - sx;
+        if (Math.abs(dx) > 38) selectIdx(dx < 0 ? activeHeroIdx + 1 : activeHeroIdx - 1);
       }, { passive: true });
     }
 
-    updatePositions(2);
-    startAuto();
+    selectIdx(1);
   }
 
-  /* ---- 3. Interactive Wallet Stack / Pocket Switcher ---- */
+  /* ---- 3. Wallet Stack / Pocket Switcher ---- */
   function initWalletModeSwitcher() {
     const btns = Array.from(document.querySelectorAll('[data-wallet-mode]'));
     const imgs = Array.from(document.querySelectorAll('[data-mode-img]'));
     if (!btns.length) return;
 
-    function setMode(mode) {
-      activeWalletMode = mode;
-      btns.forEach((b) => b.classList.toggle('active', b.dataset.walletMode === mode));
-      imgs.forEach((img) => img.classList.toggle('active', img.dataset.modeImg === mode));
-      renderWalletModeCopy();
-    }
-
-    btns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.walletMode)));
-  }
-
-  /* ---- 4. Astra AI Interactive Prompt Demo ---- */
-  function initAiDemo() {
-    const chips = Array.from(document.querySelectorAll('.ai-chip'));
-    if (!chips.length) return;
-    chips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        playAiTypewriter(Number(chip.dataset.aiDemo));
+    btns.forEach((b) => {
+      b.addEventListener('click', () => {
+        activeWalletMode = b.dataset.walletMode;
+        btns.forEach((x) => x.classList.toggle('active', x.dataset.walletMode === activeWalletMode));
+        imgs.forEach((img) => img.classList.toggle('active', img.dataset.modeImg === activeWalletMode));
+        renderWalletModeCopy();
       });
     });
   }
 
-  /* ---- 5. Filmstrip Gallery Navigation ---- */
-  function initGallery() {
-    const track = document.getElementById('filmstripTrack');
-    const prev = document.getElementById('galPrev');
-    const next = document.getElementById('galNext');
-    if (!track) return;
-
-    const step = () => Math.min(480, track.clientWidth * 0.72);
-    prev?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-    next?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  /* ---- 4. Astra AI Demo ---- */
+  function initAiDemo() {
+    document.querySelectorAll('.ai-chip').forEach((chip) => {
+      chip.addEventListener('click', () => playAiTypewriter(Number(chip.dataset.aiDemo)));
+    });
   }
 
-  /* ---- 6. Full-Screen HD Lightbox ---- */
-  function renderLightbox() {
-    const item = allScreens[activeLightboxIdx];
-    if (!item) return;
-    const info = item[lang] || item.id;
+  /* ---- 5. Clean Single-Feature Zoom Lightbox ---- */
+  function openFeatureZoom(src, key) {
+    const modal = document.getElementById('lightboxModal');
     const img = document.getElementById('lbImg');
-    const counter = document.getElementById('lbCounter');
     const title = document.getElementById('lbTitle');
     const desc = document.getElementById('lbDesc');
-    if (img) {
-      img.src = item.src;
-      img.alt = info.title;
-    }
-    if (counter) counter.textContent = `${activeLightboxIdx + 1} / ${allScreens.length}`;
+    if (!modal || !img) return;
+    const meta = featureMeta[key];
+    const info = meta ? (meta[lang] || meta.id) : { title: 'Astralith', desc: '' };
+    img.src = src;
+    img.alt = info.title;
     if (title) title.textContent = info.title;
     if (desc) desc.textContent = info.desc;
+    modal.classList.add('open');
   }
 
-  function openLightbox(idx) {
-    activeLightboxIdx = ((idx % allScreens.length) + allScreens.length) % allScreens.length;
-    renderLightbox();
-    const modal = document.getElementById('lightboxModal');
-    if (modal) modal.classList.add('open');
-  }
-
-  function closeLightbox() {
-    document.getElementById('lightboxModal')?.classList.remove('open');
-  }
-
-  function initLightbox() {
+  function initFeatureZoom() {
     const modal = document.getElementById('lightboxModal');
     if (!modal) return;
 
-    document.querySelectorAll('[data-lightbox-idx]').forEach((el) => {
-      if (el.classList.contains('fan-phone')) return; // handled in hero carousel
+    document.querySelectorAll('[data-zoom-src]').forEach((el) => {
+      if (el.classList.contains('trio-phone')) return;
       el.addEventListener('click', () => {
-        openLightbox(Number(el.dataset.lightboxIdx));
+        openFeatureZoom(el.dataset.zoomSrc, el.dataset.zoomKey);
       });
     });
 
-    document.getElementById('lbClose')?.addEventListener('click', closeLightbox);
-    document.getElementById('lbPrev')?.addEventListener('click', () => openLightbox(activeLightboxIdx - 1));
-    document.getElementById('lbNext')?.addEventListener('click', () => openLightbox(activeLightboxIdx + 1));
-
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeLightbox();
-    });
-
-    let sx = 0;
-    modal.addEventListener('touchstart', (e) => { sx = e.changedTouches[0].clientX; }, { passive: true });
-    modal.addEventListener('touchend', (e) => {
-      const dx = e.changedTouches[0].clientX - sx;
-      if (Math.abs(dx) > 45) {
-        openLightbox(dx < 0 ? activeLightboxIdx + 1 : activeLightboxIdx - 1);
-      }
-    }, { passive: true });
-
-    document.addEventListener('keydown', (e) => {
-      if (!modal.classList.contains('open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') openLightbox(activeLightboxIdx - 1);
-      if (e.key === 'ArrowRight') openLightbox(activeLightboxIdx + 1);
-    });
+    const close = () => modal.classList.remove('open');
+    document.getElementById('lbClose')?.addEventListener('click', close);
+    modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   }
 
-  /* ---- 7. Info Modals ---- */
+  /* ---- 6. Info Modals ---- */
   function initModals() {
     document.querySelectorAll('[data-open-modal]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const modal = document.getElementById(btn.getAttribute('data-open-modal'));
-        if (modal) modal.classList.add('open');
+        document.getElementById(btn.getAttribute('data-open-modal'))?.classList.add('open');
       });
     });
     document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
@@ -701,11 +580,11 @@
     });
   }
 
-  /* ---- 8. Scroll Reveal + Animated Counters ---- */
-  function initRevealAndCounters() {
-    document.querySelectorAll('.metrics-grid, .bento-grid, .security-grid, .wallet-showcase-grid').forEach((grid) => {
-      grid.querySelectorAll('[data-reveal]').forEach((card, idx) => {
-        card.style.setProperty('--reveal-delay', `${Math.min(idx * 75, 300)}ms`);
+  /* ---- 7. Kinetic Scroll Reveal + Staggered Counters ---- */
+  function initScrollReveal() {
+    document.querySelectorAll('.hero-intro, .metrics-grid, .bento-grid, .security-grid, .wallet-showcase-grid').forEach((group) => {
+      group.querySelectorAll('[data-reveal]').forEach((el, idx) => {
+        el.style.setProperty('--reveal-delay', `${Math.min(idx * 90, 320)}ms`);
       });
     });
 
@@ -721,14 +600,12 @@
           if (entry.isIntersecting) {
             entry.target.classList.add('in');
             const counter = entry.target.querySelector('.js-counter');
-            if (counter && !counter.dataset.counted) {
-              animateCounter(counter);
-            }
+            if (counter && !counter.dataset.counted) animateCounter(counter);
             io.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
+      { threshold: 0.12, rootMargin: '0px 0px -42px 0px' }
     );
     els.forEach((el) => io.observe(el));
   }
@@ -741,7 +618,7 @@
       el.textContent = `0${suffix}`;
       return;
     }
-    const duration = 1100;
+    const duration = 1150;
     const start = performance.now();
     function tick(now) {
       const p = Math.min(1, (now - start) / duration);
@@ -752,32 +629,95 @@
     requestAnimationFrame(tick);
   }
 
-  /* ---- 9. Scroll Progress, Navbar Morph, Spotlight & 3D Tilt ---- */
-  function initMotionPolish() {
+  /* ---- 8. Continuous Scroll-Scrubbed Choreography & Active Nav Spy ---- */
+  function initScrollChoreography() {
     const header = document.getElementById('siteHeader');
     const bar = document.getElementById('scrollProgress');
+    const stage = document.getElementById('phonesStage');
+    const aurora = document.getElementById('auroraLayer');
+    const wmWrap = document.getElementById('giantWordmarkWrap');
+    const wm = document.getElementById('giantWordmark');
+    const floatEls = Array.from(document.querySelectorAll('[data-scroll-float]'));
+    const sections = Array.from(document.querySelectorAll('[data-section]'));
+    const navLinks = Array.from(document.querySelectorAll('[data-nav-section]'));
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let ticking = false;
 
-    function onScroll() {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        ticking = false;
-        const y = window.scrollY || 0;
-        header?.classList.toggle('is-scrolled', y > 28);
-        if (bar) {
-          const max = document.documentElement.scrollHeight - window.innerHeight;
-          bar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, y / max)).toFixed(4) : 0})`;
-        }
-      });
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    function updateFrame() {
+      ticking = false;
+      const y = window.scrollY || 0;
+      const vh = window.innerHeight || 800;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      const docPct = Math.min(1, Math.max(0, y / maxScroll));
 
+      // Header shrink + neon top progress bar
+      header?.classList.toggle('is-scrolled', y > 28);
+      if (bar) bar.style.transform = `scaleX(${docPct.toFixed(4)})`;
+
+      // Active section spy in floating navbar
+      let activeSec = sections[0]?.dataset.section || 'preview';
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= vh * 0.42) {
+          activeSec = sec.dataset.section;
+        }
+      }
+      navLinks.forEach((a) => {
+        a.classList.toggle('active', a.dataset.navSection === activeSec);
+      });
+
+      if (reduced) return;
+
+      // Subtle scroll parallax on background aurora blobs
+      if (aurora) {
+        aurora.style.setProperty('--aurora-y', `${(-docPct * 68).toFixed(1)}px`);
+      }
+
+      // Hero 3-screen scrub fan & lift on scroll (desktop)
+      if (stage && window.innerWidth > 720) {
+        const heroProg = Math.min(1, Math.max(0, y / 560));
+        stage.style.setProperty('--scroll-spread', `${(heroProg * 48).toFixed(1)}px`);
+        stage.style.setProperty('--scroll-lift', `${(-heroProg * 22).toFixed(1)}px`);
+        stage.style.setProperty('--scroll-tilt', `${(heroProg * 5).toFixed(2)}deg`);
+      }
+
+      // Silky per-slice viewport parallax float
+      if (window.innerWidth > 720) {
+        for (const el of floatEls) {
+          const rect = el.getBoundingClientRect();
+          if (rect.bottom < -80 || rect.top > vh + 80) continue;
+          const centerOffset = (rect.top + rect.height / 2 - vh / 2) / (vh * 0.65);
+          const clamped = Math.max(-1, Math.min(1, centerOffset));
+          const amp = Number(el.dataset.scrollFloat || 16);
+          el.style.transform = `translate3d(0, ${(clamped * amp).toFixed(1)}px, 0)`;
+        }
+      }
+
+      // Monumental ASTRALITH footer wordmark scroll zoom & glow
+      if (wmWrap && wm) {
+        const rect = wmWrap.getBoundingClientRect();
+        const vis = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 0.75)));
+        wm.style.setProperty('--wm-scale', (0.88 + vis * 0.12).toFixed(3));
+        wm.style.setProperty('--wm-opacity', (0.28 + vis * 0.72).toFixed(3));
+      }
+    }
+
+    function requestTick() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateFrame);
+      }
+    }
+
+    window.addEventListener('scroll', requestTick, { passive: true });
+    window.addEventListener('resize', requestTick, { passive: true });
+    updateFrame();
+  }
+
+  /* ---- 9. Pointer Spotlight, 3D Slice Tilt & Magnetic CTAs ---- */
+  function initPointerPolish() {
     if (!window.matchMedia('(pointer: fine)').matches) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    // Radial cursor spotlight on glass cards
     document.querySelectorAll('.spotlight-card').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
         const rect = card.getBoundingClientRect();
@@ -786,20 +726,16 @@
       }, { passive: true });
     });
 
-    // Subtle 3D tilt on phone mockups
     document.querySelectorAll('.tilt-card').forEach((el) => {
       el.addEventListener('pointermove', (e) => {
         const r = el.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
         const y = (e.clientY - r.top) / r.height - 0.5;
-        el.style.transform = `perspective(900px) rotateY(${(x * 10).toFixed(2)}deg) rotateX(${(-y * 10).toFixed(2)}deg) translateY(-4px)`;
+        el.style.transform = `perspective(900px) rotateY(${(x * 9).toFixed(2)}deg) rotateX(${(-y * 9).toFixed(2)}deg) translateY(-4px)`;
       }, { passive: true });
-      el.addEventListener('pointerleave', () => {
-        el.style.transform = '';
-      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
     });
 
-    // Subtle magnetic pull on primary hero buttons
     document.querySelectorAll('.magnetic-btn').forEach((btn) => {
       btn.addEventListener('pointermove', (e) => {
         const r = btn.getBoundingClientRect();
@@ -807,9 +743,7 @@
         const dy = (e.clientY - (r.top + r.height / 2)) * 0.18;
         btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
       }, { passive: true });
-      btn.addEventListener('pointerleave', () => {
-        btn.style.transform = '';
-      });
+      btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
     });
   }
 
@@ -822,14 +756,14 @@
 
     renderLang();
     initCosmosCanvas();
-    initHeroCarousel();
+    initHeroTrio();
     initWalletModeSwitcher();
     initAiDemo();
-    initGallery();
-    initLightbox();
+    initFeatureZoom();
     initModals();
-    initRevealAndCounters();
-    initMotionPolish();
+    initScrollReveal();
+    initScrollChoreography();
+    initPointerPolish();
     loadLatestRelease();
   });
 })();

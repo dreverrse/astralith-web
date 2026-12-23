@@ -1,13 +1,12 @@
 /* ==========================================================================
-   Astralith — Cosmic OLED Luxury Landing Page (v2.21+)
-   Typography: Space Grotesk (Display & Numbers) + DM Sans (Body UI)
+   Astralith — Feature-Sliced Cosmic OLED Landing Page (v2.21+)
+   Scroll-Choreographed Motion · Zero Nav Bars in Screenshots
    ========================================================================== */
 
 :root {
   --bg: #050508;
-  --surface: rgba(16, 17, 24, 0.72);
-  --surface-strong: rgba(20, 22, 32, 0.9);
-  --surface-elevated: rgba(255, 255, 255, 0.045);
+  --surface: rgba(16, 17, 24, 0.74);
+  --surface-strong: rgba(20, 22, 32, 0.92);
   --border: rgba(255, 255, 255, 0.09);
   --border-strong: rgba(255, 255, 255, 0.18);
   --ink: #f8fafc;
@@ -76,7 +75,7 @@ button {
 }
 
 /* ==========================================================================
-   Cosmic Canvas, Aurora Blobs, Vignette & Scroll Progress
+   Cosmic Canvas, Scroll-Reactive Aurora Blobs & Progress Bar
    ========================================================================== */
 
 .cosmos-canvas {
@@ -95,12 +94,14 @@ button {
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
+  transform: translate3d(0, var(--aurora-y, 0px), 0);
+  will-change: transform;
 }
 
 .aurora-blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(110px);
+  filter: blur(112px);
   opacity: 0.32;
   will-change: transform;
 }
@@ -118,7 +119,7 @@ button {
 .blob-cyan {
   width: 520px;
   height: 520px;
-  top: 32%;
+  top: 34%;
   right: -180px;
   background: radial-gradient(circle, rgba(56, 189, 248, 0.52), transparent 70%);
   animation: driftCyan 22s ease-in-out infinite alternate;
@@ -129,7 +130,7 @@ button {
   height: 500px;
   bottom: 10%;
   left: -180px;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.4), transparent 70%);
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.42), transparent 70%);
   animation: driftEmerald 24s ease-in-out infinite alternate;
 }
 
@@ -171,7 +172,7 @@ button {
   transform-origin: left center;
   transform: scaleX(0);
   background: linear-gradient(90deg, #6366f1, #38bdf8, #34d399);
-  box-shadow: 0 0 14px rgba(99, 102, 241, 0.75);
+  box-shadow: 0 0 14px rgba(99, 102, 241, 0.8);
 }
 
 main,
@@ -181,7 +182,7 @@ footer {
 }
 
 /* ==========================================================================
-   Floating Glass Pill Navbar
+   Floating Glass Pill Navbar with Active Scroll Spy
    ========================================================================== */
 
 .site-header {
@@ -201,7 +202,7 @@ footer {
 
 .nav-shell {
   pointer-events: auto;
-  width: min(1100px, 100%);
+  width: min(1080px, 100%);
   margin-inline: auto;
   display: flex;
   align-items: center;
@@ -218,7 +219,7 @@ footer {
 }
 
 .site-header.is-scrolled .nav-shell {
-  background: rgba(9, 10, 16, 0.84);
+  background: rgba(9, 10, 16, 0.86);
   border-color: rgba(255, 255, 255, 0.14);
   padding: 7px 12px 7px 10px;
 }
@@ -263,14 +264,20 @@ footer {
   font-size: 13.5px;
   font-weight: 500;
   color: var(--ink-soft);
-  padding: 7px 13px;
+  padding: 7px 14px;
   border-radius: 999px;
-  transition: color 0.2s ease, background 0.2s ease;
+  transition: color 0.22s ease, background 0.25s ease;
 }
 
 .nav-link:hover {
   color: var(--ink);
   background: rgba(255, 255, 255, 0.06);
+}
+
+.nav-link.active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
 .nav-actions {
@@ -334,7 +341,7 @@ footer {
 
 .hero-section {
   padding-top: 126px;
-  padding-bottom: 48px;
+  padding-bottom: 44px;
   text-align: center;
 }
 
@@ -424,7 +431,6 @@ footer {
   gap: 12px;
 }
 
-/* Animated Conic-Beam Luminous Primary CTA */
 .btn-primary-glow {
   position: relative;
   display: inline-flex;
@@ -498,7 +504,7 @@ footer {
 }
 
 /* ==========================================================================
-   5-Phone Interactive 3D Perspective Fan Stage
+   Clean 3-Screen Nav-Free Hero Stage (Scroll-Scrubbed 3D Fan)
    ========================================================================== */
 
 .hero-stage {
@@ -528,9 +534,9 @@ footer {
   font-size: 13px;
   font-weight: 600;
   color: var(--ink-soft);
-  padding: 8px 16px;
+  padding: 8px 18px;
   border-radius: 999px;
-  transition: background 0.28s var(--ease-out), color 0.25s ease, transform 0.25s ease;
+  transition: background 0.28s var(--ease-out), color 0.25s ease;
 }
 
 .screen-tab:hover {
@@ -548,103 +554,73 @@ footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 550px;
+  min-height: 500px;
   perspective: 1400px;
   touch-action: pan-y;
 }
 
-.phones-fan {
+.phones-trio {
   position: relative;
   width: 100%;
-  height: 540px;
+  height: 495px;
   display: flex;
   align-items: center;
   justify-content: center;
   transform-style: preserve-3d;
+  --scroll-spread: 0px;
+  --scroll-lift: 0px;
+  --scroll-tilt: 0deg;
 }
 
-.fan-phone {
+.trio-phone {
   position: absolute;
-  width: 246px;
+  width: 266px;
   cursor: pointer;
   transition:
-    transform 0.65s var(--ease-out),
-    opacity 0.5s ease,
-    filter 0.5s ease;
+    transform 0.62s var(--ease-out),
+    opacity 0.45s ease,
+    filter 0.45s ease;
   will-change: transform, opacity;
 }
 
-/* 5-slot perspective depth states controlled by data-pos (-2, -1, 0, 1, 2) */
-.fan-phone[data-pos="0"] {
+.trio-phone[data-pos="0"] {
   z-index: 5;
   opacity: 1;
   filter: brightness(1);
-  transform: translate3d(0, 0, 60px) scale(1.04) rotateY(0deg);
+  transform: translate3d(0, var(--scroll-lift), 65px) scale(1.03) rotateX(var(--scroll-tilt));
 }
 
-.fan-phone[data-pos="-1"] {
-  z-index: 4;
-  opacity: 0.82;
+.trio-phone[data-pos="-1"] {
+  z-index: 3;
+  opacity: 0.78;
   filter: brightness(0.76);
-  transform: translate3d(-218px, 18px, -40px) scale(0.88) rotateY(14deg);
+  transform: translate3d(calc(-252px - var(--scroll-spread)), 24px, -45px) scale(0.87) rotateY(15deg);
 }
 
-.fan-phone[data-pos="1"] {
-  z-index: 4;
-  opacity: 0.82;
+.trio-phone[data-pos="1"] {
+  z-index: 3;
+  opacity: 0.78;
   filter: brightness(0.76);
-  transform: translate3d(218px, 18px, -40px) scale(0.88) rotateY(-14deg);
+  transform: translate3d(calc(252px + var(--scroll-spread)), 24px, -45px) scale(0.87) rotateY(-15deg);
 }
 
-.fan-phone[data-pos="-2"] {
-  z-index: 2;
-  opacity: 0.44;
-  filter: brightness(0.55) blur(0.4px);
-  transform: translate3d(-395px, 38px, -130px) scale(0.75) rotateY(22deg);
+.trio-phone[data-pos="0"]:hover {
+  transform: translate3d(0, calc(var(--scroll-lift) - 8px), 80px) scale(1.05);
 }
 
-.fan-phone[data-pos="2"] {
-  z-index: 2;
-  opacity: 0.44;
-  filter: brightness(0.55) blur(0.4px);
-  transform: translate3d(395px, 38px, -130px) scale(0.75) rotateY(-22deg);
-}
-
-.fan-phone[data-pos="0"] .phone-bezel {
-  box-shadow:
-    0 34px 90px rgba(0, 0, 0, 0.78),
-    0 0 60px rgba(99, 102, 241, 0.25),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.24);
-}
-
-.fan-phone[data-pos="0"]:hover {
-  transform: translate3d(0, -8px, 75px) scale(1.06) rotateY(0deg);
-}
-
-.phone-bezel {
+.ui-frame.hero-frame {
   position: relative;
-  border-radius: 34px;
-  padding: 7px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.04) 45%, rgba(99, 102, 241, 0.22));
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  border-radius: 30px;
+  padding: 6px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.04) 48%, rgba(99, 102, 241, 0.26));
+  box-shadow: 0 32px 86px rgba(0, 0, 0, 0.74), 0 0 48px rgba(99, 102, 241, 0.2);
   overflow: hidden;
 }
 
-.phone-bezel img {
+.ui-frame.hero-frame img {
   width: 100%;
-  aspect-ratio: 720 / 1595;
-  object-fit: cover;
-  border-radius: 28px;
+  border-radius: 24px;
   background: #000;
-}
-
-.phone-bezel.mini {
-  border-radius: 28px;
-  padding: 6px;
-}
-
-.phone-bezel.mini img {
-  border-radius: 22px;
 }
 
 .bezel-glare {
@@ -652,56 +628,79 @@ footer {
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(125deg, rgba(255, 255, 255, 0.18) 0%, transparent 38%, transparent 72%, rgba(99, 102, 241, 0.14) 100%);
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.17) 0%, transparent 38%, transparent 72%, rgba(99, 102, 241, 0.14) 100%);
   z-index: 2;
 }
 
-.stage-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 12;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: rgba(16, 18, 28, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #fff;
-  backdrop-filter: blur(14px);
-  transition: transform 0.22s var(--ease-out), background 0.2s ease, border-color 0.2s ease;
-}
-
-.stage-arrow:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.32);
-  transform: translateY(-50%) scale(1.08);
-}
-
-.stage-arrow.prev { left: 6px; }
-.stage-arrow.next { right: 6px; }
-
 .stage-caption {
   max-width: 620px;
-  margin: 18px auto 6px;
+  margin: 18px auto 0;
   font-size: 14.5px;
   color: #cbd5e1;
   font-weight: 500;
-  min-height: 24px;
 }
 
-.stage-hint {
-  font-size: 12.5px;
-  color: var(--ink-muted);
+/* ==========================================================================
+   Frameless Floating UI Feature Slices (Zero Phone Chrome Clutter)
+   ========================================================================== */
+
+.slice-stage,
+.slice-wrap,
+.bento-slice-box,
+.ai-slice-col {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  will-change: transform;
 }
+
+.ui-slice {
+  position: relative;
+  z-index: 2;
+  border-radius: 24px;
+  padding: 5px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.03) 50%, rgba(129, 140, 248, 0.22));
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease;
+}
+
+.ui-slice:hover {
+  box-shadow: 0 30px 76px rgba(0, 0, 0, 0.78), 0 0 36px rgba(99, 102, 241, 0.22);
+}
+
+.ui-slice img {
+  width: 100%;
+  height: auto;
+  border-radius: 19px;
+  background: #07080c;
+}
+
+.slice-glow {
+  position: absolute;
+  width: 82%;
+  height: 72%;
+  border-radius: 50%;
+  filter: blur(54px);
+  opacity: 0.42;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-blue { background: radial-gradient(circle, rgba(56, 189, 248, 0.65), transparent 72%); }
+.glow-emerald { background: radial-gradient(circle, rgba(52, 211, 153, 0.58), transparent 72%); }
+.glow-amber { background: radial-gradient(circle, rgba(251, 191, 36, 0.48), transparent 72%); }
+.glow-rose { background: radial-gradient(circle, rgba(251, 113, 133, 0.5), transparent 72%); }
+.glow-violet { background: radial-gradient(circle, rgba(167, 139, 250, 0.55), transparent 72%); }
 
 /* ==========================================================================
    2. Metrics Strip & Dual-Row Logo Marquee
    ========================================================================== */
 
 .metrics-band {
-  padding-top: 34px;
+  padding-top: 30px;
   padding-bottom: 24px;
 }
 
@@ -739,7 +738,7 @@ footer {
 }
 
 .marquee-section {
-  padding: 28px 0 36px;
+  padding: 26px 0 36px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -748,10 +747,7 @@ footer {
   -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
 }
 
-.marquee-row {
-  display: flex;
-  width: 100%;
-}
+.marquee-row { display: flex; width: 100%; }
 
 .marquee-track {
   display: flex;
@@ -807,17 +803,17 @@ footer {
 }
 
 /* ==========================================================================
-   Shared Section Typography & Spotlight Card Effect
+   Shared Section Typography & Spotlight Card
    ========================================================================== */
 
 .section-block {
-  padding: 68px 0;
+  padding: 72px 0;
 }
 
 .section-head {
   text-align: center;
   max-width: 720px;
-  margin: 0 auto 42px;
+  margin: 0 auto 44px;
 }
 
 .eyebrow {
@@ -854,7 +850,7 @@ footer {
 .spotlight-card {
   position: relative;
   overflow: hidden;
-  transition: border-color 0.3s ease, transform 0.35s var(--ease-out);
+  transition: border-color 0.3s ease, box-shadow 0.35s ease;
 }
 
 .spotlight-card::before {
@@ -865,25 +861,16 @@ footer {
   opacity: 0;
   transition: opacity 0.35s ease;
   background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(129, 140, 248, 0.13),
+    440px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(129, 140, 248, 0.14),
     transparent 65%
   );
   z-index: 0;
 }
 
-.spotlight-card:hover::before {
-  opacity: 1;
-}
-
-.spotlight-card:hover {
-  border-color: rgba(255, 255, 255, 0.17);
-}
-
-.spotlight-card > * {
-  position: relative;
-  z-index: 1;
-}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card:hover { border-color: rgba(255, 255, 255, 0.18); }
+.spotlight-card > * { position: relative; z-index: 1; }
 
 .mini-badge {
   display: inline-flex;
@@ -934,12 +921,12 @@ footer {
 .wallet-hero-card {
   grid-column: span 12;
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1.08fr 0.92fr;
   align-items: center;
-  gap: 32px;
-  padding: 36px;
-  border-radius: 30px;
-  background: linear-gradient(135deg, rgba(20, 24, 42, 0.82), rgba(11, 12, 18, 0.92));
+  gap: 36px;
+  padding: 38px;
+  border-radius: 32px;
+  background: linear-gradient(135deg, rgba(20, 24, 42, 0.84), rgba(10, 11, 17, 0.94));
   border: 1px solid var(--border);
   backdrop-filter: blur(16px);
 }
@@ -984,24 +971,19 @@ footer {
   font-size: 15px;
 }
 
-.wallet-phone-stage {
-  display: flex;
-  justify-content: center;
-}
-
 .interactive-swap {
   position: relative;
-  width: 248px;
-  cursor: pointer;
+  width: min(360px, 100%);
 }
 
 .interactive-swap .swap-img {
   position: absolute;
-  inset: 7px;
-  width: calc(100% - 14px);
-  height: calc(100% - 14px);
+  inset: 5px;
+  width: calc(100% - 10px);
+  height: calc(100% - 10px);
+  object-fit: cover;
   opacity: 0;
-  transform: scale(0.95) rotateY(10deg);
+  transform: scale(0.94) rotateY(12deg);
   transition: opacity 0.45s var(--ease-out), transform 0.55s var(--ease-out);
 }
 
@@ -1019,24 +1001,20 @@ footer {
 
 .studio-tile {
   grid-column: span 6;
-  display: grid;
-  grid-template-columns: 190px 1fr;
-  align-items: center;
-  gap: 24px;
-  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 28px;
   border-radius: 28px;
   background: var(--surface);
   border: 1px solid var(--border);
   backdrop-filter: blur(16px);
 }
 
-.studio-shot {
-  cursor: pointer;
-}
-
 .studio-copy h3 {
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -1044,17 +1022,21 @@ footer {
 }
 
 .studio-copy p {
-  font-size: 14.2px;
+  font-size: 14.3px;
   color: var(--ink-soft);
 }
 
+.slice-wrap .ui-slice {
+  width: min(380px, 100%);
+}
+
 /* ==========================================================================
-   4. Astra AI Dedicated Obsidian Spotlight
+   4. Astra AI Obsidian Spotlight
    ========================================================================== */
 
 .ai-spotlight {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1.12fr 0.88fr;
   align-items: center;
   gap: 40px;
   padding: 44px;
@@ -1073,9 +1055,7 @@ footer {
   margin-bottom: 16px;
 }
 
-.ai-emblem-row .eyebrow {
-  margin-bottom: 0;
-}
+.ai-emblem-row .eyebrow { margin-bottom: 0; }
 
 .ai-logo-orb {
   width: 44px;
@@ -1129,9 +1109,7 @@ footer {
   animation: blinkCursor 0.9s steps(2, start) infinite;
 }
 
-@keyframes blinkCursor {
-  to { opacity: 0; }
-}
+@keyframes blinkCursor { to { opacity: 0; } }
 
 .ai-prompt-chips {
   display: flex;
@@ -1151,10 +1129,7 @@ footer {
   transition: all 0.22s ease;
 }
 
-.ai-chip:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.11);
-}
+.ai-chip:hover { color: #fff; background: rgba(255, 255, 255, 0.11); }
 
 .ai-chip.active {
   background: rgba(99, 102, 241, 0.22);
@@ -1170,13 +1145,6 @@ footer {
   transition: opacity 0.25s ease;
 }
 
-.ai-phone-col {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
 .ai-aura-ring {
   position: absolute;
   width: 310px;
@@ -1188,13 +1156,12 @@ footer {
   pointer-events: none;
 }
 
-.phone-bezel.hero-side {
-  width: 248px;
-  cursor: pointer;
+.ui-slice.ai-slice {
+  width: min(295px, 100%);
 }
 
 /* ==========================================================================
-   5. Asymmetric Ecosystem Bento
+   5. Feature-Sliced Asymmetric Bento Grid
    ========================================================================== */
 
 .bento-grid {
@@ -1211,47 +1178,41 @@ footer {
   backdrop-filter: blur(16px);
 }
 
-.span-12 { grid-column: span 12; }
 .span-7 { grid-column: span 7; }
 .span-6 { grid-column: span 6; }
 .span-5 { grid-column: span 5; }
 
 .bento-split {
   display: grid;
-  grid-template-columns: 1fr 215px;
+  grid-template-columns: 1fr 270px;
   align-items: center;
   gap: 24px;
   height: 100%;
 }
 
 .bento-split.compact {
-  grid-template-columns: 1fr 185px;
-}
-
-.bento-split.wide {
-  grid-template-columns: 1.2fr 230px;
-  gap: 36px;
+  grid-template-columns: 1fr 235px;
 }
 
 .bento-stack {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  justify-content: space-between;
+  gap: 22px;
   height: 100%;
 }
 
-.bento-phone {
-  cursor: pointer;
+.bento-slice-box.full-w .ui-slice {
+  width: min(360px, 100%);
 }
 
-.bento-phone.compact-top {
-  width: 195px;
-  margin-inline: auto;
+.bento-slice-box.mid-w .ui-slice {
+  width: min(310px, 100%);
 }
 
 .bento-text h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-size: clamp(1.25rem, 2vw, 1.52rem);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.025em;
@@ -1287,122 +1248,7 @@ footer {
 }
 
 /* ==========================================================================
-   6. 12-Screen Interactive Filmstrip Gallery
-   ========================================================================== */
-
-.gallery-section {
-  padding-inline: 0;
-}
-
-.gallery-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 28px;
-}
-
-.gallery-nav-btns {
-  display: flex;
-  gap: 8px;
-}
-
-.circle-nav-btn {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--border);
-  color: #fff;
-  transition: all 0.22s ease;
-}
-
-.circle-nav-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: var(--border-strong);
-  transform: scale(1.06);
-}
-
-.filmstrip-track {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  padding: 12px max(20px, calc((100vw - 1180px) / 2)) 24px;
-  scrollbar-width: none;
-}
-
-.filmstrip-track::-webkit-scrollbar {
-  display: none;
-}
-
-.film-card {
-  flex: 0 0 218px;
-  scroll-snap-align: start;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 14px 16px;
-  border-radius: 26px;
-  background: rgba(16, 17, 24, 0.78);
-  border: 1px solid var(--border);
-  text-align: center;
-  position: relative;
-  transition: transform 0.35s var(--ease-out), border-color 0.25s ease, box-shadow 0.35s ease;
-}
-
-.film-card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(129, 140, 248, 0.4);
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6), 0 0 28px rgba(99, 102, 241, 0.16);
-}
-
-.film-num {
-  position: absolute;
-  top: 22px;
-  left: 22px;
-  z-index: 2;
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(5, 5, 8, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #e2e8f0;
-  backdrop-filter: blur(8px);
-}
-
-.film-frame {
-  width: 100%;
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.film-frame img {
-  width: 100%;
-  aspect-ratio: 720 / 1595;
-  object-fit: cover;
-  transition: transform 0.5s var(--ease-out);
-}
-
-.film-card:hover .film-frame img {
-  transform: scale(1.03);
-}
-
-.film-card strong {
-  font-family: var(--font-display);
-  font-size: 13.5px;
-  font-weight: 600;
-  color: #e2e8f0;
-}
-
-/* ==========================================================================
-   7. Security Pillars & Final Download CTA Banner
+   6. Security Pillars & Final Download CTA
    ========================================================================== */
 
 .security-grid {
@@ -1503,7 +1349,7 @@ footer {
 }
 
 /* ==========================================================================
-   Monumental Cosmic Footer
+   Monumental Scroll-Reactive Cosmic Footer
    ========================================================================== */
 
 .site-footer {
@@ -1517,7 +1363,7 @@ footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px 0 32px;
+  padding: 24px 0 34px;
   user-select: none;
 }
 
@@ -1527,10 +1373,14 @@ footer {
   font-size: clamp(4.2rem, 16.5vw, 15.5rem);
   line-height: 0.88;
   letter-spacing: -0.055em;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(129, 140, 248, 0.06) 72%, transparent 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(129, 140, 248, 0.08) 72%, transparent 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  transform: scale(var(--wm-scale, 0.92));
+  opacity: var(--wm-opacity, 0.55);
+  transition: transform 0.25s linear, opacity 0.25s linear;
+  will-change: transform, opacity;
 }
 
 .footer-emblem {
@@ -1580,12 +1430,10 @@ footer {
 }
 
 .footer-bar-links button:hover,
-.footer-bar-links a:hover {
-  color: #fff;
-}
+.footer-bar-links a:hover { color: #fff; }
 
 /* ==========================================================================
-   Full-Screen HD Lightbox & Modals
+   Single-Feature Zoom Lightbox & Modals
    ========================================================================== */
 
 .lightbox-backdrop {
@@ -1601,7 +1449,7 @@ footer {
   padding: 24px;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.28s ease;
 }
 
 .lightbox-backdrop.open {
@@ -1614,41 +1462,29 @@ footer {
   flex-direction: column;
   align-items: center;
   gap: 18px;
-  max-width: 440px;
-  transform: scale(0.92);
+  max-width: 480px;
+  transform: scale(0.92) translateY(14px);
   transition: transform 0.38s var(--ease-out);
 }
 
 .lightbox-backdrop.open .lb-content {
-  transform: scale(1);
+  transform: scale(1) translateY(0);
 }
 
-.lb-phone {
-  padding: 7px;
-  border-radius: 34px;
+.lb-frame {
+  padding: 6px;
+  border-radius: 28px;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(99, 102, 241, 0.24));
   box-shadow: 0 32px 90px rgba(0, 0, 0, 0.8);
 }
 
-.lb-phone img {
+.lb-frame img {
   max-height: min(74vh, 660px);
   width: auto;
-  border-radius: 28px;
+  border-radius: 22px;
 }
 
-.lb-caption {
-  text-align: center;
-}
-
-.lb-counter {
-  display: inline-block;
-  font-family: var(--font-display);
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--indigo-bright);
-  letter-spacing: 0.1em;
-  margin-bottom: 4px;
-}
+.lb-caption { text-align: center; }
 
 .lb-caption strong {
   display: block;
@@ -1662,9 +1498,10 @@ footer {
   color: var(--ink-soft);
 }
 
-.lb-close,
-.lb-arrow {
+.lb-close {
   position: fixed;
+  top: 20px;
+  right: 20px;
   width: 46px;
   height: 46px;
   border-radius: 50%;
@@ -1677,19 +1514,11 @@ footer {
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.lb-close:hover,
-.lb-arrow:hover {
+.lb-close:hover {
   background: rgba(255, 255, 255, 0.18);
   transform: scale(1.07);
 }
 
-.lb-close { top: 20px; right: 20px; }
-.lb-arrow.prev { left: 20px; top: 50%; transform: translateY(-50%); }
-.lb-arrow.next { right: 20px; top: 50%; transform: translateY(-50%); }
-.lb-arrow.prev:hover { transform: translateY(-50%) scale(1.07); }
-.lb-arrow.next:hover { transform: translateY(-50%) scale(1.07); }
-
-/* Standard Info Modals */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1773,24 +1602,61 @@ footer {
 }
 
 /* ==========================================================================
-   Scroll Reveal & 3D Tilt Utility
+   Scroll-Choreographed Kinetic Reveal Variants
    ========================================================================== */
 
 [data-reveal] {
   opacity: 0;
-  transform: translateY(26px);
+  filter: blur(7px);
+  will-change: transform, opacity, filter;
   transition:
-    opacity 0.78s var(--ease-out) var(--reveal-delay, 0ms),
-    transform 0.78s var(--ease-out) var(--reveal-delay, 0ms);
+    opacity 0.82s var(--ease-out) var(--reveal-delay, 0ms),
+    transform 0.88s var(--ease-out) var(--reveal-delay, 0ms),
+    filter 0.78s var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+[data-reveal="up"] {
+  transform: translate3d(0, 34px, 0);
+}
+
+[data-reveal="left"] {
+  transform: translate3d(-40px, 18px, 0) scale(0.97);
+}
+
+[data-reveal="right"] {
+  transform: translate3d(40px, 18px, 0) scale(0.97);
+}
+
+[data-reveal="zoom"] {
+  transform: translate3d(0, 26px, 0) scale(0.93);
+}
+
+[data-reveal="flip"] {
+  transform: perspective(1200px) translate3d(0, 38px, 0) rotateX(8deg) scale(0.95);
 }
 
 [data-reveal].in {
   opacity: 1;
-  transform: translateY(0);
+  filter: blur(0);
+  transform: none;
+}
+
+/* Secondary choreographed pop for UI slices inside revealed cards */
+[data-reveal] .ui-slice {
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  transition:
+    opacity 0.8s var(--ease-out) calc(var(--reveal-delay, 0ms) + 150ms),
+    transform 0.85s var(--ease-spring) calc(var(--reveal-delay, 0ms) + 150ms),
+    box-shadow 0.35s ease;
+}
+
+[data-reveal].in .ui-slice {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 .tilt-card {
-  transition: transform 0.3s var(--ease-out);
   transform-style: preserve-3d;
 }
 
@@ -1805,9 +1671,7 @@ footer {
     grid-template-columns: 1fr;
     padding: 30px 24px;
   }
-  .studio-tile {
-    grid-column: span 12;
-  }
+  .studio-tile,
   .span-7,
   .span-6,
   .span-5 {
@@ -1817,60 +1681,33 @@ footer {
   .security-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .fan-phone[data-pos="-2"],
-  .fan-phone[data-pos="2"] {
-    opacity: 0;
-    pointer-events: none;
-  }
 }
 
 @media (max-width: 720px) {
   .wrap { width: min(1180px, calc(100% - 28px)); }
   .hide-mobile { display: none; }
   .hero-section { padding-top: 104px; }
-  .stage-viewport { min-height: 455px; }
-  .phones-fan { height: 445px; }
-  .fan-phone { width: 204px; }
-  .fan-phone[data-pos="-1"] { transform: translate3d(-125px, 16px, -40px) scale(0.84) rotateY(12deg); opacity: 0.56; }
-  .fan-phone[data-pos="1"] { transform: translate3d(125px, 16px, -40px) scale(0.84) rotateY(-12deg); opacity: 0.56; }
-  .stage-arrow { width: 38px; height: 38px; }
-  .studio-tile,
+  .stage-viewport { min-height: 410px; }
+  .phones-trio { height: 400px; }
+  .trio-phone { width: 214px; }
+  .trio-phone[data-pos="-1"] { transform: translate3d(-120px, 16px, -40px) scale(0.84) rotateY(12deg); opacity: 0.56; }
+  .trio-phone[data-pos="1"] { transform: translate3d(120px, 16px, -40px) scale(0.84) rotateY(-12deg); opacity: 0.56; }
   .bento-split,
-  .bento-split.compact,
-  .bento-split.wide {
+  .bento-split.compact {
     grid-template-columns: 1fr;
     text-align: center;
   }
-  .bento-phone,
-  .studio-shot {
-    width: 210px;
+  .bento-slice-box {
+    max-width: 310px;
     margin-inline: auto;
     order: -1;
   }
-  .check-list li {
-    text-align: left;
-  }
-  .feature-pills {
-    justify-content: center;
-  }
+  .check-list li { text-align: left; }
+  .feature-pills { justify-content: center; }
   .sec-title.left,
-  .sec-desc.left {
-    text-align: center;
-  }
-  .ai-emblem-row {
-    justify-content: center;
-    width: 100%;
-  }
-  .gallery-header {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-  .lb-arrow { display: none; }
-  .footer-bar {
-    flex-direction: column;
-    text-align: center;
-  }
+  .sec-desc.left { text-align: center; }
+  .ai-emblem-row { justify-content: center; width: 100%; }
+  .footer-bar { flex-direction: column; text-align: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1879,5 +1716,10 @@ footer {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-  [data-reveal] { opacity: 1; transform: none; }
+  [data-reveal],
+  [data-reveal] .ui-slice {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
 }
