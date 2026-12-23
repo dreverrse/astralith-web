@@ -1,9 +1,9 @@
 {
-  "version": "2.22.0",
-  "buildNumber": 76,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.22.0",
-  "changelogId": "• Pembaruan Astralith v2.22.0\n• fix(auth): harden permanent account deletion, full local vault wipe, signup full_name, & forgot password (v2.22.0+76)",
-  "changelogEn": "• Astralith v2.22.0 release\n• fix(auth): harden permanent account deletion, full local vault wipe, signup full_name, & forgot password (v2.22.0+76)",
+  "version": "2.23.0",
+  "buildNumber": 77,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.23.0",
+  "changelogId": "• Pembaruan Astralith v2.23.0\n• feat(security): password recovery & change flow, branded email templates, stall-free APK updater, & Astralith default avatar (v2.23.0+77)",
+  "changelogEn": "• Astralith v2.23.0 release\n• feat(security): password recovery & change flow, branded email templates, stall-free APK updater, & Astralith default avatar (v2.23.0+77)",
   "isMandatory": false,
-  "publishedAt": "2026-12-23T08:31:19Z"
+  "publishedAt": "2026-12-23T09:06:35Z"
 }
