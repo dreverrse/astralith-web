@@ -1,9 +1,9 @@
 {
-  "version": "2.21.2",
-  "buildNumber": 75,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.21.2",
-  "changelogId": "• Pembaruan Astralith v2.21.2\n• feat(goals): replace redundant Emergency Fund quick template with Self-Reward (v2.21.2+75)",
-  "changelogEn": "• Astralith v2.21.2 release\n• feat(goals): replace redundant Emergency Fund quick template with Self-Reward (v2.21.2+75)",
+  "version": "2.22.0",
+  "buildNumber": 76,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.22.0",
+  "changelogId": "• Pembaruan Astralith v2.22.0\n• fix(auth): harden permanent account deletion, full local vault wipe, signup full_name, & forgot password (v2.22.0+76)",
+  "changelogEn": "• Astralith v2.22.0 release\n• fix(auth): harden permanent account deletion, full local vault wipe, signup full_name, & forgot password (v2.22.0+76)",
   "isMandatory": false,
-  "publishedAt": "2026-12-22T17:11:46Z"
+  "publishedAt": "2026-12-23T08:31:19Z"
 }
