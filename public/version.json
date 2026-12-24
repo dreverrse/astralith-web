@@ -1,9 +1,9 @@
 {
-  "version": "2.25.1",
-  "buildNumber": 81,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.25.1",
-  "changelogId": "• Pembaruan Astralith v2.25.1\n• perf(apk): slim release APK via arm64-v8a, R8 & resource shrinking, and removing unused deps/assets (v2.25.1+81)",
-  "changelogEn": "• Astralith v2.25.1 release\n• perf(apk): slim release APK via arm64-v8a, R8 & resource shrinking, and removing unused deps/assets (v2.25.1+81)",
+  "version": "2.25.2",
+  "buildNumber": 82,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.25.2",
+  "changelogId": "• Pembaruan Astralith v2.25.2\n• feat(auth): enable native Android Google Sign-In via bundled GOOGLE_WEB_CLIENT_ID (v2.25.2+82)",
+  "changelogEn": "• Astralith v2.25.2 release\n• feat(auth): enable native Android Google Sign-In via bundled GOOGLE_WEB_CLIENT_ID (v2.25.2+82)",
   "isMandatory": false,
-  "publishedAt": "2026-12-24T13:15:19Z"
+  "publishedAt": "2026-12-24T14:56:30Z"
 }
