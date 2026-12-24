@@ -1,9 +1,9 @@
 {
-  "version": "2.25.0",
-  "buildNumber": 80,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.25.0",
-  "changelogId": "• Pembaruan Astralith v2.25.0\n• feat(qris-vault): gallery QRIS upload, 2-way static/dynamic converter with logos, Light/Dark theme & digital loyalty passes (v2.25.0+80)",
-  "changelogEn": "• Astralith v2.25.0 release\n• feat(qris-vault): gallery QRIS upload, 2-way static/dynamic converter with logos, Light/Dark theme & digital loyalty passes (v2.25.0+80)",
+  "version": "2.25.1",
+  "buildNumber": 81,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.25.1",
+  "changelogId": "• Pembaruan Astralith v2.25.1\n• perf(apk): slim release APK via arm64-v8a, R8 & resource shrinking, and removing unused deps/assets (v2.25.1+81)",
+  "changelogEn": "• Astralith v2.25.1 release\n• perf(apk): slim release APK via arm64-v8a, R8 & resource shrinking, and removing unused deps/assets (v2.25.1+81)",
   "isMandatory": false,
-  "publishedAt": "2026-12-24T07:38:44Z"
+  "publishedAt": "2026-12-24T13:15:19Z"
 }
