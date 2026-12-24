@@ -1,9 +1,9 @@
 {
-  "version": "2.24.0",
-  "buildNumber": 79,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.24.0",
-  "changelogId": "• Pembaruan Astralith v2.24.0\n• fix(ai): use locale-safe month formatter in Astra AI visual cards",
-  "changelogEn": "• Astralith v2.24.0 release\n• fix(ai): use locale-safe month formatter in Astra AI visual cards",
+  "version": "2.25.0",
+  "buildNumber": 80,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.25.0",
+  "changelogId": "• Pembaruan Astralith v2.25.0\n• feat(qris-vault): gallery QRIS upload, 2-way static/dynamic converter with logos, Light/Dark theme & digital loyalty passes (v2.25.0+80)",
+  "changelogEn": "• Astralith v2.25.0 release\n• feat(qris-vault): gallery QRIS upload, 2-way static/dynamic converter with logos, Light/Dark theme & digital loyalty passes (v2.25.0+80)",
   "isMandatory": false,
-  "publishedAt": "2026-12-23T22:18:33Z"
+  "publishedAt": "2026-12-24T07:38:44Z"
 }
