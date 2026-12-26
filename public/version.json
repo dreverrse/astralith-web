@@ -1,9 +1,9 @@
 {
-  "version": "2.25.2",
-  "buildNumber": 82,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.25.2",
-  "changelogId": "• Pembaruan Astralith v2.25.2\n• feat(auth): enable native Android Google Sign-In via bundled GOOGLE_WEB_CLIENT_ID (v2.25.2+82)",
-  "changelogEn": "• Astralith v2.25.2 release\n• feat(auth): enable native Android Google Sign-In via bundled GOOGLE_WEB_CLIENT_ID (v2.25.2+82)",
+  "version": "2.25.3",
+  "buildNumber": 83,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.25.3",
+  "changelogId": "• Pembaruan Astralith v2.25.3\n• fix(auto-track): auto-rebind listener on update, fix startup queue race & sign-out reset, improve Indonesian bank/ewallet parser (v2.25.3+83)",
+  "changelogEn": "• Astralith v2.25.3 release\n• fix(auto-track): auto-rebind listener on update, fix startup queue race & sign-out reset, improve Indonesian bank/ewallet parser (v2.25.3+83)",
   "isMandatory": false,
-  "publishedAt": "2026-12-24T14:56:30Z"
+  "publishedAt": "2026-12-26T17:47:11Z"
 }
