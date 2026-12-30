@@ -1,9 +1,9 @@
 {
-  "version": "2.27.4",
-  "buildNumber": 89,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.27.4",
-  "changelogId": "• Pembaruan Astralith v2.27.4\n• test(auto-track): include matching DANA/BRI/Mandiri/SeaBank cards in real-world parser test",
-  "changelogEn": "• Astralith v2.27.4 release\n• test(auto-track): include matching DANA/BRI/Mandiri/SeaBank cards in real-world parser test",
+  "version": "2.27.6",
+  "buildNumber": 91,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.27.6",
+  "changelogId": "• Pembaruan Astralith v2.27.6\n• style(home): make Keluar quick-action pill soft translucent red matching Masuk green (v2.27.6)",
+  "changelogEn": "• Astralith v2.27.6 release\n• style(home): make Keluar quick-action pill soft translucent red matching Masuk green (v2.27.6)",
   "isMandatory": false,
-  "publishedAt": "2026-12-30T03:35:01Z"
+  "publishedAt": "2026-12-30T04:16:23Z"
 }
