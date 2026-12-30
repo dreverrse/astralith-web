@@ -1,9 +1,9 @@
 {
-  "version": "2.27.3",
-  "buildNumber": 88,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.27.3",
-  "changelogId": "• Pembaruan Astralith v2.27.3\n• feat(portfolio,insights): add delete asset confirmation everywhere & move weekly/monthly period button beside Rincian Pengeluaran (v2.27.3)",
-  "changelogEn": "• Astralith v2.27.3 release\n• feat(portfolio,insights): add delete asset confirmation everywhere & move weekly/monthly period button beside Rincian Pengeluaran (v2.27.3)",
+  "version": "2.27.4",
+  "buildNumber": 89,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.27.4",
+  "changelogId": "• Pembaruan Astralith v2.27.4\n• test(auto-track): include matching DANA/BRI/Mandiri/SeaBank cards in real-world parser test",
+  "changelogEn": "• Astralith v2.27.4 release\n• test(auto-track): include matching DANA/BRI/Mandiri/SeaBank cards in real-world parser test",
   "isMandatory": false,
-  "publishedAt": "2026-12-30T03:21:57Z"
+  "publishedAt": "2026-12-30T03:35:01Z"
 }
