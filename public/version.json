@@ -1,9 +1,9 @@
 {
-  "version": "2.28.0",
-  "buildNumber": 92,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.28.0",
-  "changelogId": "• Pembaruan Astralith v2.28.0\n• feat(insights): custom clipped period dropdown pill, 6-month trend chart & per-category budgets (v2.28.0)",
-  "changelogEn": "• Astralith v2.28.0 release\n• feat(insights): custom clipped period dropdown pill, 6-month trend chart & per-category budgets (v2.28.0)",
+  "version": "2.29.0",
+  "buildNumber": 93,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.29.0",
+  "changelogId": "• Pembaruan Astralith v2.29.0\n• feat(home,ai): Duolingo-style animated flame streak bar replacing home filter tags & ChatGPT/Claude smooth streaming with bounce-free scroll in Astra AI (v2.29.0)",
+  "changelogEn": "• Astralith v2.29.0 release\n• feat(home,ai): Duolingo-style animated flame streak bar replacing home filter tags & ChatGPT/Claude smooth streaming with bounce-free scroll in Astra AI (v2.29.0)",
   "isMandatory": false,
-  "publishedAt": "2026-12-30T05:27:09Z"
+  "publishedAt": "2026-12-30T07:39:40Z"
 }
