@@ -1,9 +1,9 @@
 {
-  "version": "2.27.2",
-  "buildNumber": 87,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.27.2",
-  "changelogId": "• Pembaruan Astralith v2.27.2\n• feat(cards): pin live 3D card preview & add collapsible dropdowns for design, spending, and card settings (v2.27.2)",
-  "changelogEn": "• Astralith v2.27.2 release\n• feat(cards): pin live 3D card preview & add collapsible dropdowns for design, spending, and card settings (v2.27.2)",
+  "version": "2.27.3",
+  "buildNumber": 88,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.27.3",
+  "changelogId": "• Pembaruan Astralith v2.27.3\n• feat(portfolio,insights): add delete asset confirmation everywhere & move weekly/monthly period button beside Rincian Pengeluaran (v2.27.3)",
+  "changelogEn": "• Astralith v2.27.3 release\n• feat(portfolio,insights): add delete asset confirmation everywhere & move weekly/monthly period button beside Rincian Pengeluaran (v2.27.3)",
   "isMandatory": false,
-  "publishedAt": "2026-12-30T03:10:28Z"
+  "publishedAt": "2026-12-30T03:21:57Z"
 }
