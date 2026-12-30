@@ -1,9 +1,9 @@
 {
-  "version": "2.25.3",
-  "buildNumber": 83,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.25.3",
-  "changelogId": "• Pembaruan Astralith v2.25.3\n• fix(auto-track): auto-rebind listener on update, fix startup queue race & sign-out reset, improve Indonesian bank/ewallet parser (v2.25.3+83)",
-  "changelogEn": "• Astralith v2.25.3 release\n• fix(auto-track): auto-rebind listener on update, fix startup queue race & sign-out reset, improve Indonesian bank/ewallet parser (v2.25.3+83)",
+  "version": "2.26.0",
+  "buildNumber": 84,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.26.0",
+  "changelogId": "• Pembaruan Astralith v2.26.0\n• feat(cards,ota): real Visa SVG logo, polished Card Design Studio, inline card settings + delete alert, and Shorebird OTA patch support (v2.26.0+84)",
+  "changelogEn": "• Astralith v2.26.0 release\n• feat(cards,ota): real Visa SVG logo, polished Card Design Studio, inline card settings + delete alert, and Shorebird OTA patch support (v2.26.0+84)",
   "isMandatory": false,
-  "publishedAt": "2026-12-26T17:47:11Z"
+  "publishedAt": "2026-12-30T00:36:58Z"
 }
