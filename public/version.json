@@ -1,9 +1,9 @@
 {
-  "version": "2.27.6",
-  "buildNumber": 91,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.27.6",
-  "changelogId": "• Pembaruan Astralith v2.27.6\n• style(home): make Keluar quick-action pill soft translucent red matching Masuk green (v2.27.6)",
-  "changelogEn": "• Astralith v2.27.6 release\n• style(home): make Keluar quick-action pill soft translucent red matching Masuk green (v2.27.6)",
+  "version": "2.28.0",
+  "buildNumber": 92,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.28.0",
+  "changelogId": "• Pembaruan Astralith v2.28.0\n• feat(insights): custom clipped period dropdown pill, 6-month trend chart & per-category budgets (v2.28.0)",
+  "changelogEn": "• Astralith v2.28.0 release\n• feat(insights): custom clipped period dropdown pill, 6-month trend chart & per-category budgets (v2.28.0)",
   "isMandatory": false,
-  "publishedAt": "2026-12-30T04:16:23Z"
+  "publishedAt": "2026-12-30T05:27:09Z"
 }
