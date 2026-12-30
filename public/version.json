@@ -1,9 +1,9 @@
 {
-  "version": "2.26.0",
-  "buildNumber": 84,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.26.0",
-  "changelogId": "• Pembaruan Astralith v2.26.0\n• feat(cards,ota): real Visa SVG logo, polished Card Design Studio, inline card settings + delete alert, and Shorebird OTA patch support (v2.26.0+84)",
-  "changelogEn": "• Astralith v2.26.0 release\n• feat(cards,ota): real Visa SVG logo, polished Card Design Studio, inline card settings + delete alert, and Shorebird OTA patch support (v2.26.0+84)",
+  "version": "2.27.0",
+  "buildNumber": 85,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.27.0",
+  "changelogId": "• Pembaruan Astralith v2.27.0\n• fix(portfolio): hide intl TextDirection clash and remove unused import",
+  "changelogEn": "• Astralith v2.27.0 release\n• fix(portfolio): hide intl TextDirection clash and remove unused import",
   "isMandatory": false,
-  "publishedAt": "2026-12-30T00:36:58Z"
+  "publishedAt": "2026-12-30T01:01:17Z"
 }
