@@ -1,9 +1,9 @@
 {
-  "version": "2.30.0",
-  "buildNumber": 94,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.30.0",
-  "changelogId": "• Pembaruan Astralith v2.30.0\n• feat(design): IconGraphik-style Bulk-Duotone & Glass icon overhaul, glass empty states & 3-slide cosmic glass welcome onboarding (v2.30.0)",
-  "changelogEn": "• Astralith v2.30.0 release\n• feat(design): IconGraphik-style Bulk-Duotone & Glass icon overhaul, glass empty states & 3-slide cosmic glass welcome onboarding (v2.30.0)",
+  "version": "2.30.1",
+  "buildNumber": 95,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.30.1",
+  "changelogId": "• Pembaruan Astralith v2.30.1\n• fix(insights): display compact Rp 300rb/500rb/1jt/2jt preset labels with FittedBox in category budget editor (v2.30.1)",
+  "changelogEn": "• Astralith v2.30.1 release\n• fix(insights): display compact Rp 300rb/500rb/1jt/2jt preset labels with FittedBox in category budget editor (v2.30.1)",
   "isMandatory": false,
-  "publishedAt": "2026-12-30T09:04:08Z"
+  "publishedAt": "2026-12-30T09:27:37Z"
 }
