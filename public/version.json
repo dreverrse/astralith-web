@@ -1,9 +1,9 @@
 {
-  "version": "2.27.0",
-  "buildNumber": 85,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.27.0",
-  "changelogId": "• Pembaruan Astralith v2.27.0\n• fix(portfolio): hide intl TextDirection clash and remove unused import",
-  "changelogEn": "• Astralith v2.27.0 release\n• fix(portfolio): hide intl TextDirection clash and remove unused import",
+  "version": "2.27.1",
+  "buildNumber": 86,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.27.1",
+  "changelogId": "• Pembaruan Astralith v2.27.1\n• fix(home): use RecurringBill.dueDayOfMonth field name",
+  "changelogEn": "• Astralith v2.27.1 release\n• fix(home): use RecurringBill.dueDayOfMonth field name",
   "isMandatory": false,
-  "publishedAt": "2026-12-30T01:01:17Z"
+  "publishedAt": "2026-12-30T01:48:47Z"
 }
