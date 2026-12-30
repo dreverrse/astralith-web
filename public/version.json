@@ -1,9 +1,9 @@
 {
-  "version": "2.29.0",
-  "buildNumber": 93,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.29.0",
-  "changelogId": "• Pembaruan Astralith v2.29.0\n• feat(home,ai): Duolingo-style animated flame streak bar replacing home filter tags & ChatGPT/Claude smooth streaming with bounce-free scroll in Astra AI (v2.29.0)",
-  "changelogEn": "• Astralith v2.29.0 release\n• feat(home,ai): Duolingo-style animated flame streak bar replacing home filter tags & ChatGPT/Claude smooth streaming with bounce-free scroll in Astra AI (v2.29.0)",
+  "version": "2.30.0",
+  "buildNumber": 94,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.30.0",
+  "changelogId": "• Pembaruan Astralith v2.30.0\n• feat(design): IconGraphik-style Bulk-Duotone & Glass icon overhaul, glass empty states & 3-slide cosmic glass welcome onboarding (v2.30.0)",
+  "changelogEn": "• Astralith v2.30.0 release\n• feat(design): IconGraphik-style Bulk-Duotone & Glass icon overhaul, glass empty states & 3-slide cosmic glass welcome onboarding (v2.30.0)",
   "isMandatory": false,
-  "publishedAt": "2026-12-30T07:39:40Z"
+  "publishedAt": "2026-12-30T09:04:08Z"
 }
