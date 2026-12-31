@@ -1,9 +1,9 @@
 {
-  "version": "2.31.2",
-  "buildNumber": 98,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.31.2",
-  "changelogId": "• Pembaruan Astralith v2.31.2\n• fix(cards,shell): auto-hide floating bottom dock when keyboard opens & add bottom clearance in Card Settings (v2.31.2)",
-  "changelogEn": "• Astralith v2.31.2 release\n• fix(cards,shell): auto-hide floating bottom dock when keyboard opens & add bottom clearance in Card Settings (v2.31.2)",
+  "version": "2.31.3",
+  "buildNumber": 99,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.31.3",
+  "changelogId": "• Pembaruan Astralith v2.31.3\n• fix(shell,cards): read viewInsets ABOVE Scaffold so bottom dock truly hides on keyboard & compact pinned card while typing (v2.31.3)",
+  "changelogEn": "• Astralith v2.31.3 release\n• fix(shell,cards): read viewInsets ABOVE Scaffold so bottom dock truly hides on keyboard & compact pinned card while typing (v2.31.3)",
   "isMandatory": false,
-  "publishedAt": "2026-12-31T17:47:35Z"
+  "publishedAt": "2026-12-31T18:24:43Z"
 }
