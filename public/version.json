@@ -1,9 +1,9 @@
 {
-  "version": "2.33.0",
-  "buildNumber": 101,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.33.0",
-  "changelogId": "• Pembaruan Astralith v2.33.0\n• fix: check initial >= target for celebration burst in addSavingsGoal sheet",
-  "changelogEn": "• Astralith v2.33.0 release\n• fix: check initial >= target for celebration burst in addSavingsGoal sheet",
+  "version": "2.33.1",
+  "buildNumber": 102,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.33.1",
+  "changelogId": "• Pembaruan Astralith v2.33.1\n• fix: scrollable wallet picker with quick search for >5 cards (v2.33.1+102)",
+  "changelogEn": "• Astralith v2.33.1 release\n• fix: scrollable wallet picker with quick search for >5 cards (v2.33.1+102)",
   "isMandatory": false,
-  "publishedAt": "2027-01-01T09:07:04Z"
+  "publishedAt": "2027-01-01T09:13:03Z"
 }
