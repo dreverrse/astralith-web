@@ -1,9 +1,9 @@
 {
-  "version": "2.34.0",
-  "buildNumber": 103,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.34.0",
-  "changelogId": "• Pembaruan Astralith v2.34.0\n• feat: Telegram circular reveal dark/light switcher & purge dead code/assets (v2.34.0+103)",
-  "changelogEn": "• Astralith v2.34.0 release\n• feat: Telegram circular reveal dark/light switcher & purge dead code/assets (v2.34.0+103)",
+  "version": "2.34.1",
+  "buildNumber": 104,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.34.1",
+  "changelogId": "• Pembaruan Astralith v2.34.1\n• perf: 120fps Telegram theme reveal & remove appearance setting from profile (v2.34.1+104)",
+  "changelogEn": "• Astralith v2.34.1 release\n• perf: 120fps Telegram theme reveal & remove appearance setting from profile (v2.34.1+104)",
   "isMandatory": false,
-  "publishedAt": "2027-01-01T17:36:37Z"
+  "publishedAt": "2027-01-01T17:50:29Z"
 }
