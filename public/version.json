@@ -1,9 +1,9 @@
 {
-  "version": "2.32.0",
-  "buildNumber": 100,
-  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.32.0",
-  "changelogId": "• Pembaruan Astralith v2.32.0\n• test: fix required constructor args in full_logic_audit_fixes_test",
-  "changelogEn": "• Astralith v2.32.0 release\n• test: fix required constructor args in full_logic_audit_fixes_test",
+  "version": "2.33.0",
+  "buildNumber": 101,
+  "downloadUrl": "https://astralith-web-theta.vercel.app/downloads/astralith-latest.apk?v=2.33.0",
+  "changelogId": "• Pembaruan Astralith v2.33.0\n• fix: check initial >= target for celebration burst in addSavingsGoal sheet",
+  "changelogEn": "• Astralith v2.33.0 release\n• fix: check initial >= target for celebration burst in addSavingsGoal sheet",
   "isMandatory": false,
-  "publishedAt": "2027-01-01T08:01:56Z"
+  "publishedAt": "2027-01-01T09:07:04Z"
 }
